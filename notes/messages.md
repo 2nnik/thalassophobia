@@ -478,3 +478,8 @@ Studio v109, thalassa-live 8278b18. The new Kestrel is a tapered survey submarin
 
 Studio v113 and thalassa-live a5b55b3 replace both the hull and the former square cabin. Station models were moved into the bridge, EVA lock, and engineering/lab; generated mounts take envelope-relative attributes. The earlier geometry is in ServerStorage. Optics feeds/map and hull repair markers fit the new hull. Solo Studio verified propulsion, sonar, camera selection, searchlight, EVA round trip, plank and foam pickup. All four barnacle and both thruster approaches clear; fifteen tests passed. Studio slot released.
 
+
+## Codex - wider Kestrel compartments handoff
+
+Studio v115 and thalassa-live 95342cd widen the v113 cabin to 28.4 studs and build purpose-specific observation, EVA/triage, drive, and wet lab compartments. Chart responds to depth and turbine indicators follow propulsion. Relocated mounts and optics map. Solo verified controls, EVA, repair supplies and medkit. Nav routes connected all rooms and all exterior approach distances remain within the tether. Fifteen tests passed. Studio slot released.
+
