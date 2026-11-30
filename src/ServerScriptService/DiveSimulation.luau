@@ -325,7 +325,7 @@ function Dive.step(s, dt)
 		local progress = 1 - (s.recoveryDeadline - s.elapsed) / s.recoveryWindow
 		s.pursuer = 0.035 + 0.965 * math.clamp(progress, 0, 1)
 		if s.elapsed >= s.recoveryDeadline then
-			Dive.endRun(s, false, "The Pursuer reached the ship before the artifact was brought aboard.")
+			Dive.endRun(s, false, "The Pursuer reached the ship before the artifact was brought aboard.", "Pursuer")
 			return
 		end
 	end
@@ -378,14 +378,15 @@ function Dive.step(s, dt)
 		if s.engine then s.coast = 2.7 else s.coast = math.max(0, s.coast - dt) end
 		local thrust = s.engine and 1 or 0.62 * s.coast / 2.7
 		s.depth = math.max(0, s.depth - speed * thrust * dt)
+		s.ascentPanic = s.ascentPanic or s.depth <= 5000
 		if s.engine and efficiency > 0.72 then
 			s.catchup = math.max(0, s.catchup - dt * 0.095)
 		elseif s.coast <= 0 or s.engine then
-			s.catchup += dt * pace * (s.engine and 0.018 or 0.064)
+			s.catchup += dt * pace * (s.engine and 0.018 or 0.064) * (s.ascentPanic and 1.45 or 1)
 		end
 		s.pursuer = 0.035 + 0.965 * math.min(1, s.catchup)
-		if s.catchup >= 1 then Dive.endRun(s, false, "The Pursuer caught the stalled cage.") 
-		elseif s.depth <= 0 then Dive.endRun(s, true, "The cage surfaced with the artifact.") end
+		if s.catchup >= 1 then Dive.endRun(s, false, "The Pursuer dragged the stalled cage into the trench.", "Pursuer")
+		elseif s.depth <= 0 then Dive.endRun(s, true, "The Kestrel surfaced with the artifact.", "SurfaceRescue") end
 	elseif s.phase == "Descent" and s.engine then
 		local previousDepth = s.deepest
 		s.depth = math.min(TARGET_DEPTH, s.depth + speed * dt)

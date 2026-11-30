@@ -38,7 +38,7 @@ for _, difficulty in {"Easy", "Normal", "Hard", "Nightmare"} do
 	assert(Dive.reboard(s) and s.artifact and s.phase=="Ascent")
 	local boardedAt = s.elapsed
 	while s.phase == "Ascent" and s.elapsed - boardedAt < 422 do tick() end
-	assert(s.survived and s.depth == 0 and math.abs(s.elapsed - boardedAt - 420) <= dt)
+	assert(s.survived and s.depth == 0 and s.sequence=="SurfaceRescue" and math.abs(s.elapsed - boardedAt - 420) <= dt)
 	for name in unlocks do assert(Dive.isUnlocked(s, name)) end
 	assert(s.battery > 17.5, "Sustained normal equipment use caused an unavoidable stall")
 end
@@ -61,5 +61,21 @@ local deadline=late.recoveryDeadline
 late.salvageTaken=false
 assert(Dive.pickup(late) and late.recoveryDeadline==deadline)
 for _ = 1, 28 do Dive.step(late,dt) end
-assert(late.phase=="Results" and not late.artifact and not Dive.reboard(late))
+assert(late.phase=="Results" and late.sequence=="Pursuer" and not late.artifact and not Dive.reboard(late))
+
+local function ascentAt(depth,engine)
+	local run=Dive.new("Normal",1,{},rng)
+	run.phase,run.depth,run.deepest,run.artifact,run.engine="Ascent",depth,10000,true,engine
+	run.nextThreat,run.nextInfestation,run.nextCrack=math.huge,math.huge,math.huge
+	return run
+end
+local early,lateStall=ascentAt(5001,false),ascentAt(5000,false)
+for _=1,4 do Dive.step(early,.25); Dive.step(lateStall,.25) end
+assert(not early.ascentPanic and lateStall.ascentPanic and lateStall.catchup>early.catchup*1.35)
+local crossing=ascentAt(5001,true)
+Dive.step(crossing,.25)
+assert(crossing.ascentPanic and crossing.depth<5000 and crossing.phase=="Ascent")
+lateStall.catchup=.998
+Dive.step(lateStall,.25)
+assert(lateStall.phase=="Results" and lateStall.sequence=="Pursuer" and not lateStall.survived)
 print("PASS: four difficulties, milestone first sightings, 900 s down, timed exterior recovery, 420 s up and ascent unlocks")

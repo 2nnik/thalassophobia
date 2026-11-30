@@ -284,6 +284,7 @@ return function(gui)
         local sonar=s.sonar
         local hint=""
         if s.alive==false then hint=tutorial and "Your crew is still on the dive." or ""
+        elseif s.phase=="Surface" then hint="Take the airlock to the surface deck."
         elseif outside then hint=""
         elseif guidedFouling then hint=if s.floodWarned then "Hull buckling. Clear the barnacles outside." else "Barnacles on the hull. Take the airlock and use the cutter."
         elseif sonar and sonar~="" then hint=sonar

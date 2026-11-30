@@ -7,6 +7,7 @@ local Input = game:GetService("UserInputService")
 local GuiService = game:GetService("GuiService")
 local PrisonScene = require(script.Parent:WaitForChild("DivePrisonScene"))
 local IntakeAudio = require(script.Parent:WaitForChild("DiveIntakeAudio"))
+local Finale = require(script.Parent:WaitForChild("DiveFinale"))
 
 local player = Players.LocalPlayer
 local Cinematics = {}
@@ -17,8 +18,8 @@ local smooth = function(a)
 	return a * a * (3 - 2 * a)
 end
 
-local durations = {Intake=20,Wake=2.7,WormGrab=8,WormRescue=.85,WormDeath=2.8,Flood=15,Angler=8,Squid=13}
-local terminal = {Flood=true,Angler=true,Squid=true,WormDeath=true}
+local durations = {Intake=20,Wake=2.7,WormGrab=8,WormRescue=.85,WormDeath=2.8,Flood=15,Angler=8,Squid=13,Pursuer=12,SurfaceRescue=23}
+local terminal = {Flood=true,Angler=true,Squid=true,WormDeath=true,Pursuer=true,SurfaceRescue=true}
 local hullNames = {"Bell • KESTREL 04","Pressure hull • Survey refit","Stations","BarnacleSites","Dive stage"}
 
 local function make(class, parent, properties)
@@ -494,6 +495,7 @@ function Cinematics.new(gui,onOwnershipChanged)
 			if p.Parent then p.LocalTransparencyModifier=value end
 		end
 		old.folder:Destroy()
+		if old.finale then old.finale.cleanup() end
 		if old.intakeExposure then Lighting.ExposureCompensation=old.intakeExposure end
 		if old.audio then old.audio:Destroy() end
 		if old.escapeAudio then old.escapeAudio:Destroy() end
@@ -560,6 +562,15 @@ function Cinematics.new(gui,onOwnershipChanged)
 			return
 		end
 		camera.CameraType=Enum.CameraType.Scriptable
+		if current.finale then
+			local view,opacity=current.finale.draw(seconds)
+			grade.Enabled=false
+			shade.BackgroundColor3=Color3.new()
+			shade.BackgroundTransparency=1-opacity
+			camera.CFrame,camera.Focus=view,view*CFrame.new(0,0,-18)
+			camera.FieldOfView=if kind=="SurfaceRescue" then 75 else 69
+			return
+		end
 		grade.Enabled=true
 		local root=player.Character and player.Character:FindFirstChild("HumanoidRootPart")
 		local start=current.cameraFrame
@@ -785,6 +796,8 @@ function Cinematics.new(gui,onOwnershipChanged)
 			current.started-=math.clamp(workspace:GetServerTimeNow()-payload.startedAt,0,.5)
 		end
 		scene=current
+		if kind=="SurfaceRescue" then current.finale=Finale.rescue(current.folder)
+		elseif kind=="Pursuer" then current.finale=Finale.drag(current.folder) end
 		if kind=="Intake" then
 			shade.BackgroundTransparency=0
 			startIntake(current)
@@ -859,7 +872,7 @@ function Cinematics.new(gui,onOwnershipChanged)
 		end
 		if kind=="Flood" then current.audio=sound(SoundService,"impact_water.mp3",.55,.4)
 		elseif kind=="Angler" then current.audio=sound(SoundService,"action_falling.ogg",.27,.42)
-		elseif terminal[kind] then current.audio=sound(SoundService,"impact_explosion_03.mp3",.49,.42)
+		elseif terminal[kind] and not current.finale then current.audio=sound(SoundService,"impact_explosion_03.mp3",.49,.42)
 		elseif kind=="WormRescue" then current.audio=sound(SoundService,"action_swim.mp3",1.1,.22) end
 		camera.CameraType=Enum.CameraType.Scriptable
 		if onOwnershipChanged then onOwnershipChanged(true) end

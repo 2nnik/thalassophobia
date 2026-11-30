@@ -89,6 +89,12 @@ local function showPrompt(name,enabled)
  if prompt and prompt.Enabled~=enabled then prompt.Enabled=enabled end
 end
 
+local normalHatchText=prompts.Airlock.ActionText
+function World.surfaceHatch(open)
+	prompts.Airlock.ActionText=if open then "Exit to surface deck" else normalHatchText
+	showPrompt("Airlock",open)
+end
+
 local envelope=world:WaitForChild("ShipEnvelope")
 local barnacles=world:WaitForChild("BarnacleSites")
 local center=envelope.Position
@@ -323,6 +329,9 @@ function World.resetDepth()
 end
 local cameraHeads, windows, sites, joints, lighting, crawlerLamps, growthMarkers = {}, {}, {}, {}, {}, {}, {}
 local pursuerPosition
+for _,part in actors.Pursuer:GetDescendants() do
+ if part:IsA("BasePart") then part.Transparency=1 end
+end
 local labels={Leviathan="ANGLER",GiantSquid="GIANT SQUID",CrackCrawler="HULL CRAWLER",Pursuer="DEEP PURSUER"}
 local runService=game:GetService("RunService")
 for i=1,4 do
@@ -653,15 +662,15 @@ function World.update(state)
    else center+Vector3.new(-6+math.cos(elapsed*.11)*3,-12-(1-pursuer)*19,-32-(1-pursuer)*32)
   if not pursuerPosition then pursuerPosition=trail end
   local offset=trail-pursuerPosition
-  if offset.Magnitude>0 then pursuerPosition+=offset.Unit*math.min(offset.Magnitude,dt*26) end
+  if offset.Magnitude>0 then pursuerPosition+=offset.Unit*math.min(offset.Magnitude,dt*(state.ascentPanic and 46 or 26)) end
   pose(actors.Pursuer,CFrame.lookAt(pursuerPosition,target))
  else
   pursuerPosition=nil
   pose(actors.Pursuer,hidden)
  end
  local dim=(state.battery or 100)<21 and (.66+.12*math.sin(now*7)) or .86
- local emergency=active and state.systemsOffline
- local pulse=.5+.5*math.cos(elapsed*math.pi*1.7)
+ local emergency=active and (state.systemsOffline or state.ascentPanic)
+ local pulse=.5+.5*math.cos(elapsed*math.pi*(state.ascentPanic and 2.6 or 1.7))
  for _,fixture in lamps do
   fixture.light.Color=if emergency then Color3.fromRGB(255,43,30) else fixture.color
   fixture.light.Brightness=if emergency then .3+pulse*1.65 else dim*fixture.output

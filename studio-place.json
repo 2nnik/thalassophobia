@@ -13,6 +13,7 @@
     "ReplicatedStorage.DiveNet.Parasite"
   ],
   "scripts": [
+    {"group":"StarterPlayerScripts","class":"ModuleScript","name":"DiveFinale","path":"src/StarterPlayerScripts/DiveFinale.luau"},
     {"group":"ServerScriptService","class":"ModuleScript","name":"DiveKnockback","path":"src/ServerScriptService/DiveKnockback.luau"},
     {"group":"ServerScriptService","class":"ModuleScript","name":"DiveKnockbackRig","path":"src/ServerScriptService/DiveKnockbackRig.luau"},
     {"group":"ServerScriptService","class":"ModuleScript","name":"DiveJellyBloom","path":"src/ServerScriptService/DiveJellyBloom.luau"},

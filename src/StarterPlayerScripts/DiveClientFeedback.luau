@@ -302,7 +302,9 @@ return function(screen, blocked)
 			local whine=breaker and breaker:FindFirstChild("Breaker box")
 			local cue=nearbyAudio(voice) or nearbyAudio(hull and hull:FindFirstChild("Knockback double knock"))
 				or nearbyAudio(whine and whine:FindFirstChild("Damaged sonar head"))
-			if blocked() or cue or (prev and (prev.shark or 0)>0) then
+			if prev and (prev.ascentPanic or prev.phase=="Surface") then
+				goal=0
+			elseif blocked() or cue or (prev and (prev.shark or 0)>0) then
 				goal=MUSIC_VOLUME.Duck
 			elseif prev and prev.jellyBloom then
 				goal=.10

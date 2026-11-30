@@ -155,6 +155,7 @@ local feedback=require(script.Parent:WaitForChild("DiveClientFeedback"))(screen,
     return intakeId~=nil or cinematics:isPlaying() or viewing or breach:isActive()
 end)
 local world=workspace:WaitForChild("Thalassa",12)
+local finale=require(script.Parent:WaitForChild("DiveFinale")).start(world)
 if world then require(script.Parent:WaitForChild("DiveClientPrompts"))(screen.Parent,world) end
 local outlines=Instance.new("Folder")
 outlines.Name="LocalInteractionOutlines"
@@ -382,6 +383,7 @@ feed.OnClientEvent:Connect(function(kind,payload)
         promptEligible=payload.alive~=false and not payload.cleaning
         if not cinematics:isPlaying() then optics.update(payload) end
         exterior.update(payload)
+        finale.update(payload)
         instruments.update(payload)
         dockControls()
     elseif kind=="Cinematic" and mode=="Dive" and type(payload)=="table" then
@@ -389,7 +391,8 @@ feed.OnClientEvent:Connect(function(kind,payload)
         breach:reset()
         feedback.stopArms()
         optics.reset()
-        if payload.kind=="Angler" or payload.kind=="Squid" or payload.kind=="Flood" then
+        if payload.kind=="Angler" or payload.kind=="Squid" or payload.kind=="Flood" or payload.kind=="Pursuer" or payload.kind=="SurfaceRescue" then
+            finale.reset()
             exterior.reset()
             instruments.reset()
         end
@@ -410,6 +413,7 @@ feed.OnClientEvent:Connect(function(kind,payload)
         exterior.reset()
         PromptService.Enabled=false
         instruments.reset()
+        finale.reset()
         terminal.results(payload)
         dockControls()
     end

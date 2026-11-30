@@ -34,7 +34,7 @@ local settle, down
 local OPENING_SECONDS = 20 + 2.7 -- prison intake, then waking aboard the Kestrel
 local CREW_GRACE_SECONDS = 45
 local runNumber = 0
-local cueDuration = {WormRescue=.95,WormDeath=2.8,Angler=8,Squid=13,Flood=15}
+local cueDuration = {WormRescue=.95,WormDeath=2.8,Angler=8,Squid=13,Flood=15,Pursuer=12,SurfaceRescue=23}
 
 local function closeOptics(m)
 	if m.opticsHold then m.opticsHold:Destroy() end
@@ -167,6 +167,8 @@ end
 local function sendSnapshot(p, m, s)
 	local out = {}
 	for _,key in public do out[key] = s[key] end
+	out.ascentPanic=s.ascentPanic==true and s.phase=="Ascent"
+	if s.surfaceOpen then out.phase="Surface" end
 	out.battery, out.hull = math.max(0,s.battery), math.max(0,s.hull)
 	out.alive, out.outside, out.maxOxygen = m.alive, m.outside, m.maxOxygen
 	out.intakeId = m.intakeId
@@ -275,6 +277,7 @@ end
 
 local function finishResults(s)
 	if active ~= s then return end
+	World.surfaceHatch(false)
 	local groups = {{},{}}
 	for p,m in members do
 		closeOptics(m)
@@ -312,6 +315,22 @@ local function dropArtifact(s,p)
 	Dive.warn(s,"The artifact fell back to the seabed. The Pursuer is still closing.",6)
 end
 
+local function beginRescueScene(p,m,s)
+	if not m.alive or m.surfaceScene or p.Parent~=Players then return end
+	m.surfaceScene=true
+	cue(p,"SurfaceRescue",cueDuration.SurfaceRescue)
+end
+
+local function finishSurfaceBoarding(s)
+	if active~=s or not s.surfaceOpen then return end
+	for p,m in members do
+		if m.alive and p.Parent==Players and not m.surfaceScene then return end
+	end
+	s.surfaceOpen=false
+	World.surfaceHatch(false)
+	task.delay(cueDuration.SurfaceRescue+.22,function() finishResults(s) end)
+end
+
 settle = function(s)
 	if active ~= s or settling then return end
 	settling=true
@@ -321,8 +340,32 @@ settle = function(s)
 	if parasite then parasite:destroy(); parasite=nil end
 	if medical then medical:destroy(); medical=nil end
 	local kind=s.sequence
+	if kind=="SurfaceRescue" then
+		s.surfaceOpen=true
+		s.engine,s.sonarOn,s.light,s.pursuer=false,false,false,0
+		World.resetDepth()
+		World.update(s)
+		World.surfaceHatch(true)
+		for p,m in members do
+			closeOptics(m)
+			stopPatch(s,p,m)
+			releaseGrab(p,m,s)
+			if m.outside then
+				releaseTether(p,m)
+				relocate(p,"InsideLockSpawn")
+			end
+			if p.Parent==Players then sendSnapshot(p,m,s) end
+		end
+		task.delay(18,function()
+			if active~=s or not s.surfaceOpen then return end
+			for p,m in members do beginRescueScene(p,m,s) end
+			finishSurfaceBoarding(s)
+		end)
+		finishSurfaceBoarding(s)
+		return
+	end
 	if kind then
-		local model=site.Contacts[if kind=="Squid" then "GiantSquid" else "Leviathan"]
+		local model=site.Contacts[if kind=="Squid" then "GiantSquid" elseif kind=="Pursuer" then "Pursuer" else "Leviathan"]
 		for p,m in members do
 			closeOptics(m)
 			stopPatch(s,p,m)
@@ -360,13 +403,14 @@ end
 
 local function validPrompt(p, prompt)
 	local m = members[p]
-	if not active or settling or not m or m.intakeId or not m.alive or m.grab or m.breachRepair or not prompt.Enabled or not prompt:IsDescendantOf(site) then return end
+	local action=prompt:GetAttribute("Action")
+	if not active or (settling and (not active.surfaceOpen or action~="Airlock")) or not m or m.intakeId or not m.alive or m.grab or m.breachRepair or not prompt.Enabled or not prompt:IsDescendantOf(site) then return end
 	local base = prompt:FindFirstAncestorWhichIsA("BasePart")
 	local root = p.Character and p.Character:FindFirstChild("HumanoidRootPart")
 	if not base or not root then return end
 	local position = prompt.Parent:IsA("Attachment") and prompt.Parent.WorldPosition or base.Position
 	if (root.Position-position).Magnitude > prompt.MaxActivationDistance+2 then return end
-	return prompt:GetAttribute("Action")
+	return action
 end
 
 local FOAM_RANGE = 14
@@ -595,6 +639,11 @@ end
 
 local function usePrompt(prompt,p)
 	local action = validPrompt(p,prompt)
+	if action=="Airlock" and active.surfaceOpen then
+		beginRescueScene(p,members[p],active)
+		finishSurfaceBoarding(active)
+		return
+	end
 	if action then interact(p,action,prompt) end
 end
 Prompts.PromptTriggered:Connect(usePrompt)
