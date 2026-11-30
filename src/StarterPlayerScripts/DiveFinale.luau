@@ -2,6 +2,7 @@
 local Lighting=game:GetService("Lighting")
 local RunService=game:GetService("RunService")
 local SoundService=game:GetService("SoundService")
+local ReplicatedStorage=game:GetService("ReplicatedStorage")
 local Finale={}
 local V=Vector3.new
 local rgb=Color3.fromRGB
@@ -28,6 +29,10 @@ local function sound(parent,name,id,gain,loop)
 end
 local function cylinder(p,a,b,d)
 	local axis=b-a
+	if axis.Magnitude<.001 then
+		p.Size,p.CFrame=V(.05,d,d),CFrame.new(a)
+		return
+	end
 	p.Size=V(math.max(.05,axis.Magnitude+d*.37),d,d)
 	p.CFrame=CFrame.lookAt((a+b)*.5,b)*CFrame.Angles(0,math.pi/2,0)
 end
@@ -54,6 +59,31 @@ local function shape(limb,curve,radius,alpha)
 		cylinder(p,prev,nextPoint,math.max(.17,radius*(1-t*.91)^1.25))
 		p.Transparency=alpha or 0
 		prev=nextPoint
+	end
+end
+
+local function suctionCups(parent,count)
+	local rings={}
+	for i=1,count do
+		local rim=part(parent,"Suction cup",V(1,1,1),CFrame.identity,rgb(137,70,76),Enum.Material.Slate,Enum.PartType.Cylinder)
+		local core=part(parent,"Sucker well",V(1,1,1),CFrame.identity,rgb(59,27,39),Enum.Material.Slate,Enum.PartType.Cylinder)
+		rim.Transparency,core.Transparency=1,1
+		rings[i]={rim,core}
+	end
+	return rings
+end
+
+local function showCups(cups,curve,radius,alpha)
+	for i,pair in cups do
+		local t=.18+.72*(i-1)/#cups
+		local axis=(curve(t+.012)-curve(t)).Unit
+		local toward=V(0,-.65,1)-axis*axis:Dot(V(0,-.65,1))
+		local normal=if toward.Magnitude>.01 then toward.Unit else Vector3.xAxis
+		local r=radius*(1-t*.91)^1.25
+		local at=curve(t)+normal*(r*.47)
+		local cf=CFrame.lookAt(at,at+normal)*CFrame.Angles(0,math.pi/2,0)
+		pair[1].CFrame,pair[1].Size,pair[1].Transparency=cf,V(r*.24,r*.69,r*.69),alpha
+		pair[2].CFrame,pair[2].Size,pair[2].Transparency=cf*CFrame.new(-r*.15,0,0),V(r*.065,r*.43,r*.43),alpha
 	end
 end
 
@@ -185,17 +215,30 @@ function Finale.rescue(folder)
 		waves[i]={p=p,x=x,z=z}
 	end
 	local halves={}
+	local carrierScale=2.45
+	local templates=ReplicatedStorage:FindFirstChild("Thalassa cinematic art")
 	for i,side in {-1,1} do
+		local template=templates and templates:FindFirstChild(if side<0 then "Carrier Aft" else "Carrier Bow")
+		if template then
+			local boat=template:Clone()
+			boat.Parent=folder
+			boat:ScaleTo(carrierScale)
+			halves[i]=boat
+			continue
+		end
 		local boat=Instance.new("Model")
 		boat.Name=if side<0 then "Rescue ship aft" else "Rescue ship bow"
 		boat.WorldPivot=CFrame.new(origin+V(side*25,0,-43))
 		boat.Parent=folder
 		halves[i]=boat
 		local x=side*25
-		build(boat,"Rescue vessel hull",x,2.15,-43,49,8.3,17.8,navy)
-		build(boat,"Painted waterline",x,-.13,-43,49,1.35,18.05,orange)
-		build(boat,"Weather deck",x,6.59,-43,49,.55,18.2,white,Enum.Material.DiamondPlate)
+		build(boat,"Armored carrier hull",x,2.15,-43,49,8.3,19.8,navy)
+		build(boat,"Painted waterline",x,-.13,-43,49,1.35,20.05,orange)
+		build(boat,"Carrier flight deck",x,6.59,-43,49,.55,24.2,navy,Enum.Material.DiamondPlate)
 		build(boat,"Hull end",side*50,2.12,-43,9,8.23,17.65,navy,Enum.Material.Metal,Enum.PartType.Ball)
+		for j=-2,2 do
+			build(boat,"Landing stripe",x+j*7,6.88,-43,.25,.025,9,white)
+		end
 		for _,z in {-51.7,-34.25} do
 			build(boat,"Rescue vessel railing",x,8.1,z,48.8,.17,.17,white)
 			for j=-4,4 do build(boat,"Deck rail upright",x+j*5.1,7.4,z,.17,1.42,.17,white) end
@@ -209,13 +252,20 @@ function Finale.rescue(folder)
 			for j=-2,2 do build(boat,"Wheelhouse window",x-7+j*3.93,12.7,-36.04,2.93,2.02,.18,rgb(39,81,105),Enum.Material.Glass) end
 			build(boat,"Rescue mast",x-10,19,-43,.43,7.59,.43,white)
 			build(boat,"Rescue antenna",x-10,22.45,-43,5.43,.16,.16,white)
+			build(boat,"Armored island tier",x-8,16,-48,13.8,5.6,9.05,navy)
+			build(boat,"Island bridge",x-9.6,19.8,-49,9.2,2.35,7.48,white)
+			build(boat,"Radar mast",x-10,23.6,-49,.39,7.5,.39,navy)
+			build(boat,"Radar array",x-10,26.56,-49,5.9,.32,.76,white)
 		else
 			build(boat,"Recovery crane pedestal",x-7,11.1,-43,2.2,8.45,2.2,orange)
 			build(boat,"Recovery crane jib",x-7,15.45,-33.5,1.2,.9,19.5,orange)
 			build(boat,"Deck rescue container",x+7,8.3,-43,13,3.2,6.4,white)
+			local ramp=build(boat,"Raised bow deck",51.4,8.23,-43,14.85,.75,21.9,navy,Enum.Material.DiamondPlate)
+			ramp.CFrame*=CFrame.Angles(0,0,.27)
 		end
 		-- End caps are under the rails until the ship separates.
 		for j=-2,2 do build(boat,"Exposed structural rib",side*.45,1.5+j*1.4,-42,.28,.26,15.6,rgb(103,117,113)) end
+		boat:ScaleTo(carrierScale)
 	end
 	local birds={}
 	for i=1,8 do
@@ -226,9 +276,19 @@ function Finale.rescue(folder)
 	end
 	local cable=build(folder,"Recovery cable",0,1,0,.1,.1,.1,navy)
 	local hook=build(folder,"Recovery grab",0,1,0,.9,1.3,.72,orange)
-	local tentacles=arms(folder,7,15)
-	local spray={mist(folder,origin+V(0,1,-30),foam),mist(folder,origin+V(-12,7,-35),foam),
-		mist(folder,origin+V(18,5,-35),foam)}
+	local tentacles=arms(folder,8,21)
+	local cups={}
+	for i=1,#tentacles do cups[i]=suctionCups(folder,9) end
+	local spray={}
+	for i,x in {-85,-45,-12,24,59,93} do
+		spray[i]=mist(folder,origin+V(x,5,-53+(i%2)*10),foam)
+	end
+	local debris={}
+	for i=1,18 do
+		debris[i]=build(folder,"Torn carrier fragment",0,0,0,1+(i%3)*1.1,.15+(i%4)*.28,1+(i%5)*.33,
+			if i%3==0 then orange else navy)
+		debris[i].Transparency=1
+	end
 	local ocean=sound(folder,"Clear air and seabirds","rbxassetid://9112829678",.43,true)
 	local strain=sound(folder,"Recovery line straining","rbxasset://sounds/action_falling.ogg",.44,false)
 	strain.PlaybackSpeed=.54
@@ -243,30 +303,47 @@ function Finale.rescue(folder)
 			local closing=smooth((t-2.2)/6)
 			local grab=smooth((t-9)/4.4)
 			local split=smooth((t-14)/4.9)
-			local shipZ=-43-47*(1-closing)
-			local haulX=18*(1-closing)
+			local shipZ=-83-94*(1-closing)
+			local haulX=53*(1-closing)
 			for i,side in {-1,1} do
-				local bend=.027*math.sin(t*.8)+side*.38*split
-				halves[i]:PivotTo(CFrame.new(origin+V(side*(25+split*12)+haulX,-split*(5+i*2),shipZ+side*split*6))*
-					CFrame.Angles(0,side*.18*split,bend))
+				local bend=.028*math.sin(t*.8)+side*(.09*grab+.48*split)
+				halves[i]:PivotTo(CFrame.new(origin+V(side*(25*carrierScale+split*37)+haulX,-split*(9+i*3),shipZ+side*split*17))*
+					CFrame.Angles(.14*grab-.23*split,side*.21*split,bend))
 			end
-			local start=origin+V(18+haulX,15.44-split*13,shipZ+20)
+			local start=origin+V(15*carrierScale+haulX,15.44*carrierScale-split*22,shipZ+31*carrierScale)
 			local endAt=start:Lerp(origin+V(2.8,7.3,-2),smooth((t-5)/4))
-			endAt+=V(4*split,-4*split,0)
+			endAt+=V(16*split,6*grab-9*split,0)
 			cylinder(cable,start,endAt,.093)
 			hook.CFrame=CFrame.new(endAt)*CFrame.Angles(0,.5,t*.26)
 			if t>=9 and not latched then latched=true;strain:Play();spray[1]:Emit(65) end
 			if t>=14 and not broken then
 				broken=true;rupture:Play()
-				for _,e in spray do e:Emit(85) end
+				for _,e in spray do e:Emit(105) end
 			end
 			for i,limb in tentacles do
-				local x=(i-4)*12
-				local wave=t*2.4+i
-				shape(limb,function(k)
-					return origin+V(x+haulX+math.sin(k*5+wave)*4, -15+k*(17+11*math.sin(k*math.pi*.7))*grab+split*2,
-						shipZ+24-k*(31+12*math.sin(k*math.pi*.8))*grab)
-				end,5.1+(i%3)*.63,1-smooth((t-8.9)/.75))
+				local x=(i-4.5)*26
+				local side=if i%2==0 then 1 else -1
+				local onset=8.12+(i%4)*.43
+				local curl=smooth((t-onset)/4.08)
+				local wave=t*2.28+i*.83
+				local function curve(k)
+					local angle=k*(4.32+curl*.53+(i%3)*.21)-1.21
+					local y=-17+curl*(12+math.sin(angle)*(35+i%3*6)+k*15)
+					local z=shipZ+side*(11+math.cos(angle)*(28-k*7))+7*math.sin(k*3.8+wave)*k
+					return origin+V(x+haulX+(side*14+math.sin(wave)*4)*math.sin(k*math.pi*.92),y,z)
+				end
+				local alpha=1-smooth((t-onset)/.76)
+				local radius=7.5+(i%3)*1.27
+				shape(limb,curve,radius,alpha)
+				showCups(cups[i],curve,radius,alpha)
+			end
+			for i,piece in debris do
+				local f=math.max(0,t-14)
+				local angle=i*2.399
+				piece.Transparency=if f>0 then smooth((f-2.3)/2) else 1
+				piece.CFrame=CFrame.new(origin+V(math.cos(angle)*f*(6+i%4*4),
+					7+f*(14+i%5*3)-4.15*f*f,shipZ+math.sin(angle)*f*11))*
+					CFrame.Angles(f*(1+i%3),f*1.4,f*.91)
 			end
 			for i,bird in birds do
 				local yaw=t*.47+i*.64
@@ -280,9 +357,10 @@ function Finale.rescue(folder)
 				r.p.CFrame=CFrame.new(origin+V(r.x+math.sin(t+i)*1.2,.03+.22*math.sin(t*2+i),r.z+t*.62))
 				r.p.Transparency=.68+.19*math.sin(t*2+i)
 			end
-			local camera=origin+V(-.7+2.1*open,4.82+2.25*open+split*.9,12.4-15.5*open)
-			camera+=V(.15*math.sin(t*4)*split,.18*math.sin(t*6.3)*split,0)
-			local look=origin+V(5+haulX*.4,8+5*split,shipZ)
+			local retreat=smooth((t-11.1)/3.9)
+			local camera=origin+V(-.7+2.1*open-36*retreat,4.82+2.25*open+19*retreat+split*.9,12.4-15.5*open+57*retreat)
+			camera+=V(.24*math.sin(t*4)*split,.22*math.sin(t*6.3)*split,0)
+			local look=origin+V(5+haulX*.4,17+7*split,shipZ)
 			return CFrame.lookAt(camera,look),math.max(1-smooth(t/.65),smooth((t-20.3)/2.55))
 		end,
 	}

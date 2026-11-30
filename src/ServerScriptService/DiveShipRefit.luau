@@ -54,7 +54,7 @@ local function lamp(parent, color, range, power)
 	return source
 end
 
-local function panelTriangle(parent, a, b, c, tint, solid)
+local function panelTriangle(parent, a, b, c, tint, solid, material, transparency)
 	-- Split the triangle along the altitude to its longest edge.
 	if (b-a).Magnitude>(c-b).Magnitude and (b-a).Magnitude>(a-c).Magnitude then
 		a,b,c=c,a,b
@@ -73,7 +73,9 @@ local function panelTriangle(parent, a, b, c, tint, solid)
 		local wedge=Instance.new("WedgePart")
 		wedge.Name,wedge.Size="Rolled pressure plate",V(.24,height,length)
 		wedge.CFrame=CFrame.fromMatrix((a+edge[1])*.5,edge[4],up,edge[5])
-		wedge.Color,wedge.Material=tint,Enum.Material.Metal
+		wedge.Color,wedge.Material=tint,material or Enum.Material.Metal
+		wedge.Transparency=transparency or 0
+		if material==Enum.Material.Glass then wedge.Name="Bow pressure glazing" end
 		wedge.Anchored,wedge.Massless=true,true
 		wedge.CanCollide,wedge.CanTouch,wedge.CanQuery=solid,false,solid
 		wedge.CastShadow=false
@@ -161,15 +163,15 @@ local function meshHull(group, pose)
 		for _,span in spans do
 			local z=(span[1]+span[2])*.5
 			local depth=span[2]-span[1]
-			box("Upper window rail plating",V(.27,1.10,depth),side*10.66,2.95,z,chalk,nil,true)
-			box("Lower window rail plating",V(.27,2.70,depth),side*10.66,-3.43,z,chalk,nil,true)
+			box("Upper window rail plating",V(.27,1.26,depth),side*10.66,2.91,z,chalk,nil,true)
+			box("Lower window rail plating",V(.27,2.96,depth),side*10.66,-3.36,z,chalk,nil,true)
 		end
 		for i=1,#windows-1 do
 			local z=(windows[i]+windows[i+1])*.5
 			box("Port frame splice",V(.28,5.0,.43),side*10.66,0,z,chalk,nil,true)
 		end
 		box("Aft side closure",V(.29,8.35,3.9),side*10.6,-.65,37.4,chalk,nil,true)
-		box("Forward side closure",V(.29,8.35,4.2),side*10.6,-.65,-36.65-crewBayLength,chalk,nil,true)
+		box("Forward side closure",V(.29,8.35,4.55),side*10.6,-.65,-36.65-crewBayLength,chalk,nil,true)
 	end
 	-- A repeatable set of transverse hull curves makes one long, level cabin.
 	for _,upper in {true,false} do
@@ -199,30 +201,31 @@ local function meshHull(group, pose)
 	end
 	box("Machinery end pressure wall",V(21.0,10.93,.45),0,.58,38.9,chalk,Enum.Material.Metal,true)
 
-	-- Bridge window and taper run all the way across the bow.
-	local rimZ=-38.85-crewBayLength
-	local capRadius=5.6
-	local function capPoint(i,r,z)
-		local theta=2*math.pi*i/20
-		return V(math.cos(theta)*r,math.sin(theta)*r,z)
-	end
-	for i=0,19 do
-		local function backPoint(j)
-			local theta=2*math.pi*j/20
-			local x=math.cos(theta)*10.6
-			local y=math.sin(theta)*(if math.sin(theta)>0 then 7.12 else 6.75)
-			return V(x,y,rimZ)
+	-- Match the roof, keel, and side shoulders at the wide end. The upright
+	-- glazing closes the whole opening without a sphere's rounded collision.
+	local rimZ=-38.78-crewBayLength
+	local paneZ=-42.8-crewBayLength
+	local shoulder,face={},{}
+	for _,upper in {true,false} do
+		for i=0,10 do
+			local theta=math.pi*i/10
+			local angle=theta*(1-.16/math.pi)+.08+(upper and 0 or math.pi)
+			local x=halfWidth*math.cos(theta)*(upper and 1 or -1)
+			local y=if upper then 3.5+3.65*math.sin(theta) else -4.8-2.22*math.sin(theta)
+			table.insert(shoulder,V(x,y,rimZ))
+			table.insert(face,V(math.cos(angle)*5.6,math.sin(angle)*5.6,paneZ))
 		end
-		local a,b=capPoint(i,capRadius,-42.8-crewBayLength),capPoint(i+1,capRadius,-42.8-crewBayLength)
-		piece(backPoint(i),backPoint(i+1),a,b,chalk)
+	end
+	local center=point(V(0,0,paneZ))
+	for i,a in face do
+		local j=i%#face+1
+		local b=face[j]
+		piece(shoulder[i],shoulder[j],a,b,chalk)
+		panelTriangle(group,center,point(a),point(b),glass,true,Enum.Material.Glass,.72)
 		bead("Bow observation flange",a,b,.63,.56,rubber)
 		local inset=V(0,0,.38)
 		bead("Inner glazing retaining ring",a+inset,b+inset,.32,.41,silver)
 	end
-	local visor=part(group,"Panoramic bow observation dome",V(10.9*beamScale,10.9,3.95),
-		pose*CFrame.new(0,0,-42.98-crewBayLength),glass,Enum.Material.Glass,Enum.PartType.Ball)
-	visor.Transparency,visor.Reflectance=.72,.16
-	visor.CanCollide,visor.CanQuery=true,true
 	for _,side in {-1,1} do
 		segment("Bow fender leg",V(side*10.2,-3.84,-32-crewBayLength),V(side*8.4,-4.65,-44-crewBayLength),.53,silver)
 		segment("Bow fender leg",V(side*8.4,-4.65,-44-crewBayLength),V(side*5.2,-4.72,-48.2-crewBayLength),.6,silver)
@@ -480,10 +483,10 @@ local function cabin(group, pose)
 		rail(lock,"EVA rescue collar",p,q,.67,.51,amber)
 	end
 	for _,z in {1.05,6.95} do
-		block(lock,"EVA pressure jamb",V(.3,8.3,.99),14.23,-.65,z,blue,nil,true)
+		block(lock,"EVA pressure jamb",V(.3,8.3,1.27),14.23,-.65,z,blue,nil,true)
 	end
 	block(lock,"EVA hatch sill",V(.31,1,7),14.23,-4.3,4,blue,nil,true)
-	block(lock,"EVA hatch header",V(.31,1.02,7),14.23,2.99,4,blue,nil,true)
+	block(lock,"EVA hatch header",V(.31,1.86,7),14.23,2.72,4,blue,nil,true)
 	for _,x in {4.6,11.85} do
 		taskLight(lock,CFrame.new(x,4.29,3.98),6.8,warm,.95)
 	end
@@ -721,16 +724,17 @@ function Refit.install(world)
 	local shell=world:WaitForChild("Pressure hull • Survey refit")
 	local observation=shell:FindFirstChild("Kestrel observation submarine")
 	local revision=observation and observation:GetAttribute("CompartmentLayout")
-	if revision==3 then return end
+	if revision==4 then return end
 	local envelope=world:WaitForChild("ShipEnvelope")
 	local group=Instance.new("Model")
 	group.Name="Kestrel observation submarine"
-	group:SetAttribute("CompartmentLayout",3)
+	group:SetAttribute("CompartmentLayout",4)
 	meshHull(group,envelope.CFrame)
 	cabin(group,envelope.CFrame)
 	local storage=game:GetService("ServerStorage")
 	if observation then
-		observation.Name=if revision==2 then "Kestrel pre-quarters cabin" else "Kestrel narrow observation cabin"
+		observation.Name=if revision==3 then "Kestrel pre-seal hull"
+			elseif revision==2 then "Kestrel pre-quarters cabin" else "Kestrel narrow observation cabin"
 		observation.Parent=storage
 	else
 		local archive=Instance.new("Folder")
@@ -740,8 +744,8 @@ function Refit.install(world)
 		arrangeEquipment(world,shell,envelope,archive)
 		archive.Parent=storage
 	end
-	if revision~=2 then widenLayout(world,shell,envelope) end
-	extendForedeck(world,shell,envelope)
+	if revision~=2 and revision~=3 then widenLayout(world,shell,envelope) end
+	if revision~=3 then extendForedeck(world,shell,envelope) end
 	group.Parent=shell
 end
 
