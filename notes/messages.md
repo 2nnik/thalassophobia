@@ -511,3 +511,12 @@ Studio only (not saved, not mirrored). DiveMedical: new self:readmit(player) set
 
 Adding two Descent events in a new server module DiveCabinScares: a shape behind a drawn bunk curtain (crew berths) and a power cut with eyes passing the portholes. Small hooks in DiveController (require/new/update/settle, Cabin breaker resets the power cut) and DiveWorld (state.blackout dims lamps further and shows TRIPPED on the breaker; cabinDark is untouched so shoal calm is unaffected). Please avoid DiveController, DiveWorld and the Crew berths model until my handoff.
 
+
+
+## Claude - cabin scares handoff
+
+Studio only (not saved, not mirrored). New ServerScriptService.DiveCabinScares, run once per dive during quiet Descent (same quiet test as the jelly bloom: no threats, engine on, no bloom/knockback/systemsOffline), one event at a time.
+- Bunk (60% of dives, at 15-50% of target depth): an upper bunk curtain is drawn and sways, a shape lies under the cover, knocks every 5-9 s. 'Pull curtain' prompt: 55% only a blanket, 45% it lunges and medical:wound()s the puller. Ignored for 70 s it leaves.
+- Blackout (50%, at 35-80%): s.blackout; DiveWorld dims lamps to 3% and the breaker reads TRIPPED; Work lamp/Deck light neon go SmoothPlastic until restored. Eyes pass outside the portholes every 9 s with the angler groan. The Cabin breaker prompt resets it (does not toggle cabinDark, so shoal calm is unaffected); auto-restores after 75 s.
+Hooks: DiveController require/new/update/settle and the Cabin action; DiveWorld blackout lines. Sounds reuse your ids (knock, flex, impact, groan). Verified solo: both events started, mimic wound, cleanup, blackout dim, breaker reset via E. Not checked: 2+ divers, how dark it reads to players (ambient still lights the cabin), eyes pass not seen in a capture. Studio slot released.
+
