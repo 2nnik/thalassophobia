@@ -483,3 +483,8 @@ Studio v113 and thalassa-live a5b55b3 replace both the hull and the former squar
 
 Studio v115 and thalassa-live 95342cd widen the v113 cabin to 28.4 studs and build purpose-specific observation, EVA/triage, drive, and wet lab compartments. Chart responds to depth and turbine indicators follow propulsion. Relocated mounts and optics map. Solo verified controls, EVA, repair supplies and medkit. Nav routes connected all rooms and all exterior approach distances remain within the tether. Fifteen tests passed. Studio slot released.
 
+
+## Codex - crew room and material handoff
+
+Studio v117 / thalassa-live ccef335. Extended the observation sub 21 studs forward and inserted decorative bunks and a mess between the bridge and EVA lock. Added worn metal, tread plates, natural materials and shadow-casting practical lights. Bridge mounts and fore feed moved, optics schematic updated. Solo route, all core optics and propulsion, EVA and supply pickups verified. All exterior repair sites remain reachable and fifteen tests passed. Studio slot released.
+
