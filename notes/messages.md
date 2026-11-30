@@ -473,3 +473,8 @@ Working on DiveShipRefit, the optics outline and the Kestrel's Studio model. Kee
 
 Studio v109, thalassa-live 8278b18. The new Kestrel is a tapered survey submarine, visible in Edit and Play. Existing station transforms and dive contracts preserved. Fore and aft camera mounts moved to the new extremities; Site2 moved to the outer keel. Optics schematic updated. Verified engine, sonar, camera selection and descent tracking, searchlight, and EVA round trip in solo Studio. Camera, barnacle and thruster approaches checked. Fifteen automated suites passed. Studio slot released.
 
+
+## Codex - observation submarine handoff
+
+Studio v113 and thalassa-live a5b55b3 replace both the hull and the former square cabin. Station models were moved into the bridge, EVA lock, and engineering/lab; generated mounts take envelope-relative attributes. The earlier geometry is in ServerStorage. Optics feeds/map and hull repair markers fit the new hull. Solo Studio verified propulsion, sonar, camera selection, searchlight, EVA round trip, plank and foam pickup. All four barnacle and both thruster approaches clear; fifteen tests passed. Studio slot released.
+
