@@ -4,6 +4,7 @@ local V = Vector3.new
 local rgb = Color3.fromRGB
 local amber = rgb(239, 188, 106)
 local teal = rgb(162, 233, 216)
+local crewBayLength = 21
 
 local function part(parent, name, size, frame, color, material, shape)
 	local item = Instance.new("Part")
@@ -34,7 +35,7 @@ local function pill(parent, name, size, frame, color)
 end
 
 local function marking(parent, name, frame, size, value, textColor, fillColor)
-	local item = part(parent, name, size, frame, fillColor, Enum.Material.SmoothPlastic)
+	local item = part(parent, name, size, frame, fillColor, Enum.Material.Metal)
 	local face = Instance.new("SurfaceGui")
 	face.Name, face.Face = "Paint", Enum.NormalId.Front
 	face.CanvasSize, face.LightInfluence = Vector2.new(720, 130), .8
@@ -80,15 +81,15 @@ local function panelTriangle(parent, a, b, c, tint, solid)
 	end
 end
 
-local chalk=rgb(200,216,219)
-local blue=rgb(55,105,129)
+local chalk=rgb(161,174,176)
+local blue=rgb(45,75,85)
 local rubber=rgb(18,28,34)
 local glass=rgb(102,182,211)
 local silver=rgb(122,151,159)
-local deck=rgb(39,59,68)
+local deck=rgb(54,65,68)
 local halfWidth=10.6
 local beamScale=1.34
-local windows={-31,-24,-17,-10,-3,4,11,18,25,32}
+local windows={-52,-45,-38,-31,-24,-17,-10,-3,4,11,18,25,32}
 
 local function move(model, position, yaw)
 	local center=if model:IsA("BasePart") then model.Position else select(1,model:GetBoundingBox()).Position
@@ -153,10 +154,10 @@ local function meshHull(group, pose)
 			if side==1 and z==4 then continue end
 			porthole(side,z)
 		end
-		box("Deck overhang",V(.65,.35,71.3),side*10.67,3.54,.5,rubber)
-		box("Lower rubbing strip",V(.61,.44,71.3),side*10.67,-4.64,.5,rubber)
-		box("Blue cabin belt",V(.19,.27,71),side*10.78,2.97,.5,blue)
-		local spans=if side==-1 then {{-34.5,35.5}} else {{-34.5,.5},{7.5,35.5}}
+		box("Deck overhang",V(.65,.35,71.3+crewBayLength),side*10.67,3.54,.5-crewBayLength*.5,rubber)
+		box("Lower rubbing strip",V(.61,.44,71.3+crewBayLength),side*10.67,-4.64,.5-crewBayLength*.5,rubber)
+		box("Blue cabin belt",V(.19,.27,71+crewBayLength),side*10.78,2.97,.5-crewBayLength*.5,blue)
+		local spans=if side==-1 then {{-55.5,35.5}} else {{-55.5,.5},{7.5,35.5}}
 		for _,span in spans do
 			local z=(span[1]+span[2])*.5
 			local depth=span[2]-span[1]
@@ -168,7 +169,7 @@ local function meshHull(group, pose)
 			box("Port frame splice",V(.28,5.0,.43),side*10.66,0,z,chalk,nil,true)
 		end
 		box("Aft side closure",V(.29,8.35,3.9),side*10.6,-.65,37.4,chalk,nil,true)
-		box("Forward side closure",V(.29,8.35,4.2),side*10.6,-.65,-36.65,chalk,nil,true)
+		box("Forward side closure",V(.29,8.35,4.2),side*10.6,-.65,-36.65-crewBayLength,chalk,nil,true)
 	end
 	-- A repeatable set of transverse hull curves makes one long, level cabin.
 	for _,upper in {true,false} do
@@ -180,21 +181,26 @@ local function meshHull(group, pose)
 			return V(halfWidth*math.cos(angle),y+rise*math.sin(angle),z)
 		end
 		for i=0,slices-1 do
-			for _,span in {{-39,-15},{-15,15},{15,39}} do
+			for _,span in {{-60,-36},{-36,-15},{-15,15},{15,39}} do
 				piece(cross(i,span[1]),cross(i+1,span[1]),cross(i,span[2]),cross(i+1,span[2]),
 					if upper then chalk:Lerp(silver,i%2*.045) else blue:Lerp(deck,i%3*.08))
 			end
 		end
 	end
-	box("Continuous tread deck",V(20.92,.43,77.9),0,-5.08,0,deck,Enum.Material.DiamondPlate,true)
-	box("Central walkway",V(4.8,.045,76),0,-4.84,0,rgb(75,96,105),Enum.Material.Metal)
+	box("Continuous tread deck",V(20.92,.43,77.9+crewBayLength),0,-5.08,-crewBayLength*.5,deck,Enum.Material.DiamondPlate,true)
 	for _,x in {-2.54,2.54} do
-		box("Walkway edge stripe",V(.12,.028,76),x,-4.804,0,amber,Enum.Material.SmoothPlastic)
+		box("Walkway edge stripe",V(.12,.028,76+crewBayLength),x,-4.804,-crewBayLength*.5,amber,Enum.Material.Metal)
+	end
+	for z=-56,36,4 do
+		box("Removable walkway grating",V(4.9,.052,3.89),0,-4.829,z,rgb(69,84,87),Enum.Material.DiamondPlate)
+		for _,edge in {-1,1} do
+			box("Grating bolt strip",V(.14,.055,3.8),edge*2.26,-4.826,z,rgb(103,114,113),Enum.Material.Metal)
+		end
 	end
 	box("Machinery end pressure wall",V(21.0,10.93,.45),0,.58,38.9,chalk,Enum.Material.Metal,true)
 
 	-- Bridge window and taper run all the way across the bow.
-	local rimZ=-38.85
+	local rimZ=-38.85-crewBayLength
 	local capRadius=5.6
 	local function capPoint(i,r,z)
 		local theta=2*math.pi*i/20
@@ -207,35 +213,37 @@ local function meshHull(group, pose)
 			local y=math.sin(theta)*(if math.sin(theta)>0 then 7.12 else 6.75)
 			return V(x,y,rimZ)
 		end
-		local a,b=capPoint(i,capRadius,-42.8),capPoint(i+1,capRadius,-42.8)
+		local a,b=capPoint(i,capRadius,-42.8-crewBayLength),capPoint(i+1,capRadius,-42.8-crewBayLength)
 		piece(backPoint(i),backPoint(i+1),a,b,chalk)
 		bead("Bow observation flange",a,b,.63,.56,rubber)
+		local inset=V(0,0,.38)
+		bead("Inner glazing retaining ring",a+inset,b+inset,.32,.41,silver)
 	end
 	local visor=part(group,"Panoramic bow observation dome",V(10.9*beamScale,10.9,3.95),
-		pose*CFrame.new(0,0,-42.98),glass,Enum.Material.Glass,Enum.PartType.Ball)
+		pose*CFrame.new(0,0,-42.98-crewBayLength),glass,Enum.Material.Glass,Enum.PartType.Ball)
 	visor.Transparency,visor.Reflectance=.72,.16
 	visor.CanCollide,visor.CanQuery=true,true
 	for _,side in {-1,1} do
-		segment("Bow fender leg",V(side*10.2,-3.84,-32),V(side*8.4,-4.65,-44),.53,silver)
-		segment("Bow fender leg",V(side*8.4,-4.65,-44),V(side*5.2,-4.72,-48.2),.6,silver)
-		segment("Dome cage stanchion",V(side*5.3,3.7,-42.1),V(side*5.2,-4.72,-48.2),.43,silver)
-		segment("Recessed bow light frame",V(side*5.2,-4.72,-48.2),V(side*2.6,-4.72,-48.7),.67,rubber)
-		local light=box("Bow floodlight",V(2.6,.7,.37),side*3.8,-4.62,-48.52,teal,Enum.Material.Neon)
+		segment("Bow fender leg",V(side*10.2,-3.84,-32-crewBayLength),V(side*8.4,-4.65,-44-crewBayLength),.53,silver)
+		segment("Bow fender leg",V(side*8.4,-4.65,-44-crewBayLength),V(side*5.2,-4.72,-48.2-crewBayLength),.6,silver)
+		segment("Dome cage stanchion",V(side*5.3,3.7,-42.1-crewBayLength),V(side*5.2,-4.72,-48.2-crewBayLength),.43,silver)
+		segment("Recessed bow light frame",V(side*5.2,-4.72,-48.2-crewBayLength),V(side*2.6,-4.72,-48.7-crewBayLength),.67,rubber)
+		local light=box("Bow floodlight",V(2.6,.7,.37),side*3.8,-4.62,-48.52-crewBayLength,teal,Enum.Material.Neon)
 		lamp(light,teal,17,.76)
 	end
-	segment("Forward rescue bumper",V(-2.6,-4.72,-48.7),V(2.6,-4.72,-48.7),.66,rubber)
+	segment("Forward rescue bumper",V(-2.6,-4.72,-48.7-crewBayLength),V(2.6,-4.72,-48.7-crewBayLength),.66,rubber)
 
 	for _,side in {-1,1} do
 		local x=side*12.2
-		segment("External buoyancy pod",V(x,-4.7,-29),V(x,-4.7,31),3.08,silver)
-		for _,z in {-29,31} do
+		segment("External buoyancy pod",V(x,-4.7,-29-crewBayLength),V(x,-4.7,31),3.08,silver)
+		for _,z in {-29-crewBayLength,31} do
 			pill(group,"Ballast pod end cap",V(3.08,3.08,4.2),frame(CFrame.new(x,-4.7,z)),silver)
 		end
-		for _,z in {-27,-13,1,15,29} do
+		for _,z in {-48,-34,-27,-13,1,15,29} do
 			segment("Ballast pod retaining band",V(x,-4.7,z-.35),V(x,-4.7,z+.35),3.27,rubber)
 			segment("Hull saddle",V(side*8.5,-5.36,z),V(x,-5.36,z),.53,silver)
 		end
-		segment("Landing skid",V(side*11.8,-7.24,-30),V(side*11.8,-7.24,32),.72,rubber)
+		segment("Landing skid",V(side*11.8,-7.24,-30-crewBayLength),V(side*11.8,-7.24,32),.72,rubber)
 		local a=V(side*7.6,-2.8,33)
 		local b=V(side*16.5,-2.8,37)
 		local c=V(side*13.5,-2.8,44)
@@ -246,17 +254,17 @@ local function meshHull(group, pose)
 		local nav=box("Navigation lamp",V(.34,.48,.84),side*11,3.35,30,
 			if side==1 then teal else rgb(244,103,80),Enum.Material.Neon)
 		lamp(nav,nav.Color,9,.32)
-		local mark=frame(CFrame.new(side*10.84,2.63,-26)*CFrame.Angles(0,-side*math.pi/2,0))
+		local mark=frame(CFrame.new(side*10.84,2.63,-26-crewBayLength)*CFrame.Angles(0,-side*math.pi/2,0))
 		marking(group,"Hull registration",mark,V(8.75,.8,.1),"KESTREL   04",rubber,chalk)
 	end
 
 	-- A flush bridge sail, periscope and rescue deck sit on the narrow centerline.
-	box("Surfacing deck",V(9.5,.38,65),0,7.16,-2,silver,Enum.Material.DiamondPlate)
-	oval("Bridge sail",V(6.7,7.9,13),CFrame.new(0,9.35,-22)*CFrame.Angles(-.22,0,0),chalk)
-	oval("Bridge sail dark visor",V(5.76,2.26,4.3),CFrame.new(0,10.5,-26.65),rubber)
-	box("Periscope base",V(1.85,1,2.25),0,12.39,-22.6,blue)
-	segment("Periscope mast",V(0,12.15,-22.6),V(0,15.7,-22.6),.57,silver)
-	segment("Periscope head",V(0,15.7,-22.6),V(0,15.7,-24),.69,rubber)
+	box("Surfacing deck",V(9.5,.38,65+crewBayLength),0,7.16,-2-crewBayLength*.5,silver,Enum.Material.DiamondPlate)
+	oval("Bridge sail",V(6.7,7.9,13),CFrame.new(0,9.35,-22-crewBayLength)*CFrame.Angles(-.22,0,0),chalk)
+	oval("Bridge sail dark visor",V(5.76,2.26,4.3),CFrame.new(0,10.5,-26.65-crewBayLength),rubber)
+	box("Periscope base",V(1.85,1,2.25),0,12.39,-22.6-crewBayLength,blue)
+	segment("Periscope mast",V(0,12.15,-22.6-crewBayLength),V(0,15.7,-22.6-crewBayLength),.57,silver)
+	segment("Periscope head",V(0,15.7,-22.6-crewBayLength),V(0,15.7,-24-crewBayLength),.69,rubber)
 	local hatch=cyl("Surface escape hatch",3.4,.32,CFrame.new(0,7.61,6)*CFrame.Angles(0,0,math.pi/2),blue)
 	hatch.Reflectance=.1
 	for _,side in {-1,1} do
@@ -267,7 +275,7 @@ local function meshHull(group, pose)
 		end
 	end
 	oval("Stern drive fairing",V(12.55,9.25,12.85),CFrame.new(0,-.8,45.5),blue)
-	local fore=box("Bow camera dome",V(1.65,.95,1.22),0,4.45,-45.65,rubber)
+	local fore=box("Bow camera dome",V(1.65,.95,1.22),0,4.45,-45.65-crewBayLength,rubber)
 	local aft=box("Stern camera dome",V(1.65,.95,1.22),0,4.3,50.6,rubber)
 	for _,p in {fore,aft} do
 		part(group,"Camera lens",V(1.02,.59,.15),p.CFrame*CFrame.new(0,0,(if p==fore then -.67 else .67)),glass,Enum.Material.Glass)
@@ -295,22 +303,34 @@ local function cabin(group, pose)
 	local function taskLight(parent,frame,length,color,level)
 		part(parent,"Recessed fixture",V(.85,.3,length+.32),pose*frame,deck,Enum.Material.Metal)
 		local lens=part(parent,"Work lamp",V(.54,.085,length),pose*frame*CFrame.new(0,-.19,0),color,Enum.Material.Neon)
-		lamp(lens,color,15,level)
+		local down=Instance.new("SurfaceLight")
+		down.Face,down.Angle=Enum.NormalId.Bottom,104
+		down.Shadows,down.Range,down.Brightness,down.Color=true,15,level,color
+		down:SetAttribute("OutputScale",level)
+		down.Parent=lens
+		lamp(lens,color,8,.24):SetAttribute("OutputScale",.24)
 	end
 	local function rail(parent,name,a,b,w,h,color)
 		return line(parent,name,pose:PointToWorldSpace(a),pose:PointToWorldSpace(b),w,h,color)
 	end
 
 	local passage=room("Pressure partitions")
-	for _,z in {-12,12} do
+	for _,z in {-33,-23,-12,12} do
 		for _,side in {-1,1} do
-			block(passage,"Pressure partition",V(6.7,9.85,.52),side*10.67,.12,z,blue,nil,true)
-			block(passage,"Rebated hatch jamb",V(.67,7.9,.91),side*7.05,-.75,z,silver)
-			block(passage,"Hatch edge strip",V(.14,7.15,.31),side*6.67,-.83,z,amber)
+			block(passage,"Pressure partition",V(6.7,9.85,.52),side*10.67,.12,z,blue,Enum.Material.Metal,true)
+			block(passage,"Rebated hatch jamb",V(.67,7.9,.91),side*7.05,-.75,z,silver,Enum.Material.Metal)
+			block(passage,"Corroded sill shoe",V(.76,.68,1.04),side*7.05,-4.29,z,deck,Enum.Material.CorrodedMetal)
+			block(passage,"Hatch edge strip",V(.14,7.15,.31),side*6.67,-.83,z,amber,Enum.Material.Metal)
+			for _,y in {-3.8,-1.3,1.2,3.65} do
+				block(passage,"Bulkhead fastener",V(.24,.24,1.06),side*7.13,y,z,rubber,Enum.Material.Metal)
+			end
 		end
 		block(passage,"Pressure hatch header",V(15.06,1.3,.75),0,4.46,z,blue,nil,true)
+		block(passage,"Worn hatch threshold",V(13.3,.1,1.2),0,-4.75,z,silver,Enum.Material.DiamondPlate)
 	end
-	sign(passage,"Bridge wayfinding","OBSERVATION BRIDGE",CFrame.new(0,4.42,-11.54)*CFrame.Angles(0,math.pi,0),9,teal)
+	sign(passage,"Bridge wayfinding","OBSERVATION BRIDGE",CFrame.new(0,4.42,-32.54)*CFrame.Angles(0,math.pi,0),9,teal)
+	sign(passage,"Bunkroom wayfinding","CREW BERTHS",CFrame.new(0,4.42,-22.54)*CFrame.Angles(0,math.pi,0),9,amber)
+	sign(passage,"Mess wayfinding","CREW MESS",CFrame.new(0,4.42,-11.54)*CFrame.Angles(0,math.pi,0),9,amber)
 	sign(passage,"Suit-up wayfinding","SUIT UP  /  AIRLOCK",CFrame.new(0,4.42,-12.46),9,amber)
 	sign(passage,"Engineering wayfinding","DRIVE  /  WET LAB",CFrame.new(0,4.42,11.54),9,teal)
 	sign(passage,"Airlock wayfinding","DIVE LOCK  /  FIRST AID",CFrame.new(0,4.42,12.46)*CFrame.Angles(0,math.pi,0),9,amber)
@@ -370,6 +390,75 @@ local function cabin(group, pose)
 	reading.Name,reading.Position,reading.Size="Chart depth readout",UDim2.fromScale(.12,.86),UDim2.fromScale(.76,.1)
 	reading.Text="DEPTH   0 m"
 	reading.Parent=face
+	bridge:PivotTo(bridge:GetPivot()+pose:VectorToWorldSpace(V(0,0,-crewBayLength)))
+
+	local quarters=room("Crew berths")
+	local linen=rgb(166,156,129)
+	local canvas=rgb(95,114,104)
+	local leather=rgb(115,78,49)
+	local pearl=rgb(167,164,148)
+	local glow=rgb(239,197,143)
+	for _,side in {-1,1} do
+		local x=side*9.94
+		for _,y in {-3.63,-.34} do
+			block(quarters,"Welded bunk pan",V(6.7,.27,3.1),x,y,-27.75,blue,Enum.Material.Metal,true)
+			block(quarters,"Canvas mattress",V(6.32,.39,2.92),x,y+.3,-27.75,linen,Enum.Material.Fabric)
+			block(quarters,"Folded wool cover",V(3.91,.18,2.97),x-side*.63,y+.56,-27.75,canvas,Enum.Material.Fabric)
+			block(quarters,"Blanket crease",V(.23,.095,2.94),x-side*1.72,y+.68,-27.75,rgb(76,93,86),Enum.Material.Fabric)
+			block(quarters,"Bunk pillow",V(1.17,.3,1.73),x+side*2.38,y+.59,-27.75,pearl,Enum.Material.Fabric)
+			for _,z in {-29.27,-26.24} do
+				pipe(quarters,"Bunk guardrail",V(x-side*3.23,y+.49,z),V(x+side*3.22,y+.49,z),.17,silver)
+			end
+			local bedlamp=block(quarters,"Work lamp",V(1.17,.11,.4),x+side*1.92,y+1.25,-29.36,glow,Enum.Material.Neon)
+			lamp(bedlamp,glow,8,.58):SetAttribute("OutputScale",.58)
+		end
+		for _,z in {-29.34,-26.16} do
+			pipe(quarters,"Berth ladder upright",V(side*6.47,-4.85,z),V(side*6.47,.63,z),.18,silver)
+		end
+		for y=-4.2,.3,.75 do
+			pipe(quarters,"Berth ladder rung",V(side*6.47,y,-29.34),V(side*6.47,y,-28.52),.16,silver)
+		end
+		pipe(quarters,"Privacy curtain rail",V(x-side*3.25,1.95,-29.65),V(x+side*3.18,1.95,-29.65),.15,silver)
+		for i=1,5 do
+			local z=-29.62+(i%2)*.075
+			block(quarters,"Gathered fabric curtain",V(.19,2.87,.21),x+side*(2.1+i*.15),.42,z,canvas,Enum.Material.Fabric)
+		end
+		block(quarters,"Personal gear cabinet",V(1.23,4.85,2.15),side*12.76,-2.28,-24.62,canvas,Enum.Material.Metal,true)
+		block(quarters,"Gear cabinet latch",V(.19,.25,.57),side*12.04,-1.55,-24.61,silver)
+	end
+	block(quarters,"Quiet deck runner",V(6.2,.045,8),0,-4.757,-27.98,rgb(87,88,77),Enum.Material.Rubber)
+	taskLight(quarters,CFrame.new(0,4.68,-28),4.4,glow,.57)
+
+	local mess=room("Crew mess")
+	local wood=rgb(126,90,57)
+	local enamel=rgb(133,142,126)
+	block(mess,"Galley worktop",V(2.38,.32,8.18),-12.04,-2.26,-17.57,wood,Enum.Material.WoodPlanks,true)
+	block(mess,"Galley cupboard",V(2.2,2.41,7.87),-12.04,-3.5,-17.57,enamel,Enum.Material.Metal,true)
+	for _,z in {-20.52,-18.6,-16.67,-14.75} do
+		block(mess,"Galley door seam",V(.12,1.95,.067),-10.88,-3.54,z,deck)
+		block(mess,"Galley catch",V(.16,.11,.57),-10.8,-2.91,z+.55,silver)
+	end
+	block(mess,"Galley steel sink",V(1.28,.09,2.01),-11.84,-2.04,-16.88,silver,Enum.Material.Metal)
+	block(mess,"Inset basin",V(.86,.04,1.59),-11.84,-1.981,-16.88,deck,Enum.Material.CorrodedMetal)
+	pipe(mess,"Galley faucet",V(-12.31,-2.02,-17.48),V(-12.31,-1.29,-17.48),.12,silver)
+	pipe(mess,"Galley faucet spout",V(-12.31,-1.29,-17.48),V(-11.91,-1.29,-17.08),.13,silver)
+	block(mess,"Galley urn",V(.74,.92,.77),-11.75,-1.63,-20.1,deck,Enum.Material.Metal)
+	local tableX=8.65
+	block(mess,"Laminated mess table",V(4.12,.3,6.64),tableX,-2.29,-17.53,wood,Enum.Material.WoodPlanks,true)
+	for _,z in {-19.64,-15.44} do
+		block(mess,"Table pedestal",V(.46,2.44,.52),tableX,-3.62,z,deck,Enum.Material.Metal,true)
+	end
+	for _,x in {5.51,11.79} do
+		block(mess,"Bench plinth",V(1.61,1.42,6.3),x,-4.1,-17.52,enamel,Enum.Material.Metal,true)
+		block(mess,"Woven seat pad",V(1.67,.24,6.36),x,-3.27,-17.52,leather,Enum.Material.Fabric)
+	end
+	for _,z in {-19.4,-15.83} do
+		local mug=part(mess,"Enamel mug",V(.43,.34,.34),
+			pose*CFrame.new(tableX+.7,-1.94,z)*CFrame.Angles(0,0,math.pi/2),pearl,Enum.Material.CeramicTiles,Enum.PartType.Cylinder)
+		part(mess,"Coffee surface",V(.035,.27,.27),mug.CFrame*CFrame.new(.225,0,0),leather,Enum.Material.Slate,Enum.PartType.Cylinder)
+	end
+	taskLight(mess,CFrame.new(8.6,3.32,-17.5),4.9,glow,.91)
+	taskLight(mess,CFrame.new(-10.9,3.98,-17.5),6.8,pearl,.58)
 
 	local lock=room("Diver staging and triage")
 	local orange=rgb(201,119,54)
@@ -470,6 +559,24 @@ local function cabin(group, pose)
 	taskLight(lab,CFrame.new(9.16,4.63,23.43),8.2,pale,.85)
 	taskLight(lab,CFrame.new(9.16,4.63,33.81),6.25,pale,.8)
 	sign(lab,"Wet lab identification","WET LAB  /  SAMPLE PREP",CFrame.new(8.72,2.48,38.62)*CFrame.Angles(0,math.pi,0),8,pale)
+
+	local lining=room("Fitted deck plating")
+	local rng=Random.new(414)
+	for _,side in {-1,1} do
+		local x=side*14.02
+		for z=-56,36,4 do
+			if side==1 and math.abs(z-4)<4.2 then continue end
+			local tint=rgb(74,92,96):Lerp(rgb(121,128,123),rng:NextNumber(.12,.32))
+			block(lining,"Lower replaceable wall panel",V(.16,1.72,3.94),x,-3.66,z,tint,Enum.Material.Metal)
+			block(lining,"Panel edge wear",V(.06,.05,3.86),x-side*.09,-2.8,z,silver,Enum.Material.CorrodedMetal)
+			for _,offset in {-1.61,1.61} do
+				block(lining,"Recessed panel screw",V(.09,.1,.12),x-side*.12,-3.04,z+offset,deck,Enum.Material.Metal)
+			end
+			if (z+56)%8==0 then
+				block(lining,"Scuffed plate corner",V(.03,.71,1.16),x-side*.095,-4.12,z+.96,deck,Enum.Material.CorrodedMetal)
+			end
+		end
+	end
 end
 local function arrangeEquipment(world, shell, envelope, archive)
 	local pose=envelope.CFrame
@@ -585,19 +692,45 @@ local function widenLayout(world,shell,envelope)
 	envelope.Size=V(halfWidth*2*beamScale,12,84)
 end
 
+local function extendForedeck(world,shell,envelope)
+	local localShift=V(0,0,-crewBayLength)
+	local shift=envelope.CFrame:VectorToWorldSpace(localShift)
+	for _,object in {world.Stations.OPTICS,world.Stations.SONAR,world.Stations.Section1,world.CageSpawn,
+		world.DiveCamera1,world.WormWindow1,shell["Camera desk"],shell["Legend • CCTV   /   EXTERIOR"]} do
+		object:PivotTo(object:GetPivot()+shift)
+	end
+	for _,name in {"IntercomMount","SonarBreakerMount"} do
+		envelope:SetAttribute(name,envelope:GetAttribute(name)+localShift)
+	end
+	envelope.Size+=V(0,0,crewBayLength)
+
+	for _,p in world.Stations:GetDescendants() do
+		if not p:IsA("BasePart") then continue end
+		if p.Name=="Chassis" or p.Name=="Plinth" or p.Name=="Pressure plate" or p.Name=="Pressure door" then
+			p.Material=Enum.Material.Metal
+			p.Color=p.Color:Lerp(rgb(91,104,107),.22)
+		elseif p.Name=="Rub guard" or p.Name=="Sealed hatch rim" then
+			p.Material=Enum.Material.Rubber
+		elseif p.Name=="Rivet" or p.Name=="Dog bolt" then
+			p.Material=Enum.Material.CorrodedMetal
+		end
+	end
+end
+
 function Refit.install(world)
 	local shell=world:WaitForChild("Pressure hull • Survey refit")
 	local observation=shell:FindFirstChild("Kestrel observation submarine")
-	if observation and observation:GetAttribute("CompartmentLayout")==2 then return end
+	local revision=observation and observation:GetAttribute("CompartmentLayout")
+	if revision==3 then return end
 	local envelope=world:WaitForChild("ShipEnvelope")
 	local group=Instance.new("Model")
 	group.Name="Kestrel observation submarine"
-	group:SetAttribute("CompartmentLayout",2)
+	group:SetAttribute("CompartmentLayout",3)
 	meshHull(group,envelope.CFrame)
 	cabin(group,envelope.CFrame)
 	local storage=game:GetService("ServerStorage")
 	if observation then
-		observation.Name="Kestrel narrow observation cabin"
+		observation.Name=if revision==2 then "Kestrel pre-quarters cabin" else "Kestrel narrow observation cabin"
 		observation.Parent=storage
 	else
 		local archive=Instance.new("Folder")
@@ -607,7 +740,8 @@ function Refit.install(world)
 		arrangeEquipment(world,shell,envelope,archive)
 		archive.Parent=storage
 	end
-	widenLayout(world,shell,envelope)
+	if revision~=2 then widenLayout(world,shell,envelope) end
+	extendForedeck(world,shell,envelope)
 	group.Parent=shell
 end
 

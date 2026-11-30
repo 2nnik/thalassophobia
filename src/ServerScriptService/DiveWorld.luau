@@ -49,7 +49,7 @@ for _,item in world:GetDescendants() do
   end
  elseif item:IsA("ParticleEmitter") and item.Name=="Suspended sediment" then
   table.insert(snow,item)
- elseif item:IsA("PointLight") and item.Parent.Name=="Work lamp" then
+ elseif item:IsA("Light") and item.Parent.Name=="Work lamp" then
   table.insert(lamps,{light=item,color=item.Color,output=item:GetAttribute("OutputScale") or 1})
  elseif item:IsA("BasePart") and item:GetAttribute("DriveRunningIndicator") then
   table.insert(driveIndicators,item)

@@ -155,11 +155,15 @@ return function(net, screen)
 		{124,153},{143,150},{155,161},{177,161},{189,150},{208,153},
 		{197,141},{197,57},{189,47},{178,39},{166,36}}
 	polyline(outline,green,1.65)
-	polyline({{136,82},{197,82}},soft,1)
+	polyline({{136,67},{197,67}},soft,1)
+	polyline({{136,80},{197,80}},soft,1)
+	polyline({{136,93},{197,93}},soft,1)
 	polyline({{136,120},{197,120}},soft,1)
 	polyline({{168,121},{168,150}},soft,1)
-	label(map,"Bridge","BRIDGE",size(74,14),size(141,71),11,pale)
-	label(map,"Airlock","LOCK",size(42,14),size(151,95),10,soft)
+	label(map,"Bridge","BRIDGE",size(74,14),size(143,50),10,pale)
+	label(map,"Berths","BERTHS",size(52,12),size(145,67),9,soft)
+	label(map,"Mess","MESS",size(40,12),size(151,80),9,soft)
+	label(map,"Airlock","LOCK",size(42,14),size(151,99),10,pale)
 	label(map,"Engine","DRIVE",size(36,14),size(137,134),10,pale)
 	label(map,"Lab","LAB",size(28,14),size(170,134),10,pale)
 	local routes={
