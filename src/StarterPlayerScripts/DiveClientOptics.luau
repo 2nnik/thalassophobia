@@ -157,9 +157,11 @@ return function(net, screen)
 	polyline(outline,green,1.65)
 	polyline({{136,82},{197,82}},soft,1)
 	polyline({{136,120},{197,120}},soft,1)
+	polyline({{168,121},{168,150}},soft,1)
 	label(map,"Bridge","BRIDGE",size(74,14),size(141,71),11,pale)
 	label(map,"Airlock","LOCK",size(42,14),size(151,95),10,soft)
-	label(map,"Engine","ENGINE",size(70,14),size(141,134),11,pale)
+	label(map,"Engine","DRIVE",size(36,14),size(137,134),10,pale)
+	label(map,"Lab","LAB",size(28,14),size(170,134),10,pale)
 	local routes={
 		{{166,37},{166,28}},
 		{{197,104},{263,104}},

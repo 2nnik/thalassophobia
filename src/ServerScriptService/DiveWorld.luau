@@ -25,6 +25,8 @@ local samplerRelic = stations.Sampler.Artifact
 local dirs = {Vector3.new(0,0,-1), Vector3.new(1,0,0), Vector3.new(0,0,1), Vector3.new(-1,0,0)}
 local bearings = {"FORE", "STBD", "AFT", "PORT"}
 local lamps, prompts, leaks, snow = {}, {}, {}, {}
+local driveIndicators = {}
+local chartReading=world:FindFirstChild("Chart depth readout",true)
 local hidden = CFrame.new(0,-1100,0)
 local positions = {}
 local meterColor = Color3.fromHex("72E8D0")
@@ -49,6 +51,8 @@ for _,item in world:GetDescendants() do
   table.insert(snow,item)
  elseif item:IsA("PointLight") and item.Parent.Name=="Work lamp" then
   table.insert(lamps,{light=item,color=item.Color,output=item:GetAttribute("OutputScale") or 1})
+ elseif item:IsA("BasePart") and item:GetAttribute("DriveRunningIndicator") then
+  table.insert(driveIndicators,item)
  end
 end
 for i=1,3 do leaks[i] = stations["Section"..i].Fracture:GetChildren() end
@@ -555,6 +559,7 @@ function World.update(state)
   cell.Color=charge>((i-1)*100/3) and (charge<27 and amber or meterColor) or offColor
  end
  local depth=math.clamp(state.depth or 0,0,Dive.targetDepth)
+ if chartReading then chartReading.Text=("DEPTH   %d m"):format(math.floor(depth+.5)) end
  local message="CLEAR"
  if shark>0 then message="LARGE WAKE" elseif squid>0 then message="MASS / "..bearings[sqSide] elseif crawler>0 then message="HULL BREACH" elseif swarm>0 then message="HULL FOULING" elseif pursuer>.12 then message="WAKE BELOW" end
  if state.systemsOffline then message="OFFLINE / HULL BREACHED"
@@ -564,6 +569,10 @@ function World.update(state)
  engineLabel.Text=state.engine and "• RUN" or "○ STOP"
  engineLabel.TextColor3=state.engine and meterColor or amber
  engineLever.Color=state.engine and amber or offColor
+ for _,indicator in driveIndicators do
+  indicator.Color=if active and powered and state.engine then meterColor else offColor
+  indicator.Material=if active and powered and state.engine then Enum.Material.Neon else Enum.Material.SmoothPlastic
+ end
  lampSwitch.Face.Legend.Text=lit and "LAMP ON" or "LAMP OFF"
  lampSwitch.Face.Legend.TextColor3=lit and meterColor or amber
  local d=dirs[aim]

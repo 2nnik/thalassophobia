@@ -87,6 +87,7 @@ local glass=rgb(102,182,211)
 local silver=rgb(122,151,159)
 local deck=rgb(39,59,68)
 local halfWidth=10.6
+local beamScale=1.34
 local windows={-31,-24,-17,-10,-3,4,11,18,25,32}
 
 local function move(model, position, yaw)
@@ -95,23 +96,33 @@ local function move(model, position, yaw)
 end
 
 local function meshHull(group, pose)
+	local stretch=V(beamScale,1,1)
+	local function point(v)
+		return pose:PointToWorldSpace(v*stretch)
+	end
+	local function frame(cf)
+		return pose*(cf.Rotation+cf.Position*stretch)
+	end
+	local function oval(name,size,cf,color)
+		return pill(group,name,size*stretch,frame(cf),color)
+	end
 	local function box(name,size,x,y,z,col,mat,solid)
-		local p=part(group,name,size,pose*CFrame.new(x,y,z),col,mat)
+		local p=part(group,name,size*stretch,frame(CFrame.new(x,y,z)),col,mat)
 		p.CanCollide,p.CanQuery=solid==true,solid==true
 		return p
 	end
 	local function segment(name,a,b,r,col)
-		return tube(group,name,pose:PointToWorldSpace(a),pose:PointToWorldSpace(b),r,col)
+		return tube(group,name,point(a),point(b),r,col)
 	end
 	local function bead(name,a,b,w,h,tint,material)
-		return line(group,name,pose:PointToWorldSpace(a),pose:PointToWorldSpace(b),w,h,tint,material)
+		return line(group,name,point(a),point(b),w,h,tint,material)
 	end
 	local function piece(a,b,c,d,col)
-		panelTriangle(group,pose:PointToWorldSpace(a),pose:PointToWorldSpace(b),pose:PointToWorldSpace(c),col,true)
-		panelTriangle(group,pose:PointToWorldSpace(c),pose:PointToWorldSpace(b),pose:PointToWorldSpace(d),col,true)
+		panelTriangle(group,point(a),point(b),point(c),col,true)
+		panelTriangle(group,point(c),point(b),point(d),col,true)
 	end
 	local function cyl(name,diameter,depth,cf,color,material)
-		return part(group,name,V(depth,diameter,diameter),pose*cf,color,material,Enum.PartType.Cylinder)
+		return part(group,name,V(depth,diameter,diameter),frame(cf),color,material,Enum.PartType.Cylinder)
 	end
 	local function porthole(side,z)
 		local x=side*halfWidth
@@ -200,7 +211,7 @@ local function meshHull(group, pose)
 		piece(backPoint(i),backPoint(i+1),a,b,chalk)
 		bead("Bow observation flange",a,b,.63,.56,rubber)
 	end
-	local visor=part(group,"Panoramic bow observation dome",V(10.9,10.9,3.95),
+	local visor=part(group,"Panoramic bow observation dome",V(10.9*beamScale,10.9,3.95),
 		pose*CFrame.new(0,0,-42.98),glass,Enum.Material.Glass,Enum.PartType.Ball)
 	visor.Transparency,visor.Reflectance=.72,.16
 	visor.CanCollide,visor.CanQuery=true,true
@@ -218,7 +229,7 @@ local function meshHull(group, pose)
 		local x=side*12.2
 		segment("External buoyancy pod",V(x,-4.7,-29),V(x,-4.7,31),3.08,silver)
 		for _,z in {-29,31} do
-			pill(group,"Ballast pod end cap",V(3.08,3.08,4.2),pose*CFrame.new(x,-4.7,z),silver)
+			pill(group,"Ballast pod end cap",V(3.08,3.08,4.2),frame(CFrame.new(x,-4.7,z)),silver)
 		end
 		for _,z in {-27,-13,1,15,29} do
 			segment("Ballast pod retaining band",V(x,-4.7,z-.35),V(x,-4.7,z+.35),3.27,rubber)
@@ -235,14 +246,14 @@ local function meshHull(group, pose)
 		local nav=box("Navigation lamp",V(.34,.48,.84),side*11,3.35,30,
 			if side==1 then teal else rgb(244,103,80),Enum.Material.Neon)
 		lamp(nav,nav.Color,9,.32)
-		local mark=pose*CFrame.new(side*10.84,2.63,-26)*CFrame.Angles(0,-side*math.pi/2,0)
+		local mark=frame(CFrame.new(side*10.84,2.63,-26)*CFrame.Angles(0,-side*math.pi/2,0))
 		marking(group,"Hull registration",mark,V(8.75,.8,.1),"KESTREL   04",rubber,chalk)
 	end
 
 	-- A flush bridge sail, periscope and rescue deck sit on the narrow centerline.
 	box("Surfacing deck",V(9.5,.38,65),0,7.16,-2,silver,Enum.Material.DiamondPlate)
-	pill(group,"Bridge sail",V(6.7,7.9,13),pose*CFrame.new(0,9.35,-22)*CFrame.Angles(-.22,0,0),chalk)
-	pill(group,"Bridge sail dark visor",V(5.76,2.26,4.3),pose*CFrame.new(0,10.5,-26.65),rubber)
+	oval("Bridge sail",V(6.7,7.9,13),CFrame.new(0,9.35,-22)*CFrame.Angles(-.22,0,0),chalk)
+	oval("Bridge sail dark visor",V(5.76,2.26,4.3),CFrame.new(0,10.5,-26.65),rubber)
 	box("Periscope base",V(1.85,1,2.25),0,12.39,-22.6,blue)
 	segment("Periscope mast",V(0,12.15,-22.6),V(0,15.7,-22.6),.57,silver)
 	segment("Periscope head",V(0,15.7,-22.6),V(0,15.7,-24),.69,rubber)
@@ -255,84 +266,211 @@ local function meshHull(group, pose)
 			segment("Handrail stanchion",V(x,7.36,z),V(x,9,z),.23,silver)
 		end
 	end
-	pill(group,"Stern drive fairing",V(12.55,9.25,12.85),pose*CFrame.new(0,-.8,39),blue)
+	oval("Stern drive fairing",V(12.55,9.25,12.85),CFrame.new(0,-.8,45.5),blue)
 	local fore=box("Bow camera dome",V(1.65,.95,1.22),0,4.45,-45.65,rubber)
-	local aft=box("Stern camera dome",V(1.65,.95,1.22),0,3.25,45.6,rubber)
+	local aft=box("Stern camera dome",V(1.65,.95,1.22),0,4.3,50.6,rubber)
 	for _,p in {fore,aft} do
 		part(group,"Camera lens",V(1.02,.59,.15),p.CFrame*CFrame.new(0,0,(if p==fore then -.67 else .67)),glass,Enum.Material.Glass)
 	end
 end
 
 local function cabin(group, pose)
-	local function block(name,size,x,y,z,color,mat,solid)
-		local p=part(group,name,size,pose*CFrame.new(x,y,z),color,mat)
+	local function room(name)
+		local model=Instance.new("Model")
+		model.Name=name
+		model.Parent=group
+		return model
+	end
+	local function block(parent,name,size,x,y,z,color,mat,solid)
+		local p=part(parent,name,size,pose*CFrame.new(x,y,z),color,mat)
 		p.CanCollide,p.CanQuery=solid==true,solid==true
 		return p
 	end
-	for _,room in {
-		{z=-12,name="OBSERVATION BRIDGE",color=teal},
-		{z=12,name="DIVER LOCK  /  LAB",color=amber},
-	} do
+	local function pipe(parent,name,a,b,diameter,color)
+		return tube(parent,name,pose:PointToWorldSpace(a),pose:PointToWorldSpace(b),diameter,color)
+	end
+	local function sign(parent,name,text,frame,width,ink)
+		return marking(parent,name,pose*frame,V(width,.67,.08),text,ink,deck)
+	end
+	local function taskLight(parent,frame,length,color,level)
+		part(parent,"Recessed fixture",V(.85,.3,length+.32),pose*frame,deck,Enum.Material.Metal)
+		local lens=part(parent,"Work lamp",V(.54,.085,length),pose*frame*CFrame.new(0,-.19,0),color,Enum.Material.Neon)
+		lamp(lens,color,15,level)
+	end
+	local function rail(parent,name,a,b,w,h,color)
+		return line(parent,name,pose:PointToWorldSpace(a),pose:PointToWorldSpace(b),w,h,color)
+	end
+
+	local passage=room("Pressure partitions")
+	for _,z in {-12,12} do
 		for _,side in {-1,1} do
-			block("Watertight compartment bulkhead",V(6.15,10.17,.43),side*7.47,.2,room.z,blue,nil,true)
-			block("Pressure hatch jamb",V(.61,8.86,.83),side*4.3,-.16,room.z,silver)
-			block("Cabin kick rail",V(6.2,.43,.53),side*7.49,-4.07,room.z,rubber)
+			block(passage,"Pressure partition",V(6.7,9.85,.52),side*10.67,.12,z,blue,nil,true)
+			block(passage,"Rebated hatch jamb",V(.67,7.9,.91),side*7.05,-.75,z,silver)
+			block(passage,"Hatch edge strip",V(.14,7.15,.31),side*6.67,-.83,z,amber)
 		end
-		block("Pressure hatch lintel",V(8.84,1.6,.69),0,4.66,room.z,blue,nil,true)
-		marking(group,"Compartment sign",pose*CFrame.new(0,4.5,room.z+.37)*CFrame.Angles(0,math.pi,0),
-			V(6.9,.77,.09),room.name,room.color,deck)
-		marking(group,"Compartment sign",pose*CFrame.new(0,4.5,room.z-.37),
-			V(6.9,.77,.09),room.name,room.color,deck)
+		block(passage,"Pressure hatch header",V(15.06,1.3,.75),0,4.46,z,blue,nil,true)
 	end
-	for _,z in {-32,-22,-6,5,19,30} do
-		for _,side in {-1,1} do
-			local mount=block("Practical task rail",V(1.1,.42,7.3),side*5.1,5.07,z,deck)
-			local bulb=part(group,"Work lamp",V(.68,.116,6.73),mount.CFrame*CFrame.new(0,-.26,0),
-				if z<0 then rgb(190,232,238) else rgb(247,216,163),Enum.Material.Neon)
-			lamp(bulb,bulb.Color,14,.85)
-		end
-		local a=pose:PointToWorldSpace(V(-7.5,5.63,z))
-		local b=pose:PointToWorldSpace(V(7.5,5.63,z))
-		line(group,"Cabin hoop crossmember",a,b,.36,.28,silver)
-	end
+	sign(passage,"Bridge wayfinding","OBSERVATION BRIDGE",CFrame.new(0,4.42,-11.54)*CFrame.Angles(0,math.pi,0),9,teal)
+	sign(passage,"Suit-up wayfinding","SUIT UP  /  AIRLOCK",CFrame.new(0,4.42,-12.46),9,amber)
+	sign(passage,"Engineering wayfinding","DRIVE  /  WET LAB",CFrame.new(0,4.42,11.54),9,teal)
+	sign(passage,"Airlock wayfinding","DIVE LOCK  /  FIRST AID",CFrame.new(0,4.42,12.46)*CFrame.Angles(0,math.pi,0),9,amber)
+
+	local bridge=room("Observation gallery")
+	local bridgeBlue=rgb(51,84,111)
+	local ice=rgb(188,231,246)
+	-- The low console faces the raised gallery, with lanes around both sides.
+	block(bridge,"Panoramic gallery deck",V(17,.41,6.35),0,-4.03,-36.15,blue,Enum.Material.Metal,true)
+	local from,to=V(0,-4.86,-28.9),V(0,-3.84,-33.0)
+	local ramp=rail(bridge,"Gallery access ramp",from,to,11.7,.24,silver)
+	ramp.CanCollide,ramp.CanQuery=true,true
 	for _,side in {-1,1} do
-		local x=side*9.85
-		for _,segment in {{-33,-13},{-10,1},{7,11},{13,35}} do
-			tube(group,"Warm copper conduit",pose:PointToWorldSpace(V(x,2.56,segment[1])),
-				pose:PointToWorldSpace(V(x,2.56,segment[2])),.23,rgb(154,108,74))
-			tube(group,"Window base rail",pose:PointToWorldSpace(V(x,-2.72,segment[1])),
-				pose:PointToWorldSpace(V(x,-2.72,segment[2])),.21,silver)
+		block(bridge,"Raised gallery bench",V(2.8,.44,4.45),side*6.56,-2.17,-36.25,bridgeBlue,nil,true)
+		block(bridge,"Bench riser",V(2.35,1.48,4),side*6.56,-3.1,-36.25,deck)
+		rail(bridge,"Gallery step edge",V(side*7.95,-3.79,-33),V(side*7.95,-3.79,-39),.13,.1,amber)
+		local a=V(side*3.3,5.67,-34)
+		local b=V(side*9.4,4.72,-30.5)
+		local c=V(side*11.1,3.45,-22)
+		rail(bridge,"Swept bridge eyebrow",a,b,.72,.45,bridgeBlue)
+		rail(bridge,"Swept bridge eyebrow",b,c,.72,.42,bridgeBlue)
+		taskLight(bridge,CFrame.new(side*6.5,5.04,-27)*CFrame.Angles(0,side*.22,0),7.2,ice,.77)
+		local desk=block(bridge,"Console foundation",V(2.15,.19,9.6),side*11.6,-4.75,-25,bridgeBlue,Enum.Material.Metal)
+		lamp(desk,ice,8,.29)
+	end
+	block(bridge,"Chart pedestal",V(3.38,1.46,4.16),0,-4.07,-20.2,bridgeBlue,nil,true)
+	block(bridge,"Chart table rim",V(4.8,.38,5.57),0,-3.22,-20.2,deck,nil,true)
+	local chart=block(bridge,"Illuminated chart surface",V(4.46,.05,5.26),0,-3.01,-20.2,rgb(64,130,144),Enum.Material.SmoothPlastic)
+	local face=Instance.new("SurfaceGui")
+	face.Face,face.CanvasSize,face.LightInfluence=Enum.NormalId.Top,Vector2.new(320,380),.45
+	face.Parent=chart
+	for i=1,7 do
+		local stripe=Instance.new("Frame")
+		stripe.BorderSizePixel=0
+		stripe.BackgroundColor3=ice
+		stripe.BackgroundTransparency=.64
+		stripe.Position=UDim2.fromScale(.08,i/8)
+		stripe.Size=UDim2.fromScale(.84,.005)
+		stripe.Parent=face
+	end
+	local legend=Instance.new("TextLabel")
+	legend.Size,legend.BackgroundTransparency=UDim2.fromScale(1,.19),1
+	legend.Text,legend.Font,legend.TextScaled,legend.TextColor3="TRENCH PROFILE",Enum.Font.Code,true,ice
+	legend.Parent=face
+	local profile={{26,110},{58,120},{88,114},{122,170},{156,189},{189,239},{213,260},{243,271},{282,246},{300,226}}
+	for i=2,#profile do
+		local a,b=Vector2.new(table.unpack(profile[i-1])),Vector2.new(table.unpack(profile[i]))
+		local axis=b-a
+		local trace=Instance.new("Frame")
+		trace.AnchorPoint=Vector2.new(.5,.5)
+		trace.Position=UDim2.fromOffset((a.X+b.X)*.5,(a.Y+b.Y)*.5)
+		trace.Size,trace.Rotation=UDim2.fromOffset(axis.Magnitude+1,3),math.deg(math.atan2(axis.Y,axis.X))
+		trace.BorderSizePixel,trace.BackgroundColor3=0,ice
+		trace.Parent=face
+	end
+	local reading=legend:Clone()
+	reading.Name,reading.Position,reading.Size="Chart depth readout",UDim2.fromScale(.12,.86),UDim2.fromScale(.76,.1)
+	reading.Text="DEPTH   0 m"
+	reading.Parent=face
+
+	local lock=room("Diver staging and triage")
+	local orange=rgb(201,119,54)
+	local wet=rgb(58,73,76)
+	local warm=rgb(255,216,158)
+	block(lock,"Recessed wet deck",V(8.82,.085,7.55),9.15,-4.793,4,wet,Enum.Material.DiamondPlate)
+	for _,z in {.34,7.66} do
+		block(lock,"Drain channel",V(8.68,.09,.46),9.15,-4.74,z,rubber,Enum.Material.Metal)
+		for i=0,11 do
+			block(lock,"Drain slot rib",V(.08,.036,.39),5.37+i*.69,-4.681,z,silver)
 		end
 	end
-	-- Fixed furniture hugs the ends and the wall. The center lane stays open.
-	for _,side in {-1,1} do
-		block("Observation perch",V(3.5,.44,4.3),side*6.9,-3.28,-37.1,blue,nil,true)
-		block("Perch support",V(2.2,1.5,3.2),side*6.9,-4.12,-37.1,deck)
-	end
-	block("Wet lab cabinet",V(6,2.7,2.3),5.6,-3.48,36.88,blue,nil,true)
-	block("Wet lab work surface",V(6.3,.26,2.55),5.6,-2,36.88,silver)
-	for i=0,2 do
-		local x=3.65+i*1.6
-		local sample=block("Capped core specimen",V(.63,1.22,.65),x,-1.24,37.12,glass,Enum.Material.Glass)
-		sample.Transparency=.34
-		block("Specimen retaining clip",V(.79,.18,.78),x,-.62,37.12,deck)
-		block("Cabinet handle",V(.65,.12,.16),x,-2.99,35.66,silver)
-	end
-	-- The pressure door remains the interaction point inside this recessed outer hatch.
-	local center=V(10.86,-.45,4)
+	local rimX=10.86*beamScale
+	local center=V(rimX,-.45,4)
 	for j=0,15 do
 		local a,b=j*math.pi/8,(j+1)*math.pi/8
 		local p=center+V(0,3.15*math.sin(a),3.15*math.cos(a))
 		local q=center+V(0,3.15*math.sin(b),3.15*math.cos(b))
-		line(group,"EVA rescue collar",pose:PointToWorldSpace(p),pose:PointToWorldSpace(q),.67,.51,amber)
+		rail(lock,"EVA rescue collar",p,q,.67,.51,amber)
 	end
 	for _,z in {1.05,6.95} do
-		block("EVA pressure jamb",V(.3,8.3,.99),10.61,-.65,z,blue,nil,true)
+		block(lock,"EVA pressure jamb",V(.3,8.3,.99),14.23,-.65,z,blue,nil,true)
 	end
-	block("EVA hatch sill",V(.31,1,7),10.61,-4.3,4,blue,nil,true)
-	block("EVA hatch header",V(.31,1.02,7),10.61,2.99,4,blue,nil,true)
-end
+	block(lock,"EVA hatch sill",V(.31,1,7),14.23,-4.3,4,blue,nil,true)
+	block(lock,"EVA hatch header",V(.31,1.02,7),14.23,2.99,4,blue,nil,true)
+	for _,x in {4.6,11.85} do
+		taskLight(lock,CFrame.new(x,4.29,3.98),6.8,warm,.95)
+	end
+	for _,z in {-8.7,-5.1,-1.5} do
+		block(lock,"Suit drying locker",V(1.52,5.25,3.26),12.82,-2.18,z,wet,nil,true)
+		block(lock,"Drying locker door",V(.21,4.84,2.98),11.96,-2.12,z,orange)
+		block(lock,"Door pull",V(.18,.94,.17),11.8,-1.63,z+.88,silver)
+		for i=0,3 do
+			block(lock,"Locker breath vent",V(.25,.08,1.98),11.82,-3.53+i*.14,z,rubber)
+		end
+	end
+	block(lock,"Diver dressing bench",V(3.05,.47,2.94),7.34,-3.31,-2.98,orange,nil,true)
+	for _,z in {-4.1,-1.9} do
+		block(lock,"Bench pedestal",V(1.25,1.36,.33),7.34,-4.16,z,deck)
+	end
+	sign(lock,"Staging identification","EVA   /   SUIT STOWAGE",CFrame.new(11.76,1.31,-5.1)*CFrame.Angles(0,math.pi/2,0),7,warm)
+	block(lock,"Triage divider",V(.29,3.43,5.8),-6.05,-2.99,-5.54,blue,nil,true)
+	local screen=block(lock,"Frosted triage screen",V(.2,1.32,5.8),-6.05,-.62,-5.54,ice,Enum.Material.Glass,true)
+	screen.Transparency=.32
+	pipe(lock,"Divider hand rail",V(-5.91,-.1,-8.3),V(-5.91,-.1,-2.78),.14,silver)
+	block(lock,"First-aid bench",V(2.4,.46,5.02),-10.76,-3.35,-8.89,blue,nil,true)
+	block(lock,"First-aid cushion",V(2.29,.17,4.9),-10.76,-3.03,-8.89,ice)
+	taskLight(lock,CFrame.new(-9.36,3.42,-4.84),5,ice,.53)
+	sign(lock,"Aid station identification","FIRST AID",CFrame.new(-6.03,-.19,-5.46)*CFrame.Angles(0,-math.pi/2,0),4.1,ice)
 
+	local engineering=room("Drive hall")
+	local copper=rgb(151,100,67)
+	local lime=rgb(116,225,181)
+	for _,z in {18,31} do
+		rail(engineering,"Machine gantry",V(-13,3.81,z),V(-4.5,3.81,z),.76,.58,deck)
+		for _,x in {-12.5,-5.3} do
+			pipe(engineering,"Gantry hanger",V(x,3.8,z),V(x,5.1,z),.36,silver)
+		end
+		taskLight(engineering,CFrame.new(-7.7,3.4,z),5.3,warm,.63)
+	end
+	block(engineering,"Thrust bed",V(5.88,.33,8.31),-10.27,-4.58,16.68,deck,Enum.Material.DiamondPlate,true)
+	pipe(engineering,"Turbine pressure housing",V(-10.22,-2.14,13.16),V(-10.22,-2.14,20.19),4.36,wet)
+	for _,z in {13.51,15.28,17.16,19.67} do
+		pipe(engineering,"Casing ring",V(-10.22,-2.14,z-.105),V(-10.22,-2.14,z+.105),4.65,silver)
+	end
+	pipe(engineering,"Forward bearing cap",V(-10.22,-2.14,12.87),V(-10.22,-2.14,13.24),2.46,deck)
+	pipe(engineering,"Heat supply elbow",V(-11.94,.24,15),V(-12.62,1.35,15),.62,copper)
+	pipe(engineering,"Primary coolant line",V(-12.62,1.35,15),V(-12.62,1.35,32.5),.61,copper)
+	pipe(engineering,"Return manifold",V(-10.69,1.38,15),V(-10.69,1.38,32.5),.44,silver)
+	for i=1,5 do
+		local tag=block(engineering,"Drive running indicator",V(.14,.105,.82),-7.92,-1.58,13.66+i*.91,lime,Enum.Material.Neon)
+		tag:SetAttribute("DriveRunningIndicator",true)
+	end
+	for _,z in {14.2,19.3} do
+		block(engineering,"Turbine barrier post",V(.34,2.2,.34),-7.05,-3.7,z,amber)
+	end
+	pipe(engineering,"Turbine barrier handrail",V(-7.05,-2.68,14.2),V(-7.05,-2.68,19.3),.16,amber)
+	sign(engineering,"Engineering identification","PROPULSION",CFrame.new(-12.9,2.53,23.7)*CFrame.Angles(0,-math.pi/2,0),8,warm)
+
+	local lab=room("Wet laboratory")
+	local white=rgb(187,206,211)
+	local pale=rgb(182,238,220)
+	block(lab,"Lab acoustic screen base",V(.29,2.08,11.08),4.95,-3.76,24.7,blue,nil,true)
+	local labGlass=block(lab,"Lab acoustic glazing",V(.21,3,11.08),4.95,-1.23,24.7,glass,Enum.Material.Glass,true)
+	labGlass.Transparency=.64
+	pipe(lab,"Glazing pressure rail",V(4.95,.34,19.2),V(4.95,.34,30.22),.21,silver)
+	block(lab,"Wet lab cabinetry",V(2.25,2.89,5.7),12.6,-3.38,35.69,blue,nil,true)
+	block(lab,"Sterile counter lip",V(2.45,.25,6.1),12.6,-1.82,35.69,white)
+	for i=0,2 do
+		local z=33.76+i*1.48
+		local jar=block(lab,"Capped core sample",V(.67,1.24,.78),12.24,-1.08,z,glass,Enum.Material.Glass)
+		jar.Transparency=.3
+		block(lab,"Specimen cap",V(.76,.16,.88),12.24,-.37,z,deck)
+		block(lab,"Cabinet latch",V(.15,.18,.49),11.43,-2.92,z,silver)
+	end
+	block(lab,"Sterile preparation surface",V(4.24,.28,2.34),8.02,-2.06,36.78,white,nil,true)
+	block(lab,"Instrument stand",V(1.78,2.68,1.27),8.02,-3.5,36.78,blue)
+	taskLight(lab,CFrame.new(9.16,4.63,23.43),8.2,pale,.85)
+	taskLight(lab,CFrame.new(9.16,4.63,33.81),6.25,pale,.8)
+	sign(lab,"Wet lab identification","WET LAB  /  SAMPLE PREP",CFrame.new(8.72,2.48,38.62)*CFrame.Angles(0,math.pi,0),8,pale)
+end
 local function arrangeEquipment(world, shell, envelope, archive)
 	local pose=envelope.CFrame
 	local stations=world.Stations
@@ -410,22 +548,67 @@ local function arrangeEquipment(world, shell, envelope, archive)
 	} do envelope:SetAttribute(name,cf) end
 end
 
+local function widenLayout(world,shell,envelope)
+	local pose=envelope.CFrame
+	local function shift(object,x,y,z)
+		local offset=pose:VectorToWorldSpace(V(x,y,z))
+		object:PivotTo(object:GetPivot()+offset)
+	end
+	for name,delta in {
+		ENGINE=V(-3.5,0,0),OPTICS=V(3.4,0,0),SONAR=V(-3.4,0,0),
+		["Battery stack"]=V(-3.3,0,0),["CABIN LIGHTS"]=V(-3.5,0,0),
+		["LIFE SUPPORT"]=V(3.6,0,0),["Starboard airlock"]=V(3.61,0,0),
+		Section1=V(-3.6,0,0),Section2=V(-3.6,0,0),Section3=V(3.6,0,0),
+		Sampler=V(4.05,0,-1.55),
+	} do shift(world.Stations[name],delta.X,delta.Y,delta.Z) end
+	for _,name in {"Legend • CCTV   /   EXTERIOR","Camera desk","Hull status monitor"} do
+		shift(shell[name],3.45,0,0)
+	end
+	for _,p in shell["External ballast and propulsors"]:GetChildren() do
+		local x=pose:PointToObjectSpace(p.Position).X
+		shift(p,math.sign(x)*2.65,0,0)
+	end
+	for name,x in {
+		TetherAnchor=3.61,InsideLockSpawn=3.61,OutsideSpawn=4.15,
+		DiveCamera2=3.72,DiveCamera4=-3.72,WormWindow1=-3.61,WormWindow2=-3.61,WormWindow3=3.61,
+	} do shift(world[name],x,0,0) end
+	world.CageSpawn.CFrame=pose*CFrame.new(-1.25,-2,-15.55)
+	shift(world.DiveCamera3,0,1.05,5)
+	shift(world["Dive stage"]["Outer latch"],3.61,0,0)
+	shift(world.BarnacleSites.Site1,3.66,0,0)
+	shift(world.BarnacleSites.Site3,-3.66,0,0)
+	shift(world.BarnacleSites.Site4,-1.2,0,0)
+	for name,delta in {
+		PlankMount=V(-3.38,0,0), ExtinguisherMount=V(3.54,0,0),
+		MedicalMount=V(-3.68,0,1.55),IntercomMount=V(3.58,0,0),SonarBreakerMount=V(-3.55,0,0),
+	} do envelope:SetAttribute(name,envelope:GetAttribute(name)+delta) end
+	envelope.Size=V(halfWidth*2*beamScale,12,84)
+end
+
 function Refit.install(world)
 	local shell=world:WaitForChild("Pressure hull • Survey refit")
-	if shell:FindFirstChild("Kestrel observation submarine") then return end
+	local observation=shell:FindFirstChild("Kestrel observation submarine")
+	if observation and observation:GetAttribute("CompartmentLayout")==2 then return end
 	local envelope=world:WaitForChild("ShipEnvelope")
-	local storage=game:GetService("ServerStorage")
-	local archive=Instance.new("Folder")
-	archive.Name="Previous Kestrel geometry"
-	local previous=shell:FindFirstChild("Kestrel expedition refit")
-	if previous then previous.Parent=archive end
 	local group=Instance.new("Model")
 	group.Name="Kestrel observation submarine"
+	group:SetAttribute("CompartmentLayout",2)
 	meshHull(group,envelope.CFrame)
 	cabin(group,envelope.CFrame)
-	arrangeEquipment(world,shell,envelope,archive)
+	local storage=game:GetService("ServerStorage")
+	if observation then
+		observation.Name="Kestrel narrow observation cabin"
+		observation.Parent=storage
+	else
+		local archive=Instance.new("Folder")
+		archive.Name="Previous Kestrel geometry"
+		local previous=shell:FindFirstChild("Kestrel expedition refit")
+		if previous then previous.Parent=archive end
+		arrangeEquipment(world,shell,envelope,archive)
+		archive.Parent=storage
+	end
+	widenLayout(world,shell,envelope)
 	group.Parent=shell
-	archive.Parent=storage
 end
 
 return Refit
