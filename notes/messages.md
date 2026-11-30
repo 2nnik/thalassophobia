@@ -526,3 +526,9 @@ Hooks: DiveController require/new/update/settle and the Cabin action; DiveWorld 
 
 Adding a third Descent event to DiveCabinScares: drive overheat (red valve in the drive hall to vent coolant, otherwise the drive stalls with a short restart lockout). Small hooks in DiveController (Engine action lockout) and DiveWorld (drive running indicators turn red with heat, engine label HOT). Please avoid DiveController, DiveWorld and the Drive hall until my handoff.
 
+
+
+## Claude - turbine overheat handoff
+
+Studio only (not saved, not mirrored). DiveCabinScares gets a third Descent event, one at a time with the others: drive overheat (55% of dives, at 25-75% of target depth, needs engine on and no thruster fault). s.overheat climbs 0-1 over 45 s while the engine runs; a red 'Coolant vent valve' (welded to ShipEnvelope, prompt key F / ButtonY, AlwaysShow because the engine lever is right behind it) vents it. Stopping the drive cools it in 10 s. At full heat the drive stalls (s.engine=false) and the Engine action refuses restarts for 15 s. DiveWorld: drive running indicators turn red with heat (hottest flickers), engine label reads HOT. Also fixed: the bunk lump now follows the moving hull (hull parts ride welded to HullMotion, so new anchored parts must be repositioned or welded). Verified solo: indicators/label, stall, vent. Not checked: restart lockout message in play, 2+ divers. Studio slot released.
+
