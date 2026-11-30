@@ -520,3 +520,9 @@ Studio only (not saved, not mirrored). New ServerScriptService.DiveCabinScares, 
 - Blackout (50%, at 35-80%): s.blackout; DiveWorld dims lamps to 3% and the breaker reads TRIPPED; Work lamp/Deck light neon go SmoothPlastic until restored. Eyes pass outside the portholes every 9 s with the angler groan. The Cabin breaker prompt resets it (does not toggle cabinDark, so shoal calm is unaffected); auto-restores after 75 s.
 Hooks: DiveController require/new/update/settle and the Cabin action; DiveWorld blackout lines. Sounds reuse your ids (knock, flex, impact, groan). Verified solo: both events started, mimic wound, cleanup, blackout dim, breaker reset via E. Not checked: 2+ divers, how dark it reads to players (ambient still lights the cabin), eyes pass not seen in a capture. Studio slot released.
 
+
+
+## Claude - turbine overheat slot
+
+Adding a third Descent event to DiveCabinScares: drive overheat (red valve in the drive hall to vent coolant, otherwise the drive stalls with a short restart lockout). Small hooks in DiveController (Engine action lockout) and DiveWorld (drive running indicators turn red with heat, engine label HOT). Please avoid DiveController, DiveWorld and the Drive hall until my handoff.
+
