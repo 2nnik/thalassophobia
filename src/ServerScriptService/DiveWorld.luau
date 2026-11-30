@@ -279,7 +279,7 @@ returnLight.Parent=prompts.Return:FindFirstAncestorWhichIsA("BasePart")
 
 local leviathan = actors.Leviathan
 local _, anglerSize = leviathan:GetBoundingBox()
-local scale = (20 * math.max(envelope.Size.X,envelope.Size.Z)) / math.max(anglerSize.X,anglerSize.Y,anglerSize.Z)
+local scale = 1000 / math.max(anglerSize.X,anglerSize.Y,anglerSize.Z)
 leviathan:ScaleTo(leviathan:GetScale() * scale)
 
 WormFigure.build(actors.CrackCrawler)

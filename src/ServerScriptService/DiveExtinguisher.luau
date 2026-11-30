@@ -44,7 +44,9 @@ function Rack.install(stations)
 	end
 	local mount=Instance.new("Model")
 	mount.Name="Fire extinguisher rack"
-	local frame=CFrame.new(4.62,123.1,-9.04)
+	local envelope=stations.Parent.ShipEnvelope
+	local location=envelope:GetAttribute("ExtinguisherMount")
+	local frame=if location then envelope.CFrame*location else CFrame.new(4.62,123.1,-9.04)
 	local board=part(mount,"Red mounting plate",Vector3.new(1.55,2.8,.2),frame*CFrame.new(0,.18,-.43),red,true)
 	local panel=Instance.new("SurfaceGui")
 	panel.Face=Enum.NormalId.Back

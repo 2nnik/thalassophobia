@@ -57,7 +57,7 @@ function Rig.start(site)
 	local root=Instance.new("Model")
 	root.Name="Sonar isolation breaker"
 	local hull=site.HullMotion
-	local base=hull.CFrame*CFrame.new(21.7,-.35,-20.25)
+	local base=hull.CFrame*(site.ShipEnvelope:GetAttribute("SonarBreakerMount") or CFrame.new(21.7,-.35,-20.25))
 	local function mount(name,size,cf,color,material)
 		local p=part(root,name,size,base*cf,color,material)
 		p.Massless,p.Anchored=true,false

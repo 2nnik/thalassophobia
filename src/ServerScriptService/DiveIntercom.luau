@@ -14,7 +14,7 @@ function Intercom.start(site)
 	local holder=Instance.new("Model")
 	holder.Name="Surface Security intercom"
 	local hull=site.HullMotion
-	local origin=hull.CFrame*CFrame.new(-7.5,-.23,-20.64)
+	local origin=hull.CFrame*(site.ShipEnvelope:GetAttribute("IntercomMount") or CFrame.new(-7.5,-.23,-20.64))
 	local function part(name,size,offset,color,material)
 		local p=Instance.new("Part")
 		p.Name,p.Size,p.CFrame,p.Color=name,size,origin*CFrame.new(offset),color

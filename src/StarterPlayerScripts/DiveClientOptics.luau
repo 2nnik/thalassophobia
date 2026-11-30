@@ -150,22 +150,21 @@ return function(net, screen)
 			UI.line(map,a[1],a[2],b[1],b[2],color,width)
 		end
 	end
-	-- Bow faces the top. The stern narrows between its two steering planes.
-	local outline={{166,37},{152,40},{133,50},{120,66},{112,82},{111,117},{117,132},
-		{103,151},{125,145},{145,156},{166,162},{187,156},{207,145},{229,151},
-		{215,132},{221,117},{220,82},{212,66},{199,50},{180,40},{166,37}}
+	-- Bow dome, long pressure cabin and twin steering planes.
+	local outline={{166,36},{154,39},{143,47},{135,57},{135,141},
+		{124,153},{143,150},{155,161},{177,161},{189,150},{208,153},
+		{197,141},{197,57},{189,47},{178,39},{166,36}}
 	polyline(outline,green,1.65)
-	polyline({{123,64},{209,64}},soft,1)
-	polyline({{112,94},{151,94},{151,109},{220,109}},soft,1)
-	polyline({{121,132},{211,132}},soft,1)
+	polyline({{136,82},{197,82}},soft,1)
+	polyline({{136,120},{197,120}},soft,1)
 	label(map,"Bridge","BRIDGE",size(74,14),size(141,71),11,pale)
-	label(map,"Airlock","LOCK",size(42,14),size(181,116),10,soft)
-	label(map,"Engine","ENGINE",size(70,14),size(140,137),11,pale)
+	label(map,"Airlock","LOCK",size(42,14),size(151,95),10,soft)
+	label(map,"Engine","ENGINE",size(70,14),size(141,134),11,pale)
 	local routes={
 		{{166,37},{166,28}},
-		{{221,105},{263,105}},
-		{{166,162},{166,172}},
-		{{111,105},{68,105}},
+		{{197,104},{263,104}},
+		{{166,161},{166,172}},
+		{{135,104},{68,104}},
 	}
 	for _,route in routes do polyline(route,soft,1.5) end
 	local names={"BOW","STBD","STERN","PORT"}

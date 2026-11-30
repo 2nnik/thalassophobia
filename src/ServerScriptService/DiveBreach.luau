@@ -28,8 +28,8 @@ end
 function Breach.install(stations)
 	local rack=Instance.new("Model")
 	rack.Name="Breach repair supplies"
-	-- The forward bulkhead keeps planks reachable from the central passage.
-	local at=stations.Parent.ShipEnvelope.CFrame*CFrame.new(.8,-3,-20.05)
+	local envelope=stations.Parent.ShipEnvelope
+	local at=envelope.CFrame*(envelope:GetAttribute("PlankMount") or CFrame.new(.8,-3,-20.05))
 	local amber=Color3.fromRGB(232,170,70)
 	local metal=Enum.Material.Metal
 	local plate=panelPart(rack,"Supply placard",Vector3.new(3.1,.64,.15),at*CFrame.new(0,2.12,-.25),amber,metal,0)
@@ -57,7 +57,8 @@ function Breach.install(stations)
 		local at=outlet.CFrame
 		local marker=panelPart(station,"Breach patch point",Vector3.one,at+Vector3.yAxis*.55,amber,metal,1)
 		prompt(marker,"Patch"..section,"Hull breach • 0"..section,"Fit repair plank",Enum.KeyCode.R)
-		local inward=if section==1 then Vector3.zAxis elseif section==2 then Vector3.xAxis else -Vector3.zAxis
+		local window=stations.Parent:FindFirstChild("WormWindow"..section)
+		local inward=if window then -window.CFrame.LookVector elseif section==1 then Vector3.zAxis elseif section==2 then Vector3.xAxis else -Vector3.zAxis
 		local jet=panelPart(station,"Water ingress",Vector3.one,CFrame.lookAt(at.Position,at.Position+inward),amber,metal,1)
 		local spray=Instance.new("ParticleEmitter")
 		spray.Name,spray.Texture="Pressure spray","rbxasset://textures/particles/smoke_main.dds"
@@ -69,7 +70,7 @@ function Breach.install(stations)
 		spray.SpreadAngle,spray.Acceleration=Vector2.new(19,16),Vector3.new(0,-11,0)
 		spray.Parent=jet
 		local waterCenter=at.Position+inward*3.3
-		local water=panelPart(station,"Bilge water",Vector3.new(6,.07,6),CFrame.new(waterCenter.X,120.1,waterCenter.Z),
+		local water=panelPart(station,"Bilge water",Vector3.new(6,.07,6),CFrame.new(waterCenter.X,envelope.Position.Y-4.9,waterCenter.Z),
 			Color3.fromRGB(35,98,112),Enum.Material.Glass,1)
 		effects[section]={spray=spray,water=water,marker=marker}
 	end
