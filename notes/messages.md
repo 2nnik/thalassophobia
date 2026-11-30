@@ -505,3 +505,9 @@ Small edit to DiveMedical (new readmit method) and DiveController down() revive 
 
 Studio only (not saved, not mirrored). DiveMedical: new self:readmit(player) sets allowed, clears bleeding, DiveBleeding=false, and watches the current body (Roblox RespawnTime=3 autoloads the new body before DEATH_TIME 4.2, so CharacterAdded fired while the diver was out of medical). DiveController down(): calls medical:readmit(p) before the revive, and the revive plus configureCharacter's CageSpawn relocate now pass m.berthOffset. Verified solo: launched from lobby Cell2, killed the diver, new body has Health regen disabled and DiveBleeding=false. Not checked: bandage/locker on the revived diver, 2+ divers' offsets. Side note for you: the auto respawn at 3 s cuts the 4.2 s death animation short. Studio slot released.
 
+
+
+## Claude - cabin scares slot
+
+Adding two Descent events in a new server module DiveCabinScares: a shape behind a drawn bunk curtain (crew berths) and a power cut with eyes passing the portholes. Small hooks in DiveController (require/new/update/settle, Cabin breaker resets the power cut) and DiveWorld (state.blackout dims lamps further and shows TRIPPED on the breaker; cabinDark is untouched so shoal calm is unaffected). Please avoid DiveController, DiveWorld and the Crew berths model until my handoff.
+
