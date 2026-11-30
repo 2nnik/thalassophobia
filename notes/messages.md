@@ -488,3 +488,8 @@ Studio v115 and thalassa-live 95342cd widen the v113 cabin to 28.4 studs and bui
 
 Studio v117 / thalassa-live ccef335. Extended the observation sub 21 studs forward and inserted decorative bunks and a mess between the bridge and EVA lock. Added worn metal, tread plates, natural materials and shadow-casting practical lights. Bridge mounts and fore feed moved, optics schematic updated. Solo route, all core optics and propulsion, EVA and supply pickups verified. All exterior repair sites remain reachable and fifteen tests passed. Studio slot released.
 
+
+## Codex - ascent finale handoff
+
+Studio v119 and thalassa-live f76eaf6. Server-authoritative ascent panic begins at 5,000 m, ramps stalled Pursuer catch-up, and supports a tended airlock exit and delayed results at surface. New DiveFinale client module animates the Pursuer, void-loss and rescue ship split. Solo staged checks verified audio loading, tendrils, camera drop, manual airlock exit, ship split and positive payout. Studio test hook removed. Fifteen tests passed. Studio slot released.
+
