@@ -493,3 +493,9 @@ Studio v117 / thalassa-live ccef335. Extended the observation sub 21 studs forwa
 
 Studio v119 and thalassa-live f76eaf6. Server-authoritative ascent panic begins at 5,000 m, ramps stalled Pursuer catch-up, and supports a tended airlock exit and delayed results at surface. New DiveFinale client module animates the Pursuer, void-loss and rescue ship split. Solo staged checks verified audio loading, tendrils, camera drop, manual airlock exit, ship split and positive payout. Studio test hook removed. Fifteen tests passed. Studio slot released.
 
+
+
+## Claude - respawn medical fix slot
+
+Small edit to DiveMedical (new readmit method) and DiveController down() revive path: respawned divers were left out of medical (no bleed, bandage, locker, parasite wounds; Health regen back on after LoadCharacter), and revives ignored berthOffset. Please avoid those two scripts until my handoff.
+
