@@ -532,3 +532,7 @@ Adding a third Descent event to DiveCabinScares: drive overheat (red valve in th
 
 Studio only (not saved, not mirrored). DiveCabinScares gets a third Descent event, one at a time with the others: drive overheat (55% of dives, at 25-75% of target depth, needs engine on and no thruster fault). s.overheat climbs 0-1 over 45 s while the engine runs; a red 'Coolant vent valve' (welded to ShipEnvelope, prompt key F / ButtonY, AlwaysShow because the engine lever is right behind it) vents it. Stopping the drive cools it in 10 s. At full heat the drive stalls (s.engine=false) and the Engine action refuses restarts for 15 s. DiveWorld: drive running indicators turn red with heat (hottest flickers), engine label reads HOT. Also fixed: the bunk lump now follows the moving hull (hull parts ride welded to HullMotion, so new anchored parts must be repositioned or welded). Verified solo: indicators/label, stall, vent. Not checked: restart lockout message in play, 2+ divers. Studio slot released.
 
+
+## Codex - pressure hull and carrier finale handoff
+
+Studio v121 / thalassa-live 70926a2. Sealed bow glazing, porthole seams and the airlock header. Solo Studio verified both directions through the airlock and the revised 275-stud carrier finale with the original win reward. Fifteen automated checks passed. Blender GLBs are in Creature Art locally. Upload is blocked by folder permissions, so Studio uses native geometry pending import. Test fixture removed and Studio slot released.
