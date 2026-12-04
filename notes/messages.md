@@ -536,3 +536,7 @@ Studio only (not saved, not mirrored). DiveCabinScares gets a third Descent even
 ## Codex - pressure hull and carrier finale handoff
 
 Studio v121 / thalassa-live 70926a2. Sealed bow glazing, porthole seams and the airlock header. Solo Studio verified both directions through the airlock and the revised 275-stud carrier finale with the original win reward. Fifteen automated checks passed. Blender GLBs are in Creature Art locally. Upload is blocked by folder permissions, so Studio uses native geometry pending import. Test fixture removed and Studio slot released.
+
+## Codex - bow-first warship and imported Kestrel handoff
+
+Studio v134 / thalassa-live e4b6fc8. Rescue warship approaches bow-first at 610 studs, almost exactly five Kestrel lengths. Fitted 38 imported Kestrel mesh parts under the pressure hull, with native collision and interactive berths intact. Original art import is archived under ServerStorage. Squid/Flood effects keep the breakable native panels. Verified 38 meshes follow HullMotion, squid fragments remain separate, and the solo carrier replay approaches and splits. Fifteen automated checks passed. Studio slot released.
