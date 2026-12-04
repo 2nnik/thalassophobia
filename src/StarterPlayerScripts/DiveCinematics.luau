@@ -76,11 +76,16 @@ local function cloneHull(scene, world)
 	for _,name in hullNames do
 		local group=world:FindFirstChild(name)
 		if not group then continue end
+		local finish=group:FindFirstChild("Kestrel Blender finish")
 		for _,source in group:GetDescendants() do
-			if not source:IsA("BasePart") or source.Transparency>=.98
-				or source.LocalTransparencyModifier>=.98 then continue end
+			if not source:IsA("BasePart") or source.LocalTransparencyModifier>=.98 then continue end
+			-- The imported meshes span both halves. Use the segmented hull when tearing it apart.
+			local imported=finish and source:IsDescendantOf(finish)
+			local transparency=source:GetAttribute("PreBlenderTransparency") or source.Transparency
+			if transparency>=.98 and not imported then continue end
 			scene.hidden[source]=source.LocalTransparencyModifier
 			source.LocalTransparencyModifier=1
+			if imported then continue end
 			local temp
 			if source:IsA("MeshPart") or source:IsA("UnionOperation") then
 				temp=source:Clone()
@@ -89,13 +94,14 @@ local function cloneHull(scene, world)
 					temp.Parent=scene.halves[if shipOrigin:PointToObjectSpace(source.Position).Z<0 then 1 else 2]
 					temp.Anchored,temp.CanCollide,temp.CanQuery,temp.CanTouch=true,false,false,false
 					temp.LocalTransparencyModifier=0
+				temp.Transparency=transparency
 				end
 			else
 				local class=if source:IsA("WedgePart") then "WedgePart" elseif source:IsA("CornerWedgePart") then "CornerWedgePart" else "Part"
 				temp=make(class,scene.halves[if shipOrigin:PointToObjectSpace(source.Position).Z<0 then 1 else 2],{
 					Name="Hull fragment",Anchored=true,CanCollide=false,CanQuery=false,CanTouch=false,CastShadow=false,
 					Size=source.Size,CFrame=source.CFrame,Color=source.Color,Material=source.Material,
-					Transparency=source.Transparency,Reflectance=source.Reflectance,
+					Transparency=transparency,Reflectance=source.Reflectance,
 				})
 				if class=="Part" and source:IsA("Part") then temp.Shape=source.Shape end
 				local mesh=source:FindFirstChildOfClass("DataModelMesh")

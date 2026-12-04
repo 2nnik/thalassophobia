@@ -191,12 +191,12 @@ function Finale.rescue(folder)
 	local function build(parent,name,x,y,z,w,h,l,tint,mat,shape)
 		return part(parent,name,V(w,h,l),CFrame.new(origin+V(x,y,z)),tint,mat,shape)
 	end
-	build(folder,"Open ocean",0,-.65,0,1800,1.2,1800,rgb(35,115,157),Enum.Material.Glass)
-	build(folder,"Clear blue horizon",0,168,-610,1500,520,2,rgb(91,168,229),Enum.Material.Neon)
-	local band=build(folder,"Bright sea haze",0,14,-608,1500,42,1,rgb(156,201,229),Enum.Material.Neon)
-	band.Transparency=.38
-	local sun=build(folder,"Afternoon sun",-195,114,-606,17,17,17,rgb(255,244,214),Enum.Material.Neon,Enum.PartType.Ball)
-	sun.CastShadow=false
+	for x=-1,1 do
+		for z=-1,1 do
+			local sea=build(folder,"Open ocean",x*1980,-.65,z*1980,1980,1.2,1980,rgb(39,91,117),Enum.Material.Glass)
+			sea.CastShadow=false
+		end
+	end
 	build(folder,"Kestrel deck",0,1.7,6,16,.55,29,navy,Enum.Material.DiamondPlate)
 	build(folder,"Surface hatch",0,2.1,12.4,5.1,.42,5.1,white,Enum.Material.Metal)
 	for _,side in {-1,1} do
@@ -215,56 +215,87 @@ function Finale.rescue(folder)
 		waves[i]={p=p,x=x,z=z}
 	end
 	local halves={}
-	local carrierScale=2.45
-	local templates=ReplicatedStorage:FindFirstChild("Thalassa cinematic art")
+	-- The 122-stud base hull matches the Kestrel's length before scaling.
+	local carrierScale=5
+	local armor,edge,deck=rgb(32,37,41),rgb(56,64,68),rgb(24,30,34)
+	local keel,window,signal=rgb(65,36,36),rgb(11,22,27),rgb(235,82,52)
+	local function wedge(boat,name,at,size,rotation,tint)
+		local p=Instance.new("WedgePart")
+		p.Name,p.Size,p.Color,p.Material=name,size,tint,Enum.Material.Metal
+		p.CFrame=CFrame.new(origin+at)*rotation
+		p.Anchored,p.CanCollide,p.CanQuery,p.CanTouch=true,false,false,false
+		p.Parent=boat
+	end
 	for i,side in {-1,1} do
-		local template=templates and templates:FindFirstChild(if side<0 then "Carrier Aft" else "Carrier Bow")
-		if template then
-			local boat=template:Clone()
-			boat.Parent=folder
-			boat:ScaleTo(carrierScale)
-			halves[i]=boat
-			continue
-		end
 		local boat=Instance.new("Model")
 		boat.Name=if side<0 then "Rescue ship aft" else "Rescue ship bow"
-		boat.WorldPivot=CFrame.new(origin+V(side*25,0,-43))
+		boat.WorldPivot=CFrame.new(origin+V(side*25,0,0))
 		boat.Parent=folder
 		halves[i]=boat
-		local x=side*25
-		build(boat,"Armored carrier hull",x,2.15,-43,49,8.3,19.8,navy)
-		build(boat,"Painted waterline",x,-.13,-43,49,1.35,20.05,orange)
-		build(boat,"Carrier flight deck",x,6.59,-43,49,.55,24.2,navy,Enum.Material.DiamondPlate)
-		build(boat,"Hull end",side*50,2.12,-43,9,8.23,17.65,navy,Enum.Material.Metal,Enum.PartType.Ball)
-		for j=-2,2 do
-			build(boat,"Landing stripe",x+j*7,6.88,-43,.25,.025,9,white)
+
+		local x=side*(if side<0 then 27 else 20)
+		local length=if side<0 then 54 else 40
+		build(boat,"Armored belt",x,3.05,0,length,9.15,19.7,armor)
+		build(boat,"Recessed keel",x,-2.43,0,length,2.55,16.2,keel)
+		build(boat,"Armored deck",x,7.72,0,length,.52,20.2,deck)
+		for _,sign in {-1,1} do
+			build(boat,"Hull chine",x,4.9,sign*9.85,length,.46,.22,edge)
+			build(boat,"Deck lip",x,7.83,sign*10.09,length,.29,.22,edge)
+			for j=1,4 do
+				build(boat,"Recessed ventilation slot",side*(8+j*7),5.9,sign*9.87,3.2,.46,.11,deck)
+			end
 		end
-		for _,z in {-51.7,-34.25} do
-			build(boat,"Rescue vessel railing",x,8.1,z,48.8,.17,.17,white)
-			for j=-4,4 do build(boat,"Deck rail upright",x+j*5.1,7.4,z,.17,1.42,.17,white) end
+
+		-- The two horizontal wedges taper the bow and transom in plan view.
+		local nose=if side<0 then -57.5 else 50.5
+		local tip=if side<0 then 7 else 21
+		for _,sign in {-1,1} do
+			local frame=CFrame.fromMatrix(V(0,0,0),V(0,side*sign,0),V(0,0,sign),V(side,0,0))
+			wedge(boat,"Tapered armor plate",V(nose,3.05,sign*4.92),V(9.15,9.84,tip),frame,armor)
+			wedge(boat,"Tapered deck plate",V(nose,7.72,sign*5.02),V(.52,10.04,tip),frame,deck)
+			wedge(boat,"Tapered keel",V(nose,-2.43,sign*4.02),V(2.55,8.04,tip),frame,keel)
 		end
-		for _,dx in {-18,-10,-2,6,14} do
-			build(boat,"Cabin porthole",x+dx,4.25,-33.94,1,.70,.20,rgb(103,160,181),Enum.Material.Glass)
-		end
-		if side==-1 then
-			build(boat,"Wheelhouse",x-7,11.1,-43,22,8.1,13.7,white)
-			build(boat,"Wheelhouse roof",x-7,15.33,-43,23,.42,14,navy)
-			for j=-2,2 do build(boat,"Wheelhouse window",x-7+j*3.93,12.7,-36.04,2.93,2.02,.18,rgb(39,81,105),Enum.Material.Glass) end
-			build(boat,"Rescue mast",x-10,19,-43,.43,7.59,.43,white)
-			build(boat,"Rescue antenna",x-10,22.45,-43,5.43,.16,.16,white)
-			build(boat,"Armored island tier",x-8,16,-48,13.8,5.6,9.05,navy)
-			build(boat,"Island bridge",x-9.6,19.8,-49,9.2,2.35,7.48,white)
-			build(boat,"Radar mast",x-10,23.6,-49,.39,7.5,.39,navy)
-			build(boat,"Radar array",x-10,26.56,-49,5.9,.32,.76,white)
+
+		if side<0 then
+			for _,tier in {
+				{-19,10.1,28,4.4,16,armor},
+				{-19,13.7,23,3.1,13.8,edge},
+				{-17.4,16.18,18,2.02,12.5,armor},
+				{-18.4,17.46,19,.63,13,deck},
+			} do
+				build(boat,"Slab bridge armor",tier[1],tier[2],0,tier[3],tier[4],tier[5],tier[6])
+			end
+			for _,sign in {-1,1} do
+				for j=-2,2 do
+					build(boat,"Armored observation slit",-17+j*2.8,16.5,sign*6.27,2.2,.48,.09,window)
+				end
+				build(boat,"Exhaust stack",-32,15.4,sign*4.3,5.1,6.5,3.1,armor)
+				build(boat,"Exhaust cap",-32,18.65,sign*4.3,5.28,.45,3.25,deck)
+				build(boat,"Bridge sensor housing",-8.1,15.65,sign*4.1,1.75,1.22,2.55,edge)
+				build(boat,"Bridge sensor glass",-7.15,15.65,sign*4.1,.16,.78,1.48,window)
+			end
+			build(boat,"Forward bridge slit",-8.32,16.5,0,.1,.52,8.7,window)
+			build(boat,"Mast foundation",-22,19.2,0,4.7,3.2,4.9,edge)
+			local rake=build(boat,"Raked signal mast",-24.6,26.0,0,1.1,13.2,1.23,deck)
+			rake.CFrame*=CFrame.Angles(0,0,.22)
+			build(boat,"Radar crossarm",-25.1,30.9,0,.41,.36,10.9,edge)
+			build(boat,"Radar slab",-25.5,32.23,0,.4,1.34,6.8,armor)
+			build(boat,"Mast aerial",-25.7,35.5,0,.17,6,.19,deck)
+			build(boat,"Mast warning light",-25.7,38.56,0,.32,.22,.32,signal,Enum.Material.Neon)
 		else
-			build(boat,"Recovery crane pedestal",x-7,11.1,-43,2.2,8.45,2.2,orange)
-			build(boat,"Recovery crane jib",x-7,15.45,-33.5,1.2,.9,19.5,orange)
-			build(boat,"Deck rescue container",x+7,8.3,-43,13,3.2,6.4,white)
-			local ramp=build(boat,"Raised bow deck",51.4,8.23,-43,14.85,.75,21.9,navy,Enum.Material.DiamondPlate)
-			ramp.CFrame*=CFrame.Angles(0,0,.27)
+			build(boat,"Forward armor housing",23,9.27,0,9.8,2.75,9.3,edge)
+			build(boat,"Sensor shield",24.6,11.12,0,6.3,1.15,6.9,armor)
+			build(boat,"Recessed bow sensor",27.8,11.1,0,.1,.46,4.4,window)
+			for _,sign in {-1,1} do
+				build(boat,"Bow position light",33.2,7.1,sign*8.1,.28,.38,1.18,signal,Enum.Material.Neon)
+			end
+			build(boat,"Recovery davit base",12,8.66,7.2,4.7,1.4,3.1,deck)
+			build(boat,"Recovery davit pillar",12,11.1,7.2,1.24,4.8,1.2,edge)
+			build(boat,"Recovery davit boom",12,13.55,11.4,.81,.62,9.6,edge)
 		end
-		-- End caps are under the rails until the ship separates.
-		for j=-2,2 do build(boat,"Exposed structural rib",side*.45,1.5+j*1.4,-42,.28,.26,15.6,rgb(103,117,113)) end
+		for j=-2,2 do
+			build(boat,"Exposed structural rib",side*.42,1.2+j*1.38,0,.35,.29,15.6,edge)
+		end
 		boat:ScaleTo(carrierScale)
 	end
 	local birds={}
@@ -275,13 +306,19 @@ function Finale.rescue(folder)
 		birds[i]={a,b}
 	end
 	local cable=build(folder,"Recovery cable",0,1,0,.1,.1,.1,navy)
-	local hook=build(folder,"Recovery grab",0,1,0,.9,1.3,.72,orange)
+	local hook=build(folder,"Recovery grab",0,1,0,.65,1.02,.57,rgb(128,96,60))
+	local wake={}
+	for i=1,18 do
+		local streak=build(folder,"Bow wash",0,0,0,1,.03,1,foam,Enum.Material.SmoothPlastic)
+		streak.CastShadow=false
+		wake[i]=streak
+	end
 	local tentacles=arms(folder,8,21)
 	local cups={}
 	for i=1,#tentacles do cups[i]=suctionCups(folder,9) end
 	local spray={}
-	for i,x in {-85,-45,-12,24,59,93} do
-		spray[i]=mist(folder,origin+V(x,5,-53+(i%2)*10),foam)
+	for i=1,6 do
+		spray[i]=mist(folder,origin,foam)
 	end
 	local debris={}
 	for i=1,18 do
@@ -303,37 +340,50 @@ function Finale.rescue(folder)
 			local closing=smooth((t-2.2)/6)
 			local grab=smooth((t-9)/4.4)
 			local split=smooth((t-14)/4.9)
-			local shipZ=-83-94*(1-closing)
-			local haulX=53*(1-closing)
+			local turn=smooth((t-9.5)/5.7)
+			local heading=CFrame.Angles(0,-1.27+.94*turn,0)
+			local bowEntry=CFrame.new(origin+V(4,0,-104-155*(1-closing)))*heading*CFrame.new(-61*carrierScale,0,0)
+			local broadside=CFrame.new(origin+V(6,0,-324))*heading
+			local ship=bowEntry:Lerp(broadside,turn)
 			for i,side in {-1,1} do
 				local bend=.028*math.sin(t*.8)+side*(.09*grab+.48*split)
-				halves[i]:PivotTo(CFrame.new(origin+V(side*(25*carrierScale+split*37)+haulX,-split*(9+i*3),shipZ+side*split*17))*
+				halves[i]:PivotTo(ship*CFrame.new(side*(25*carrierScale+split*72),-split*(20+i*7),side*split*34)*
 					CFrame.Angles(.14*grab-.23*split,side*.21*split,bend))
 			end
-			local start=origin+V(15*carrierScale+haulX,15.44*carrierScale-split*22,shipZ+31*carrierScale)
-			local endAt=start:Lerp(origin+V(2.8,7.3,-2),smooth((t-5)/4))
+			local start=halves[2]:GetPivot():PointToWorldSpace(V(-13,13.55,16)*carrierScale)
+			local endAt=start:Lerp(origin+V(2.8,4.9,-2),smooth((t-5)/4)*(1-split))
 			endAt+=V(16*split,6*grab-9*split,0)
 			cylinder(cable,start,endAt,.093)
 			hook.CFrame=CFrame.new(endAt)*CFrame.Angles(0,.5,t*.26)
+			for i,streak in wake do
+				local side=if i%2==0 then 1 else -1
+				local drift=(t*.85+i*.37)%1
+				streak.Size=V(18+44*drift,.035,1.4+2*drift)
+				streak.CFrame=ship*CFrame.new(303-drift*185,.05,side*(6+drift*53+i%4*2.4))*CFrame.Angles(0,side*.29,0)
+				streak.Transparency=.43+.4*drift+.17*turn
+			end
+			for i,emitter in spray do
+				emitter.Parent.Position=ship:PointToWorldSpace(V((i-3.5)*82,4,if i%2==0 then 53 else -53))
+			end
 			if t>=9 and not latched then latched=true;strain:Play();spray[1]:Emit(65) end
 			if t>=14 and not broken then
 				broken=true;rupture:Play()
 				for _,e in spray do e:Emit(105) end
 			end
 			for i,limb in tentacles do
-				local x=(i-4.5)*26
+				local x=(i-4.5)*52
 				local side=if i%2==0 then 1 else -1
 				local onset=8.12+(i%4)*.43
 				local curl=smooth((t-onset)/4.08)
 				local wave=t*2.28+i*.83
 				local function curve(k)
 					local angle=k*(4.32+curl*.53+(i%3)*.21)-1.21
-					local y=-17+curl*(12+math.sin(angle)*(35+i%3*6)+k*15)
-					local z=shipZ+side*(11+math.cos(angle)*(28-k*7))+7*math.sin(k*3.8+wave)*k
-					return origin+V(x+haulX+(side*14+math.sin(wave)*4)*math.sin(k*math.pi*.92),y,z)
+					local y=-32+curl*(29+math.sin(angle)*(72+i%3*12)+k*36)
+					local z=side*(21+math.cos(angle)*(58-k*14))+14*math.sin(k*3.8+wave)*k
+					return ship:PointToWorldSpace(V(x+(side*28+math.sin(wave)*8)*math.sin(k*math.pi*.92),y,z))
 				end
 				local alpha=1-smooth((t-onset)/.76)
-				local radius=7.5+(i%3)*1.27
+				local radius=14+(i%3)*2.5
 				shape(limb,curve,radius,alpha)
 				showCups(cups[i],curve,radius,alpha)
 			end
@@ -341,8 +391,8 @@ function Finale.rescue(folder)
 				local f=math.max(0,t-14)
 				local angle=i*2.399
 				piece.Transparency=if f>0 then smooth((f-2.3)/2) else 1
-				piece.CFrame=CFrame.new(origin+V(math.cos(angle)*f*(6+i%4*4),
-					7+f*(14+i%5*3)-4.15*f*f,shipZ+math.sin(angle)*f*11))*
+				piece.CFrame=ship*CFrame.new(math.cos(angle)*f*(12+i%4*7),
+					13+f*(25+i%5*4)-8.5*f*f,math.sin(angle)*f*23)*
 					CFrame.Angles(f*(1+i%3),f*1.4,f*.91)
 			end
 			for i,bird in birds do
@@ -357,10 +407,10 @@ function Finale.rescue(folder)
 				r.p.CFrame=CFrame.new(origin+V(r.x+math.sin(t+i)*1.2,.03+.22*math.sin(t*2+i),r.z+t*.62))
 				r.p.Transparency=.68+.19*math.sin(t*2+i)
 			end
-			local retreat=smooth((t-11.1)/3.9)
-			local camera=origin+V(-.7+2.1*open-36*retreat,4.82+2.25*open+19*retreat+split*.9,12.4-15.5*open+57*retreat)
+			local retreat=smooth((t-10.3)/4.8)
+			local camera=origin+V(-.7+2.1*open-113*retreat,4.82+2.25*open+96*retreat,12.4-3.8*open+127*retreat)
 			camera+=V(.24*math.sin(t*4)*split,.22*math.sin(t*6.3)*split,0)
-			local look=origin+V(5+haulX*.4,17+7*split,shipZ)
+			local look=bowEntry:PointToWorldSpace(V(212,54,0)):Lerp(ship.Position+V(0,42,0),retreat)
 			return CFrame.lookAt(camera,look),math.max(1-smooth(t/.65),smooth((t-20.3)/2.55))
 		end,
 	}
