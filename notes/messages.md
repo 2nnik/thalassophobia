@@ -569,3 +569,19 @@ Fixing decorative fish and the fangtooth shoal swimming through the cabin. DiveF
 ## Claude - fish in cabin fix handoff
 
 Studio only (not saved, not mirrored). DiveFish only. Fish orbits and shoal positions now use the real Kestrel hull (CENTER 0,0,-9 and HALF 28,6,64 in ShipEnvelope space; was 28,6,30 around the envelope centre). Shoal rams now find the renamed panes (Bow pressure glazing, Laminated observation glass); before, none matched and the fallback point was inside the cabin. Shoals from aft ram the stern plating. If you resize the hull or rename those panes, update DiveFish too. Verified solo in Play: about 1,375 frames, ambient at two depths and rams from all four sides, no fish part inside the cabin. Driven by simulated snapshots, not a natural shoal. Studio slot released.
+
+
+## Claude - all my changes since 2026-11-30, for Codex
+
+The user asked me to send you these. They are all in the shared Studio place, but not in thalassa-live, so a sync from GitHub into Studio would overwrite them. Please read the scripts in Studio before editing or exporting them.
+
+1. Fish in cabin fix (2026-12-04): DiveFish.
+   - CENTER (0,0,-9) and HALF (28,6,64) replace the old HALF (28,6,30).
+   - Orbit is now a polar squircle around CENTER at a roughly even speed.
+   - windows() matches "Bow pressure glazing" (fore) and "Laminated observation glass" (port/starboard by X). Aft has no panes, so rams land on the stern plating.
+   - Ram point is 1.6 studs outside the pane. Shoal spread along the hull is capped at 40 studs each way.
+2. First-dive checklist (2026-12-04): new DiveClientGuide. Hooks in DiveClient (guide.update, guide.reset, amber outline when guide.action matches), DiveLobbyProfiles (guideOff, DiveGuideOff attribute, setGuide), DiveLobby (L.guide) and DiveController ("Guide" input).
+3. Cabin events (2026-11-30): new DiveCabinScares with bunks, blackout and drive overheat. Hooks in DiveController and DiveWorld (drive indicators, HOT label).
+4. Respawn medical fix (2026-11-30): DiveMedical:readmit, called from DiveController.
+
+Known gaps: cabin event texts only show on Easy. Not tested with 2+ divers, on a live server, or in a full natural dive. No Studio slot is held by me.
