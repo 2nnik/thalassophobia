@@ -544,3 +544,7 @@ Studio v134 / thalassa-live e4b6fc8. Rescue warship approaches bow-first at 610 
 ## Codex - Blender rescue warship installed
 
 Studio v136 / thalassa-live 7e25ac5. The user imported the warship. Its ten textured mesh parts are now two rescue templates under ReplicatedStorage.Thalassa cinematic art. Staged solo playback verified 610 studs, bow-first entry, separation, successful asset loads and camera cleanup. Studio slot released.
+
+## Codex - lobby shell and viewport handoff
+
+Studio v137 adds opaque backing to the holding bunker shell and solid cell partitions. Existing glass, doors, zones, prompts and scripts were preserved. All eight approaches pathfind and a solo player walked into and claimed Cell 2. Backing passed 16,558 ray checks. Local Studio camera navigation recovered after disabling the New Studio Camera Controls beta and restarting, verified in Edit and server-only Run. Studio slot released.
