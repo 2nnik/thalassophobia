@@ -219,6 +219,10 @@ function Finale.rescue(folder)
 	local carrierScale=5
 	local armor,edge,deck=rgb(32,37,41),rgb(56,64,68),rgb(24,30,34)
 	local keel,window,signal=rgb(65,36,36),rgb(11,22,27),rgb(235,82,52)
+	local art=ReplicatedStorage:FindFirstChild("Thalassa cinematic art")
+	local aft=art and art:FindFirstChild("Carrier Aft")
+	local bow=art and art:FindFirstChild("Carrier Bow")
+	local useImported=aft and aft:IsA("Model") and bow and bow:IsA("Model")
 	local function wedge(boat,name,at,size,rotation,tint)
 		local p=Instance.new("WedgePart")
 		p.Name,p.Size,p.Color,p.Material=name,size,tint,Enum.Material.Metal
@@ -227,6 +231,15 @@ function Finale.rescue(folder)
 		p.Parent=boat
 	end
 	for i,side in {-1,1} do
+		if useImported then
+			local template=if side<0 then aft else bow
+			local boat=template:Clone()
+			boat.Name=if side<0 then "Rescue ship aft" else "Rescue ship bow"
+			boat:ScaleTo(carrierScale)
+			boat.Parent=folder
+			halves[i]=boat
+			continue
+		end
 		local boat=Instance.new("Model")
 		boat.Name=if side<0 then "Rescue ship aft" else "Rescue ship bow"
 		boat.WorldPivot=CFrame.new(origin+V(side*25,0,0))
