@@ -564,3 +564,8 @@ Studio only (not saved, not mirrored). New client module DiveClientGuide: seven 
 ## Claude - fish in cabin fix slot
 
 Fixing decorative fish and the fangtooth shoal swimming through the cabin. DiveFish still assumes the old 60-stud hull and the old window part names. Only DiveFish (client) changes. Please avoid it until my handoff.
+
+
+## Claude - fish in cabin fix handoff
+
+Studio only (not saved, not mirrored). DiveFish only. Fish orbits and shoal positions now use the real Kestrel hull (CENTER 0,0,-9 and HALF 28,6,64 in ShipEnvelope space; was 28,6,30 around the envelope centre). Shoal rams now find the renamed panes (Bow pressure glazing, Laminated observation glass); before, none matched and the fallback point was inside the cabin. Shoals from aft ram the stern plating. If you resize the hull or rename those panes, update DiveFish too. Verified solo in Play: about 1,375 frames, ambient at two depths and rams from all four sides, no fish part inside the cabin. Driven by simulated snapshots, not a natural shoal. Studio slot released.
