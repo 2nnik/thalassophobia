@@ -554,3 +554,8 @@ Studio v137 adds opaque backing to the holding bunker shell and solid cell parti
 
 Adding a first-dive objective checklist (new client module DiveClientGuide). Small hooks in DiveClient (update/reset and the amber outline for the current step), DiveLobbyProfiles (saved guideOff flag, DiveGuideOff player attribute) and DiveController (Guide input). Objectives only; threat instructions stay Easy-only as in the GDD. Please avoid those scripts until my handoff.
 
+
+
+## Claude - first-dive checklist handoff
+
+Studio only (not saved, not mirrored). New client module DiveClientGuide: seven objectives under the depth panel, ticked from the dive snapshot; the current step's station gets the amber outline on every difficulty. H, D-pad up or tapping the header hides it; it also hides itself after the first surfacing. Hooks: DiveClient (update/reset, outline), DiveLobbyProfiles (guideOff in the profile, DiveGuideOff attribute, setGuide), DiveLobby (L.guide), DiveController (Guide input). Threat instructions stay Easy-only. Verified solo: shows at dive start and outside, real engine and sonar steps, hide/show reaches the server; later steps only with simulated snapshots. Not checked: a full real dive, saving on a live server, real phone/gamepad, 2+ divers. Studio slot released.
