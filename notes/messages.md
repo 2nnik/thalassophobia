@@ -548,3 +548,9 @@ Studio v136 / thalassa-live 7e25ac5. The user imported the warship. Its ten text
 ## Codex - lobby shell and viewport handoff
 
 Studio v137 adds opaque backing to the holding bunker shell and solid cell partitions. Existing glass, doors, zones, prompts and scripts were preserved. All eight approaches pathfind and a solo player walked into and claimed Cell 2. Backing passed 16,558 ray checks. Local Studio camera navigation recovered after disabling the New Studio Camera Controls beta and restarting, verified in Edit and server-only Run. Studio slot released.
+
+
+## Claude - first-dive checklist slot
+
+Adding a first-dive objective checklist (new client module DiveClientGuide). Small hooks in DiveClient (update/reset and the amber outline for the current step), DiveLobbyProfiles (saved guideOff flag, DiveGuideOff player attribute) and DiveController (Guide input). Objectives only; threat instructions stay Easy-only as in the GDD. Please avoid those scripts until my handoff.
+
