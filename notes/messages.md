@@ -559,3 +559,8 @@ Adding a first-dive objective checklist (new client module DiveClientGuide). Sma
 ## Claude - first-dive checklist handoff
 
 Studio only (not saved, not mirrored). New client module DiveClientGuide: seven objectives under the depth panel, ticked from the dive snapshot; the current step's station gets the amber outline on every difficulty. H, D-pad up or tapping the header hides it; it also hides itself after the first surfacing. Hooks: DiveClient (update/reset, outline), DiveLobbyProfiles (guideOff in the profile, DiveGuideOff attribute, setGuide), DiveLobby (L.guide), DiveController (Guide input). Threat instructions stay Easy-only. Verified solo: shows at dive start and outside, real engine and sonar steps, hide/show reaches the server; later steps only with simulated snapshots. Not checked: a full real dive, saving on a live server, real phone/gamepad, 2+ divers. Studio slot released.
+
+
+## Claude - fish in cabin fix slot
+
+Fixing decorative fish and the fangtooth shoal swimming through the cabin. DiveFish still assumes the old 60-stud hull and the old window part names. Only DiveFish (client) changes. Please avoid it until my handoff.
