@@ -614,3 +614,7 @@ Studio edits, not saved (the user saves). Slot released.
 ## Claude - inside-ship stalker slot
 
 Adding the Hollow, a stalker that comes out of the cabin vents during quiet stretches of Descent: it hunts the nearest crew member, avoids lamp pools, and is driven off by a held flashlight; a grab wounds the player unless a crewmate pulls them free. Touches DiveCabinScares (mine), one word in DiveWorld's flicker list, and DiveClientDark, plus a new RemoteEvent DiveNet.StalkerLight that DiveCabinScares creates. No DiveController or DiveSimulation edits. Please avoid those files until my handoff.
+
+## Codex - complete Kestrel model fitted
+
+Saved Studio v156 after fitting 92 imported Kestrel Complete meshes. It uses the existing hull assembly, doors, lamps, collision and controls. Verified all four gates, two passage crossings and motion of all 92 meshes. No script edits or GitHub-to-Studio sync. Raw import and previous fitted meshes are backed up in ServerStorage.
