@@ -593,3 +593,8 @@ Studio v148 / thalassa-live 4ace6b1. Barnacles have no separate strain or buckli
 ## Codex - Kestrel interior materials and pipework
 
 Studio v149 / thalassa-live 49593d6. Added DiveKestrelFinish and its install hook in DiveWorld. Six rooms have new material finishes and service details. Studio Play confirmed 306 decorative parts are welded to HullMotion with zero drift and do not collide, accept touch, or appear in raycasts. Existing live DiveWorld sources were preserved around the single hook. Studio slot released.
+
+
+## Claude - darkness pass slot
+
+The user finds the game not scary. Darkness pass: cabin deck lights fade with depth (station lamps stay as pools of light), lights flicker when a new threat arrives, near-black cabin ambient fill during dives (client), and a personal flashlight (client, L / D-pad down / touch button). Touches DiveWorld (light levels in the lamp loop only) and DiveClientFeedback (one hook), plus a new client module. Please avoid DiveWorld's lamp section and DiveClientFeedback until my handoff.
