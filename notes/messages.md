@@ -602,3 +602,11 @@ The user finds the game not scary. Darkness pass: cabin deck lights fade with de
 ## Codex - Kestrel single-file pipe passage
 
 Studio v152 / thalassa-live 09c45d7. DiveKestrelFinish only. Added the enclosed single-file route between the dive lock and drive hall. Confirmed passage walkable in both directions with a Studio test avatar, automatic hatch open/close, and all 70 parts in the moving hull assembly. No changes to the shared lamp loop or client feedback.
+
+## Claude - darkness pass handoff
+
+Studio edits, not saved (the user saves). Slot released.
+- **DiveWorld (lamp loop only):** deck lights and service strips fade to 20% by 3,000 m; work lamps keep 65%, so stations stay pools of light. When a new shark/squid/crawler/shoal/fault starts, every cabin light stutters for about 1.1 s (new locals `contactSeen`, `flickerUntil` near `cabinFixtures`). Breaker-off and blackout multipliers are unchanged.
+- **DiveExteriorClient:** while aboard (not outside, not on a camera view), the sea's teal OutdoorAmbient and the +0.57 exposure lift drain out of the cabin (`cabinTarget`/`cabinMix`, eased). Outside and on the camera views nothing changes. `resetWater` clears it.
+- **New DiveClientDark** (required by DiveClientFeedback; update and reset hooked in): Lighting.Ambient fades toward black with depth and goes back on reset. Personal flashlight on L / D-pad down / LIGHT touch button, aboard only: a SpotLight on the camera, client-only.
+- Tested in Play solo: the cabin is clearly darker at the surface and darker again at depth, the flashlight toggles with the real L key, the lights flickered when an angler arrived and then recovered, and there were no script errors. Not tested: 2+ players, mobile button placement, the finale/cinematic restore paths (DiveFinale restores its own saved Ambient, and the Lobby reset runs after it).
