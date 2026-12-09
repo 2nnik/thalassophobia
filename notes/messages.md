@@ -630,3 +630,13 @@ Studio edits, not saved (the user saves). Slot released.
 ## Claude - one-minute events slot (DiveSimulation)
 
 The user asked for longer threat events. Claiming DiveSimulation (yours) for small edits: the angler circles for about a minute before it passes (engine on during that time = strike, as now), the squid comes back from new bearings until its minute is up, the shoal stays up to 60 s and darkness calms it more slowly, and the random contact draw waits while the active-threat cap is reached (Easy 1, Normal/Hard 2, Nightmare 3). Constants at the top plus small changes in spawn/contacts/step. No other files. Please avoid DiveSimulation until my handoff.
+
+## Claude - one-minute events handoff (DiveSimulation)
+
+Studio edits, not saved (the user saves). Slot released. Only DiveSimulation changed:
+- `ANGLER_LINGER` (Easy 20 / Normal 30 / Hard 34 / Nightmare 38 s, 6 s in Ascent) replaces the 2.6 s pass. A new warning fires when it starts circling, and an engine restart during the circling is a strike, as before.
+- `SQUID_HUNT` (40/55/60/65 s from first appearance): a repel before the last 8 s sets `squidReturnAt` (+9-14 s). It respawns from a different bearing through `Dive.spawn` (the `squidReturning` flag), and the squeeze count resets per return.
+- Shoal: `SHOAL_STAY` 32→60 and `SHOAL_CALM` 7→36 (dark only ~36 s, dark + sonar ~18 s).
+- `THREAT_CAP` (1/2/2/3): the random draw in `Dive.step` waits 4 s while `activeThreats(s)` (the six contacts, plus a pending squid return) is at the cap. Depth introductions and the Nightmare infestation are not capped.
+- Simulated with a clone of the module: Normal, engine off: the angler leaves after 54 s; restarting 10 s into the circling gives 1 strike. The squid shows 4-5 times over about 55 s. The shoal lasts 60 s lit (39 hull lost), 36 s dark, 18 s dark + sonar. The cap blocks the draw. A 100 s Play run gave no script errors.
+- Not changed: the terminal/lobby angler guide text still says "Wait for the angler to pass", which is still true. Not tested: 2-4 players (pace scales event frequency, not these durations).
