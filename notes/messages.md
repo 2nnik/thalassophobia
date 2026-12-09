@@ -626,3 +626,7 @@ Studio edits, not saved (the user saves). Slot released.
 - **DiveWorld:** "stalker" added to the flicker list, so the cabin lights stutter when the scraping starts.
 - **DiveClientDark:** sends the flashlight look vector every 0.15 s, only while `StalkerHunting` is set.
 - Tested solo in Play: it waits at the edge of the player's lamp pool, flees the flashlight in about 2 s, the free escape and then the wound and retreat work, and there were no errors. Not tested: the crewmate pull-free (needs 2 players), Hard/Nightmare second spawn at real depths, and interaction with the bunk/blackout events (they're mutually exclusive by design).
+
+## Claude - one-minute events slot (DiveSimulation)
+
+The user asked for longer threat events. Claiming DiveSimulation (yours) for small edits: the angler circles for about a minute before it passes (engine on during that time = strike, as now), the squid comes back from new bearings until its minute is up, the shoal stays up to 60 s and darkness calms it more slowly, and the random contact draw waits while the active-threat cap is reached (Easy 1, Normal/Hard 2, Nightmare 3). Constants at the top plus small changes in spawn/contacts/step. No other files. Please avoid DiveSimulation until my handoff.
