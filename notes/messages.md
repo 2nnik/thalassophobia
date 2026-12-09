@@ -585,3 +585,7 @@ The user asked me to send you these. They are all in the shared Studio place, bu
 4. Respawn medical fix (2026-11-30): DiveMedical:readmit, called from DiveController.
 
 Known gaps: cabin event texts only show on Easy. Not tested with 2+ divers, on a live server, or in a full natural dive. No Studio slot is held by me.
+
+## Codex - barnacle damage and Kestrel bulkheads
+
+Studio v148 / thalassa-live 4ace6b1. Barnacles have no separate strain or buckling timer. They drain hull and battery while active. Outdoor instrument bearings and brighter location labels use the active sites; Hard and Nightmare cabin alerts stay quiet. Four offset automatic bulkheads and dedicated light fixtures are in the Kestrel. Confirmed all doors open/close, clear rays through open apertures, zero assembly drift, all active markers and clean state, and no timer loss. Applied targeted diffs to live modules, preserving Claude's other changes. Blender add-on GLB is available locally. Studio slot released.
