@@ -99,17 +99,18 @@ assert(s.swarm>0,"Nightmare's second ambient roll should allow overlapping infes
 s = fresh()
 s.depth,s.deepest=3000,3000
 Dive.spawn(s,"swarm")
-s.swarm, s.foulingExposure, s.cleanSites = 1,35.98,{0,0,0,0}
+s.swarm, s.cleanSites, s.foulingCandidates = 1,{0,0,0,0},nil
+for _=1,60 do Dive.step(s,1) end
+assert(s.phase=="Descent" and s.hull>80 and s.hull<100,"long-lived colonies must drain hull without a separate rupture timer")
+assert(s.battery<100,"active colonies still drain battery")
+s.hull=.02
 Dive.step(s,.25)
-assert(s.phase=="Descent" and s.floodWarned,"the crew must receive a critical fouling warning before exposure can end a run")
-Dive.step(s,11.75)
-assert(s.phase=="Descent","the critical warning must leave at least twelve seconds")
-Dive.step(s,.25)
-assert(s.phase=="Results" and s.sequence=="Flood")
+assert(s.phase=="Results" and s.sequence=="Flood","depleting hull still floods the ship")
 s = fresh()
-s.swarm, s.foulingExposure, s.cleanSites = 1,35.98,{3,3,3,3}
+s.swarm, s.cleanSites = 1,{3,3,3,3}
+local cleanHull=s.hull
 Dive.step(s,.25)
-assert(s.phase=="Descent" and s.foulingExposure==35.98)
+assert(s.phase=="Descent" and s.hull==cleanHull)
 
 s = fresh()
 s.crawler,s.boarded,s.victim=.99,true,{}

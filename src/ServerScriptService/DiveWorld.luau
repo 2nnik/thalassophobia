@@ -6,6 +6,8 @@ local actors = world.Contacts
 local Dive = require(script.Parent:WaitForChild("DiveSimulation"))
 local tetherLength=require(script.Parent:WaitForChild("DiveExterior")).TETHER_LENGTH
 require(script.Parent:WaitForChild("DiveShipRefit")).install(world)
+local CompartmentDoors=require(script.Parent:WaitForChild("DiveCompartmentDoors"))
+CompartmentDoors.install(world)
 local Breach = require(script.Parent:WaitForChild("DiveBreach"))
 local breachEffects = Breach.install(stations)
 require(script.Parent:WaitForChild("DiveExtinguisher")).install(stations)
@@ -135,6 +137,7 @@ for _,part in hullParts do
 	weld.Parent=driver
 	part.Anchored=false
 end
+CompartmentDoors.start(world)
 local baseplate = workspace:FindFirstChild("Baseplate")
 if baseplate and baseplate:IsA("BasePart") then
 	-- The starter plate crosses the water column. The authored dock and seabed are the playable surfaces.
@@ -351,16 +354,17 @@ for i=1,4 do
  local target=patch.PrimaryPart
  local tag=Instance.new("Attachment")
  tag.Name="Growth marker"
- tag.Position=Vector3.new(0,0,-1.15)
+ tag.Position=Vector3.new(0,0,-2.6)
  tag.Parent=target
  local point=Instance.new("PointLight")
- point.Color,point.Range,point.Brightness,point.Enabled=Color3.fromRGB(255,177,107),12,1.35,false
+ point.Color,point.Range,point.Brightness,point.Enabled=Color3.fromRGB(255,177,107),18,2,false
  point.Parent=tag
  local gui=Instance.new("BillboardGui")
- gui.Name,gui.Size,gui.MaxDistance="Barnacle colony",UDim2.fromOffset(142,26),34
+ gui.Name,gui.Size,gui.MaxDistance="Barnacle colony",UDim2.fromOffset(176,42),55
+ gui.LightInfluence=0
  gui.AlwaysOnTop,gui.Enabled,gui.Parent=false,false,tag
  local label=Instance.new("TextLabel")
- label.Size,label.BackgroundTransparency,label.Text=UDim2.fromScale(1,1),.17,"BARNACLES  /  CUT"
+ label.Size,label.BackgroundTransparency,label.Text=UDim2.fromScale(1,1),.17,string.upper(patch:GetAttribute("Label") or "HULL").."\nBARNACLES"
  label.BackgroundColor3=Color3.fromRGB(30,22,18)
  label.Font,label.TextSize,label.TextColor3,label.TextStrokeTransparency=Enum.Font.Code,13,point.Color,.25
  label.Parent=gui
@@ -368,7 +372,7 @@ for i=1,4 do
  outline.Name,outline.Adornee,outline.Enabled="Barnacle shell outline",patch,false
  outline.DepthMode=Enum.HighlightDepthMode.Occluded
  outline.FillColor,outline.OutlineColor=point.Color,point.Color
- outline.FillTransparency,outline.OutlineTransparency=.84,.21
+ outline.FillTransparency,outline.OutlineTransparency=.68,.04
  outline.Parent=patch
  growthMarkers[i]={point=point,gui=gui,outline=outline}
 end

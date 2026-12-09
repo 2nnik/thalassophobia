@@ -34,10 +34,12 @@ s.sonarOn=true
 assert(sensors.pulse(s,{}) and #s.echoes==2 and s.echoes[1].label=="Site3" and s.echoes[2].label=="Site4")
 s.cleanSites={-1,-1,3,3}
 s.foulingCandidates=nil
-local hull,exposure=s.hull,s.foulingExposure
+s.sonarOn=false
+local hull,battery=s.hull,s.battery
 dive.step(s,.25)
-assert(s.hull==hull and s.foulingExposure==exposure and s.swarm==0)
+assert(s.hull==hull and math.abs(battery-s.battery-.25*.012)<.00001 and s.swarm==0)
 s.echoes=nil
+s.sonarOn=true
 assert(sensors.pulse(s,{}) and #s.echoes==0,"inactive and cleared colonies never return an echo")
 s.nextFoulingAt=s.elapsed+18
 assert(not dive.spawn(s,"swarm"))

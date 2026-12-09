@@ -112,7 +112,7 @@ return function(gui)
     local shellScrape=sound("BarnacleHullScrape","action_footsteps_plastic.mp3",.48,false,-9,5,-5)
     UI.make("DistortionSoundEffect",shellScrape,{Level=.32})
     UI.make("EchoSoundEffect",shellScrape,{Delay=.13,Feedback=.6,DryLevel=0,WetLevel=-6})
-    local shellCreak=sound("BarnacleHullStrain",9116831290,.91,false,-7,3,-11)
+    local shellCreak=sound("BarnacleShellCrack",9116831290,.91,false,-7,3,-11)
     local nextFoulingCue=0
     local calls={
         {field="squid", audio=sound("SquidGurgle","impact_water.mp3",.88,false,1,-5,-13), pitch=.88, volume=.26},
@@ -281,20 +281,29 @@ return function(gui)
         local insideWarning=tutorial and s.warning
         local fouling=(s.swarm or 0)>0 and s.alive~=false
         local guidedFouling=fouling and (tutorial or s.difficulty=="Normal") and not outside
+        local locations={}
+        if fouling then
+            for i,name in {"STARBOARD","KEEL","PORT","STERN"} do
+                local cuts=s.cleanSites and s.cleanSites[i]
+                if cuts and cuts>=0 and cuts<3 then table.insert(locations,name) end
+            end
+        end
+        local exteriorFouling=outside and #locations>0
         local sonar=s.sonar
         local hint=""
         if s.alive==false then hint=tutorial and "Your crew is still on the dive." or ""
         elseif s.phase=="Surface" then hint="Take the airlock to the surface deck."
+        elseif exteriorFouling then hint=table.concat(locations," / ")
         elseif outside then hint=""
-        elseif guidedFouling then hint=if s.floodWarned then "Hull buckling. Clear the barnacles outside." else "Barnacles on the hull. Take the airlock and use the cutter."
+        elseif guidedFouling then hint="Growth at "..table.concat(locations," / ")..". Use the hull cutter."
         elseif sonar and sonar~="" then hint=sonar
         elseif insideWarning and insideWarning~="" then hint=insideWarning
         elseif tutorial and s.phase=="Bottom" then hint="Take the airlock and follow the salvage beacon."
         end
         panel.Visible=hint~=""
-        signal.Text=if guidedFouling then "HULL FOULING" elseif outside then "TETHER LINK" elseif sonar and sonar~="" then "SONAR RETURN" else "CAGE TELEMETRY"
+        signal.Text=if guidedFouling or exteriorFouling then "HULL FOULING" elseif outside then "TETHER LINK" elseif sonar and sonar~="" then "SONAR RETURN" else "CAGE TELEMETRY"
         message.Text=hint
-        local alert=guidedFouling or (insideWarning and insideWarning~="")
+        local alert=guidedFouling or exteriorFouling or (insideWarning and insideWarning~="")
         signal.TextColor3=alert and c.orange or c.green
         rail.BackgroundColor3=signal.TextColor3
         if s.alive==false then status.Text="DIVER LOST"
@@ -324,11 +333,10 @@ return function(gui)
                 local old=previous and previous.cleanSites and previous.cleanSites[i]
                 if cuts==0 and old~=0 then newPatch=true break end
             end
-            local buckling=s.floodWarned and not (previous and previous.floodWarned)
-            if newPatch or buckling or now>=nextFoulingCue then
-                play(shellScrape,outside and .61 or .78,if s.floodWarned then .65 else rng:NextNumber(.43,.54))
-                if newPatch or s.floodWarned then play(shellCreak,outside and .33 or .49) end
-                nextFoulingCue=now+(if s.floodWarned then rng:NextNumber(3.5,4.5) else rng:NextNumber(7,10))
+            if newPatch or now>=nextFoulingCue then
+                play(shellScrape,outside and .61 or .78,rng:NextNumber(.43,.54))
+                if newPatch then play(shellCreak,outside and .33 or .49) end
+                nextFoulingCue=now+rng:NextNumber(7,10)
             end
         end
         local proximity=s.shark or 0

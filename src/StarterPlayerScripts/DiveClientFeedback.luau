@@ -375,8 +375,8 @@ return function(screen, blocked)
 			for i,cuts in p.cleanSites or {} do
 				if cuts>=0 and cuts<3 then table.insert(areas,plating[i]) end
 			end
-			foulingStatus.Text=if #areas==0 then "NO HULL GROWTH" else (if p.floodWarned then "BUCKLING  " else "FOULING  ")..table.concat(areas," / ")
-			foulingStatus.TextColor3=if #areas==0 then GREEN elseif p.floodWarned then Color3.fromRGB(255,84,74) else AMBER
+			foulingStatus.Text=if #areas==0 then "NO HULL GROWTH" else "FOULING  "..table.concat(areas," / ")
+			foulingStatus.TextColor3=if #areas==0 then GREEN else AMBER
 		end
 		if was.engine ~= p.engine then
 			local lever = partOf(find("ENGINE/EngineLever"))
