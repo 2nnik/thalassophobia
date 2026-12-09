@@ -7,9 +7,9 @@ local bronze,coolant,oxygen=rgb(149,109,64),rgb(38,103,114),rgb(103,150,132)
 
 function Finish.install(world)
 	local hull=world:WaitForChild("Pressure hull • Survey refit")
-	if hull:FindFirstChild("Kestrel cabin service fitout") then return end
+	local existing=hull:FindFirstChild("Kestrel cabin service fitout")
 	local frame=world.ShipEnvelope.CFrame
-	local fittings=Instance.new("Folder")
+	local fittings=existing or Instance.new("Folder")
 	fittings.Name="Kestrel cabin service fitout"
 	local function room(name)
 		local model=Instance.new("Model")
@@ -82,6 +82,47 @@ function Finish.install(world)
 			pipe(parent,"Valve spoke",hub,at(i*2*math.pi/3,r),.12,bronze,corroded)
 		end
 	end
+
+	if not fittings:FindFirstChild("Drive hall pipe passage") then
+		local passage=room("Drive hall pipe passage")
+		local center,halfWidth=2.35,1.95
+		local floor,ceiling=-4.84,1.9
+		local height=ceiling-floor
+		local function liner(name,at,size,color,material)
+			local p=block(passage,name,at,size,color,material)
+			p.CanCollide,p.CanQuery=true,true
+		end
+		-- Leave the existing sliding door and its trim free at z=12.
+		for _,section in {{7.8,11.58},{12.42,18.2}} do
+			local first,last=section[1],section[2]
+			local length,mid=last-first,(first+last)/2
+			liner("Insulated overhead",V(center,ceiling+.43,mid),
+				V(halfWidth*2+2,.86,length),casing,metal)
+			block(passage,"Diamond plate walkway",V(center,floor-.018,mid),
+				V(halfWidth*2,.035,length),steel,tread)
+			for _,side in {-1,1} do
+				local edge=center+side*halfWidth
+				liner("Thick pressure liner",V(edge+side*.51,(floor+ceiling)/2,mid),
+					V(1.02,height,length),casing,corroded)
+				for i,y in {-3.66,-2.9,-.17,.48,1.21} do
+					local x=edge+side*.1
+					local diameter=if i==3 then .58 else .26
+					run(passage,if i==3 then "Hydraulic return" else "Recessed service pipe",
+						diameter,if i==3 then bronze elseif i%2==0 then coolant else steel,corroded,
+						{V(x,y,first+.13),V(x,y,last-.13)})
+				end
+			end
+			local lampColor=rgb(241,176,95)
+			local lens=block(passage,"Pipe passage work light",V(center,ceiling-.04,mid),
+				V(.21,.085,1.16),lampColor,Enum.Material.Neon)
+			local lamp=Instance.new("SurfaceLight")
+			lamp.Face,lamp.Color,lamp.Range,lamp.Angle=Enum.NormalId.Bottom,lampColor,7,110
+			lamp.Brightness,lamp.Shadows=.63,true
+			lamp:SetAttribute("OutputScale",.63)
+			lamp.Parent=lens
+		end
+	end
+	if existing then return end
 
 	local bridge=room("Bridge ventilation and signal raceway")
 	for _,side in {-1,1} do
