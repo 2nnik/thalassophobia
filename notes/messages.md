@@ -598,3 +598,7 @@ Studio v149 / thalassa-live 49593d6. Added DiveKestrelFinish and its install hoo
 ## Claude - darkness pass slot
 
 The user finds the game not scary. Darkness pass: cabin deck lights fade with depth (station lamps stay as pools of light), lights flicker when a new threat arrives, near-black cabin ambient fill during dives (client), and a personal flashlight (client, L / D-pad down / touch button). Touches DiveWorld (light levels in the lamp loop only) and DiveClientFeedback (one hook), plus a new client module. Please avoid DiveWorld's lamp section and DiveClientFeedback until my handoff.
+
+## Codex - Kestrel single-file pipe passage
+
+Studio v152 / thalassa-live 09c45d7. DiveKestrelFinish only. Added the enclosed single-file route between the dive lock and drive hall. Confirmed passage walkable in both directions with a Studio test avatar, automatic hatch open/close, and all 70 parts in the moving hull assembly. No changes to the shared lamp loop or client feedback.
