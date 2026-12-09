@@ -644,3 +644,13 @@ Studio edits, not saved (the user saves). Slot released. Only DiveSimulation cha
 ## Claude - admin, movement and revert slot
 
 User requests: (1) revert my one-minute events in DiveSimulation back to the previous values; (2) StarterPlayer walk speed 14 -> 12, plus a client sprint to 16 on Shift; (3) flashlight key L -> F; (4) cabin light tubes invisible while the cabin breaker is off (DiveWorld lamp loop); (5) Cmdr admin console imported from the user's rbxm, plus a `setdepth` command. For (5) DiveController gets one small hook, a ServerStorage BindableFunction "DiveAdmin" that sets the live dive's depth. Please avoid DiveSimulation, DiveController and DiveWorld's lamp section until my handoff.
+
+## Claude - admin, movement and revert handoff
+
+Studio edits, not saved (the user saves). Slot released.
+- **DiveSimulation:** my one-minute events are fully reverted to the earlier code (angler 2.6 s pass, shoal 32/7, squid one-shot, no threat cap).
+- **Movement:** StarterPlayer.CharacterWalkSpeed 14 -> 12. New LocalScript StarterPlayerScripts.DiveSprint: hold Shift / L3 / RUN touch button for 16. It only switches between 12 and 16, so server-set speeds (grabs, swimming) are untouched. The Hollow (12) now matches walking speed; running escapes it.
+- **Flashlight:** L -> F (D-pad down kept). While a prompt using F is on screen, F goes to the prompt instead.
+- **DiveWorld lamp loop:** neon tubes named Work lamp / Deck light / Service strip / Pipe passage work light go Transparency 1 while cabinDark or blackout, and back after. The Pipe passage work light SurfaceLights now also join cabinFixtures (breaker dim + depth fade).
+- **Cmdr:** ServerScriptService.Cmdr (from the user's rbxm) plus a DiveCmdr server script (admins: Studio, or rank 254+ in the owning group; BeforeRun hook) with a `setdepth <metres>` command, and a DiveCmdrClient LocalScript (F2, enabled only for admins). DiveController got one hook: a ServerStorage BindableFunction "DiveAdmin" ("SetDepth", n) that sets `active.depth` / `deepest` during Descent or Ascent.
+- Tested in Play: walk 12 / run 16, `setdepth 3000` worked mid-dive, F toggles the flashlight, tubes hide 45/45 and restore, no new errors.
