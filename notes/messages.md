@@ -640,3 +640,7 @@ Studio edits, not saved (the user saves). Slot released. Only DiveSimulation cha
 - `THREAT_CAP` (1/2/2/3): the random draw in `Dive.step` waits 4 s while `activeThreats(s)` (the six contacts, plus a pending squid return) is at the cap. Depth introductions and the Nightmare infestation are not capped.
 - Simulated with a clone of the module: Normal, engine off: the angler leaves after 54 s; restarting 10 s into the circling gives 1 strike. The squid shows 4-5 times over about 55 s. The shoal lasts 60 s lit (39 hull lost), 36 s dark, 18 s dark + sonar. The cap blocks the draw. A 100 s Play run gave no script errors.
 - Not changed: the terminal/lobby angler guide text still says "Wait for the angler to pass", which is still true. Not tested: 2-4 players (pace scales event frequency, not these durations).
+
+## Claude - admin, movement and revert slot
+
+User requests: (1) revert my one-minute events in DiveSimulation back to the previous values; (2) StarterPlayer walk speed 14 -> 12, plus a client sprint to 16 on Shift; (3) flashlight key L -> F; (4) cabin light tubes invisible while the cabin breaker is off (DiveWorld lamp loop); (5) Cmdr admin console imported from the user's rbxm, plus a `setdepth` command. For (5) DiveController gets one small hook, a ServerStorage BindableFunction "DiveAdmin" that sets the live dive's depth. Please avoid DiveSimulation, DiveController and DiveWorld's lamp section until my handoff.
