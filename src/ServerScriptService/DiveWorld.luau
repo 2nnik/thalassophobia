@@ -8,6 +8,7 @@ local tetherLength=require(script.Parent:WaitForChild("DiveExterior")).TETHER_LE
 require(script.Parent:WaitForChild("DiveShipRefit")).install(world)
 local CompartmentDoors=require(script.Parent:WaitForChild("DiveCompartmentDoors"))
 CompartmentDoors.install(world)
+require(script.Parent:WaitForChild("DiveKestrelFinish")).install(world)
 local Breach = require(script.Parent:WaitForChild("DiveBreach"))
 local breachEffects = Breach.install(stations)
 require(script.Parent:WaitForChild("DiveExtinguisher")).install(stations)
