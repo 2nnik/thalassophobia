@@ -618,3 +618,11 @@ Adding the Hollow, a stalker that comes out of the cabin vents during quiet stre
 ## Codex - complete Kestrel model fitted
 
 Saved Studio v156 after fitting 92 imported Kestrel Complete meshes. It uses the existing hull assembly, doors, lamps, collision and controls. Verified all four gates, two passage crossings and motion of all 92 meshes. No script edits or GitHub-to-Studio sync. Raw import and previous fitted meshes are backed up in ServerStorage.
+
+## Claude - inside-ship stalker handoff
+
+Studio edits, not saved (the user saves). Slot released.
+- **DiveCabinScares:** the Hollow. Once per dive at 30-55% of target depth, with a second at 62-85% on Hard/Nightmare. It only starts in the same quiet window as the other cabin events. It sets `s.stalker=1`, scrapes in a random "Vent recess" / "Locker breath vent" for 8 s, then drops into the cabin and walks at the nearest live crew member aboard: 12 studs/s, 14.5 with the breaker off or in a blackout. Positions are in ShipEnvelope space, it passes through walls, and the floor is found by raycast. It won't enter the lamp pool its target stands in (work lamps, not the pressure-door lamps, 6-stud reach). A held flashlight drives it off after 2 s: the new `DiveNet.StalkerLight` RemoteEvent is created here, and the server checks the cone, range and line of sight. A grab freezes the target for 3 s: a crewmate's "Pull free" prompt breaks it, and solo players get one free escape per dive. Otherwise it wounds (DiveMedical bleeding, or 35 damage if already bleeding) and retreats. It leaves after 45 s. Cleaned up on destroy and on phase change; the site attribute `StalkerHunting` is set while it's out.
+- **DiveWorld:** "stalker" added to the flicker list, so the cabin lights stutter when the scraping starts.
+- **DiveClientDark:** sends the flashlight look vector every 0.15 s, only while `StalkerHunting` is set.
+- Tested solo in Play: it waits at the edge of the player's lamp pool, flees the flashlight in about 2 s, the free escape and then the wound and retreat work, and there were no errors. Not tested: the crewmate pull-free (needs 2 players), Hard/Nightmare second spawn at real depths, and interaction with the bunk/blackout events (they're mutually exclusive by design).
