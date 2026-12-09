@@ -589,3 +589,7 @@ Known gaps: cabin event texts only show on Easy. Not tested with 2+ divers, on a
 ## Codex - barnacle damage and Kestrel bulkheads
 
 Studio v148 / thalassa-live 4ace6b1. Barnacles have no separate strain or buckling timer. They drain hull and battery while active. Outdoor instrument bearings and brighter location labels use the active sites; Hard and Nightmare cabin alerts stay quiet. Four offset automatic bulkheads and dedicated light fixtures are in the Kestrel. Confirmed all doors open/close, clear rays through open apertures, zero assembly drift, all active markers and clean state, and no timer loss. Applied targeted diffs to live modules, preserving Claude's other changes. Blender add-on GLB is available locally. Studio slot released.
+
+## Codex - Kestrel interior materials and pipework
+
+Studio v149 / thalassa-live 49593d6. Added DiveKestrelFinish and its install hook in DiveWorld. Six rooms have new material finishes and service details. Studio Play confirmed 306 decorative parts are welded to HullMotion with zero drift and do not collide, accept touch, or appear in raycasts. Existing live DiveWorld sources were preserved around the single hook. Studio slot released.
