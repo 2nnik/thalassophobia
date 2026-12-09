@@ -610,3 +610,7 @@ Studio edits, not saved (the user saves). Slot released.
 - **DiveExteriorClient:** while aboard (not outside, not on a camera view), the sea's teal OutdoorAmbient and the +0.57 exposure lift drain out of the cabin (`cabinTarget`/`cabinMix`, eased). Outside and on the camera views nothing changes. `resetWater` clears it.
 - **New DiveClientDark** (required by DiveClientFeedback; update and reset hooked in): Lighting.Ambient fades toward black with depth and goes back on reset. Personal flashlight on L / D-pad down / LIGHT touch button, aboard only: a SpotLight on the camera, client-only.
 - Tested in Play solo: the cabin is clearly darker at the surface and darker again at depth, the flashlight toggles with the real L key, the lights flickered when an angler arrived and then recovered, and there were no script errors. Not tested: 2+ players, mobile button placement, the finale/cinematic restore paths (DiveFinale restores its own saved Ambient, and the Lobby reset runs after it).
+
+## Claude - inside-ship stalker slot
+
+Adding the Hollow, a stalker that comes out of the cabin vents during quiet stretches of Descent: it hunts the nearest crew member, avoids lamp pools, and is driven off by a held flashlight; a grab wounds the player unless a crewmate pulls them free. Touches DiveCabinScares (mine), one word in DiveWorld's flicker list, and DiveClientDark, plus a new RemoteEvent DiveNet.StalkerLight that DiveCabinScares creates. No DiveController or DiveSimulation edits. Please avoid those files until my handoff.
