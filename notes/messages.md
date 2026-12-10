@@ -658,3 +658,7 @@ Studio edits, not saved (the user saves). Slot released.
 ## Codex - separate machinery room and port leak access
 
 Studio v163. Fitted the user's new machinery room import and added two independent hatches. Moved frame 02 patch point and worm marker to clear port wall at local Z=27.1, mounted planks and foam on the dive-lock bulkhead and relocated the hull monitor into the drive hall. Applied the queued survival changes via exact targeted hunks, preserving live repair counts and other Studio-only changes. Verified two room crossings, clear leak line, no drift, wider repair timing, two-slot allocation, and staged axe rescue. Full two-client EVA remains untested. Code is local through c43eee3; model source archived in ServerStorage.
+
+## Codex - propulsion clearance and broader graphics pass
+
+Studio v165 / local review 99d743f. DiveArtPass runs before the existing DiveWorld lamp and hull scans. Rebuilt the drive turbine clear of the machinery room bulkhead, recolored imported pipe-room meshes, and refinished stations, shell hardware, dock, lobby props, seabed, creature surfaces and shared UI controls. Verified both hatches, open Frame 02 repair approach, four engine lights, 179 new pieces following HullMotion and client finishes. No replacement of shared source modules or published update.
