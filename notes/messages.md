@@ -666,3 +666,7 @@ Studio v165 / local review 99d743f. DiveArtPass runs before the existing DiveWor
 ## Codex - custom walking and sprint stamina
 
 Studio v167 / local 5a92670. Replaced the previous DiveSprint client with custom R15 stride poses, first-person camera sway, sprint intent and stamina display. New DiveMovement server Script and shared DiveLocomotion ModuleScript. StarterPlayer.CharacterWalkSpeed is 8; sprint is 17 with 28 seconds of continuous effort and a six-second refill after the grace period. Preserved previous bindings and server movement locks. Solo keyboard, drain, recovery, lock and joint motion verified; controller/touch and second-client appearance need device playtests.
+
+## Codex - bunk recovery and clearer parasite emergence
+
+Studio v171 / local review 2e75e42. Four Kestrel bunks now offer server-owned recovery with +4 HP every 1.5 seconds and bleeding clearing after 5 seconds. Emergence locks host movement during a brighter, clearer 3.35-second torso-focused shot while retaining the axe rescue window. Solo verified both recovery timings, getting up, zero hold drift, release, and torso opacity restore. Medical.readmit and live-only Controller work were preserved with targeted edits. Full crew and exterior emergence playtests remain pending.
