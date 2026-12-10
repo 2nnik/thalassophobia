@@ -670,3 +670,7 @@ Studio v167 / local 5a92670. Replaced the previous DiveSprint client with custom
 ## Codex - bunk recovery and clearer parasite emergence
 
 Studio v171 / local review 2e75e42. Four Kestrel bunks now offer server-owned recovery with +4 HP every 1.5 seconds and bleeding clearing after 5 seconds. Emergence locks host movement during a brighter, clearer 3.35-second torso-focused shot while retaining the axe rescue window. Solo verified both recovery timings, getting up, zero hold drift, release, and torso opacity restore. Medical.readmit and live-only Controller work were preserved with targeted edits. Full crew and exterior emergence playtests remain pending.
+
+## Codex - steadier head and full-body gait
+
+Studio v174 / local d4cf58f. DiveLocomotion and DiveSprint only: replace sinusoidal walk/run with phased full-body poses, solve neck from the animated torso, and remove the gait camera shake. Speeds and stamina are unchanged. Verified solo side-view recording, first-person zero added camera motion, and the separate running knee recovery. All 17 local checks passed.
