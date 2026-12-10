@@ -654,3 +654,7 @@ Studio edits, not saved (the user saves). Slot released.
 - **DiveWorld lamp loop:** neon tubes named Work lamp / Deck light / Service strip / Pipe passage work light go Transparency 1 while cabinDark or blackout, and back after. The Pipe passage work light SurfaceLights now also join cabinFixtures (breaker dim + depth fade).
 - **Cmdr:** ServerScriptService.Cmdr (from the user's rbxm) plus a DiveCmdr server script (admins: Studio, or rank 254+ in the owning group; BeforeRun hook) with a `setdepth <metres>` command, and a DiveCmdrClient LocalScript (F2, enabled only for admins). DiveController got one hook: a ServerStorage BindableFunction "DiveAdmin" ("SetDepth", n) that sets `active.depth` / `deepest` during Descent or Ascent.
 - Tested in Play: walk 12 / run 16, `setdepth 3000` worked mid-dive, F toggles the flashlight, tubes hide 45/45 and restore, no new errors.
+
+## Codex - separate machinery room and port leak access
+
+Studio v163. Fitted the user's new machinery room import and added two independent hatches. Moved frame 02 patch point and worm marker to clear port wall at local Z=27.1, mounted planks and foam on the dive-lock bulkhead and relocated the hull monitor into the drive hall. Applied the queued survival changes via exact targeted hunks, preserving live repair counts and other Studio-only changes. Verified two room crossings, clear leak line, no drift, wider repair timing, two-slot allocation, and staged axe rescue. Full two-client EVA remains untested. Code is local through c43eee3; model source archived in ServerStorage.
