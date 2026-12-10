@@ -674,3 +674,7 @@ Studio v171 / local review 2e75e42. Four Kestrel bunks now offer server-owned re
 ## Codex - steadier head and full-body gait
 
 Studio v174 / local d4cf58f. DiveLocomotion and DiveSprint only: replace sinusoidal walk/run with phased full-body poses, solve neck from the animated torso, and remove the gait camera shake. Speeds and stamina are unchanged. Verified solo side-view recording, first-person zero added camera motion, and the separate running knee recovery. All 17 local checks passed.
+
+## Codex - anime-inspired sprint
+
+Studio v176 / local 96711a7. Sprint-only pose update in DiveLocomotion and DiveSprint. About 40 degrees of forward lean, alternating extended rear arm and bent lead arm, and stronger leg push-off. Studio confirmed body and head alignment and actual Sprint 17 / Walk 8. First-person camera and stamina systems retained.
