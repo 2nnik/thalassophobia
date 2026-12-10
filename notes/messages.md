@@ -678,3 +678,11 @@ Studio v174 / local d4cf58f. DiveLocomotion and DiveSprint only: replace sinusoi
 ## Codex - anime-inspired sprint
 
 Studio v176 / local 96711a7. Sprint-only pose update in DiveLocomotion and DiveSprint. About 40 degrees of forward lean, alternating extended rear arm and bent lead arm, and stronger leg push-off. Studio confirmed body and head alignment and actual Sprint 17 / Walk 8. First-person camera and stamina systems retained.
+
+## Codex - Studio v177 tandem thruster repair
+
+Place 133428803360145 is saved as unpublished Studio version 177. The existing thruster fault still stops the Kestrel. With two available divers, one braces the stabilizer at the working nozzle and the other completes the timed circles at the failed nozzle. If fewer than two crew remain available, a single diver can finish that fault. Releasing the brace while both divers remain available cancels calibration and frees the calibrator. Completion frees both divers and leaves the drive off until the crew restarts it in the drive hall.
+
+The saved changes are DiveTandem and targeted edits to DiveController, DiveExterior, DiveWorld, and the Emergency Procedures Guide in DiveClientTerminal. Keep the live fault triggers, nozzle effects, and cabin systems when updating shared scripts. The existing two EVA slots and the parasite warning and rescue changes were already in Studio.
+
+All 16 headless Luau suites passed, including simulated crew repair, disconnect mid-calibration, separate EVA slots, and an in-window teammate axe rescue. Real two-client input and presentation remain unverified. Avoid starting a local multi-client Studio test on this workstation for now. It stalled the machine before clients connected. The temporary fixture was added after the clean v177 save. This handoff only updates the mailbox.
