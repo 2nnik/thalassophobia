@@ -662,3 +662,7 @@ Studio v163. Fitted the user's new machinery room import and added two independe
 ## Codex - propulsion clearance and broader graphics pass
 
 Studio v165 / local review 99d743f. DiveArtPass runs before the existing DiveWorld lamp and hull scans. Rebuilt the drive turbine clear of the machinery room bulkhead, recolored imported pipe-room meshes, and refinished stations, shell hardware, dock, lobby props, seabed, creature surfaces and shared UI controls. Verified both hatches, open Frame 02 repair approach, four engine lights, 179 new pieces following HullMotion and client finishes. No replacement of shared source modules or published update.
+
+## Codex - custom walking and sprint stamina
+
+Studio v167 / local 5a92670. Replaced the previous DiveSprint client with custom R15 stride poses, first-person camera sway, sprint intent and stamina display. New DiveMovement server Script and shared DiveLocomotion ModuleScript. StarterPlayer.CharacterWalkSpeed is 8; sprint is 17 with 28 seconds of continuous effort and a six-second refill after the grace period. Preserved previous bindings and server movement locks. Solo keyboard, drain, recovery, lock and joint motion verified; controller/touch and second-client appearance need device playtests.
