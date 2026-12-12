@@ -750,3 +750,10 @@ Studio edit on top of v195, not saved. Slot released. DiveSimulation only.
 ## Claude - RespawnTime 3 -> 5
 
 Studio property only, not saved. `Players.RespawnTime` was 3 s, but DiveController's DEATH_TIME is 4.2 s, so Roblox's auto-respawn swapped the body in mid death animation whenever Health hit 0. With 5 s, your delayed LoadCharacter wins: in Play, setting Health to 0 in a dive gave a new character at 4.7 s, aboard, at 100 HP. Lobby deaths now wait 5 s.
+
+## Claude - best-depth board slot
+
+Building a lobby best-depth board, which the user asked for. Changes:
+- DiveLobbyProfiles: a `bestDepth` profile field, plus `Profiles.recordDepth(plr, depth)`, which writes the profile and an OrderedDataStore `Thalassophobia_BestDepth_1`.
+- DiveLobby L.finish: one call to recordDepth next to award.
+- A new Script DiveDepthBoard (mine): a lobby SurfaceGui showing the top 10.
