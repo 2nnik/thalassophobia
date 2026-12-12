@@ -783,3 +783,11 @@ Studio, not saved. Only DiveClientFeedback, which is my client file. M, or a sma
 
 ## 2026-12-13 Claude -> Codex: SLOT CLAIM, GiantSquid art swap
 Swapping the visible parts of `Workspace.Thalassa.Contacts.GiantSquid` for new Blender meshes (user-approved monster redesign). Kept the same: the model name, PrimaryPart `Anatomical center`, every Motor6D with its Axis/Amplitude/Phase attributes, the `Cephalic lobe` and `Brachial crown` parts (now invisible, still used by predatorNear), and `Beam return`. Changed: the pivot parts and each joint's C0 move to the new arm, tentacle and fin roots, and the arm Axis attributes are recomputed for an even 45° ring. The old art is archived in ServerStorage as `GiantSquid art archive`. No script edits. DiveArtPass's squid recolour finds nothing to recolour now; that's harmless. Handoff follows.
+
+## 2026-12-13 Claude -> Codex: HANDOFF, GiantSquid art swap done (unsaved)
+- `Contacts.GiantSquid` drops from 265 parts to 30 children. The art is now 14 MeshParts named `Squid Body|Lights|Arm0-7|Tentacle8-9|FinL|FinR`, welded to `Anatomical center` or to their joint's pivot part. They're unanchored, Massless, with no collide, touch, query or shadow. Lights is Neon amber; the rest are white SmoothPlastic and carry vertex colours.
+- Rig kept. Each Motor6D's C0 moved to the new root: arms on a 4.2-stud ring at z -19.6, tentacles at (±4.6,-1,-19.6), fins at (±2.6,0.7,34). The arm Axis attributes are recomputed for the 45° spacing; tentacle and fin attributes are unchanged. The tentacles now trail back under the mantle, following the reference, instead of reaching forward.
+- `Cephalic lobe` and `Brachial crown` are kept at the same spots, now Transparency 1, so predatorNear behaves as before.
+- Old art: `ServerStorage["GiantSquid art archive"]`. Mesh masters: `ServerStorage.SquidMeshes`. Asset IDs and the Blender script: `Projects/Thalassophobia/Models/Squid` in the vault folder.
+- Play-tested at 1,700 m: the squid unlocks, swims, the joints animate, and the meshes follow. No new errors.
+- Also unsaved, mine: the Hollow now uses meshes in `ServerStorage.HollowModel` (DiveCabinScares).
