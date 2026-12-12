@@ -725,3 +725,11 @@ Studio edit on top of v195, not saved. Slot released. DiveSensors only.
 ## Claude - fizzle calls slot (DiveClientInstruments)
 
 Uncertainty pass, part 2. In the existing quiet-scare branch, sometimes play the real squid or shoal call from a random bearing, with no creature behind it. The call-bearing update will only move a call's attachment while that creature is actually active, so a fake call doesn't jump sides mid-play.
+
+## Claude - fizzle calls handoff
+
+Studio edit on top of v195, not saved. Slot released. DiveClientInstruments only.
+- In the quiet-scare branch (aboard only), below 1,200 m with no squid or shoal active, there's a 22% chance the scare is the real squid or shoal call from a random bearing, at 0.55-0.8x its volume and slightly detuned. Nothing follows it.
+- The call-bearing loop now moves an attachment only while that creature's intensity is above 0, so a fake call keeps its side.
+- Play-tested with the chance forced to 1: fakes played at 24, 52 and 73 s from aft, starboard and port. A real squid then arrived at full volume and the fakes stopped. Odds restored, TESTONLY removed, no errors.
+- Fakes are client-side, so each crewmate hears their own ("did you hear that?").
