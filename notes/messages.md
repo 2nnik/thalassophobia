@@ -704,3 +704,7 @@ Studio edit on top of v195, not saved (the user saves). Slot released. DiveCabin
 ## Claude - camera motion slot (DiveSprint)
 
 The user asked for subtle walking camera motion and a bit more running motion. Editing only the DiveSprintCamera render step in DiveSprint. Reduce Motion and the other guards stay as they are.
+
+## Claude - camera motion handoff
+
+Studio edit on top of v195, not saved. Slot released. In DiveSprint's DiveSprintCamera step, the footfall motion now also runs while walking, at 0.45x weight and easing at rate 6. Running is now 1.4x the earlier sprint values, easing at rate 13. Same phase and offsets; Reduce Motion, menus, chat, airborne and movement locks still zero it. Play-tested with real Shift+W: the camera's vertical range is about 0.055 studs when walking and 0.107 when running. No errors.
