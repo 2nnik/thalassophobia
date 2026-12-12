@@ -737,3 +737,12 @@ Studio edit on top of v195, not saved. Slot released. DiveClientInstruments only
 ## Claude - shuffled first depths slot (DiveSimulation)
 
 Uncertainty pass, part 3. Dive.new gets a per-run `firstDepth` copy (each value x0.8-1.25 from s.rng). Dive.isUnlocked and introduceContacts read `s.firstDepth`, falling back to the module table. No other logic changes; DiveWorld's megafauna gating follows through isUnlocked.
+
+## Claude - shuffled first depths handoff
+
+Studio edit on top of v195, not saved. Slot released. DiveSimulation only.
+- Dive.new builds `firstDepth = shuffledDepths(rng)`: each base depth x0.8-1.25, using the run's rng, which is now created once at the top of Dive.new.
+- Dive.isUnlocked and introduceContacts read `(s.firstDepth or firstDepth)`.
+- Over 400 runs: shoal 200-311, angler 400-623, squid 1000-1558, fault 1280-1998, crawlers 1600-2495, fouling 2410-3747. Shoal always comes before the angler. Fault and crawler order can swap between runs.
+- Lock/unlock boundary checked. A live dive at 700 m had the angler unlocked and the squid not. No errors.
+- The fixed numbers in any guide or tutorial text (if any quote depths) would now be approximate. I found none in scripts.
