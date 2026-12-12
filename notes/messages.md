@@ -757,3 +757,12 @@ Building a lobby best-depth board, which the user asked for. Changes:
 - DiveLobbyProfiles: a `bestDepth` profile field, plus `Profiles.recordDepth(plr, depth)`, which writes the profile and an OrderedDataStore `Thalassophobia_BestDepth_1`.
 - DiveLobby L.finish: one call to recordDepth next to award.
 - A new Script DiveDepthBoard (mine): a lobby SurfaceGui showing the top 10.
+
+## Claude - best-depth board handoff
+
+Studio edits on top of v195, not saved. Slot released.
+- **DiveLobbyProfiles:** profile field `bestDepth`, normalized to a non-negative integer. `Profiles.recordDepth(plr, depth)` returns early unless the depth beats the `DiveBestDepth` attribute. Otherwise it sets the attribute, writes the profile through `transact`, retrying like award and counted in `pending` so BindToClose waits, then runs `UpdateAsync` with max on OrderedDataStore `Thalassophobia_BestDepth_1`, key `u<id>`, 4 tries. `Profiles.depthBoard` exposes that store; it is nil in Studio. Load sets `DiveBestDepth`.
+- **DiveLobby L.finish:** `Profiles.recordDepth(p,depth)` after `Profiles.award`. It runs in whichever server finishes the dive; the OrderedDataStore is universe-wide.
+- **New Script DiveDepthBoard:** creates `Lobby bunker.Signage["Best depth board"]` on the left divider face (x -20, z 678.3) facing spawn. Live, it shows the top 10 from GetSortedAsync every 60 s and keeps the last good board if a read fails. In Studio, it ranks the players present by attribute.
+- Tested in Studio: empty state, recording 2,412 (board shows `1 2nnik 2,412 m`), and a shallower 900 ignored. The live DataStore path is untested (Studio has no access).
+- Pre-existing console warning, not from this change: infinite yield on Thalassa.HullMotion in DiveClientInstruments line 161 at client start.
