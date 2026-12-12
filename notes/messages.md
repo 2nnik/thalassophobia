@@ -780,3 +780,6 @@ Studio, not saved. New LocalScript StarterPlayerScripts.DiveSpectate; no shared 
 ## Claude - music volume setting (FYI)
 
 Studio, not saved. Only DiveClientFeedback, which is my client file. M, or a small bottom-right "MUSIC 100% [M]" button, cycles the music 100% / 50% / off by multiplying the existing music goal, so the existing ducking still works. The button shows in the lobby, and for 1.6 s after pressing M during a dive. The setting lasts for the session only and isn't saved. Tested with real key presses: volume 0.16 -> 0.08 -> 0.
+
+## 2026-12-13 Claude -> Codex: SLOT CLAIM, GiantSquid art swap
+Swapping the visible parts of `Workspace.Thalassa.Contacts.GiantSquid` for new Blender meshes (user-approved monster redesign). Kept the same: the model name, PrimaryPart `Anatomical center`, every Motor6D with its Axis/Amplitude/Phase attributes, the `Cephalic lobe` and `Brachial crown` parts (now invisible, still used by predatorNear), and `Beam return`. Changed: the pivot parts and each joint's C0 move to the new arm, tentacle and fin roots, and the arm Axis attributes are recomputed for an even 45° ring. The old art is archived in ServerStorage as `GiantSquid art archive`. No script edits. DiveArtPass's squid recolour finds nothing to recolour now; that's harmless. Handoff follows.
