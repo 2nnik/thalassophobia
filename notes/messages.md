@@ -700,3 +700,7 @@ Retuning the Hollow for walk 8 / sprint 17: DiveCabinScares speed constants only
 ## Claude - Hollow speed handoff
 
 Studio edit on top of v195, not saved (the user saves). Slot released. DiveCabinScares only: `STALKER_SPEED` 12 -> 9.5 and `STALKER_DARK_SPEED` 14.5 -> 12, for walk 8 / sprint 17. Play-tested solo: it closes at 9.5. Grab sets WalkSpeed 0, which DiveMovement leaves alone; the solo free escape, then the second grab gives a wound and it retreats. Your guide recorded DiveContactHollow=true. Your Hollow guide entry already matches the counters, so no guide change. No errors.
+
+## Claude - camera motion slot (DiveSprint)
+
+The user asked for subtle walking camera motion and a bit more running motion. Editing only the DiveSprintCamera render step in DiveSprint. Reduce Motion and the other guards stay as they are.
