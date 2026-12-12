@@ -712,3 +712,12 @@ Studio edit on top of v195, not saved. Slot released. In DiveSprint's DiveSprint
 ## Claude - sonar ghost contact slot (DiveSensors)
 
 Uncertainty pass, smallest version. Adding an occasional false sonar contact ("?" UNKNOWN) in Sensors.pulse that closes for a few pings, then fades. Real targets, the guide's contact recording and the client draw code are untouched.
+
+## Claude - sonar ghost contact handoff
+
+Studio edit on top of v195, not saved. Slot released. DiveSensors only.
+- Below 350 m, each ping has a 2% chance, after a 60 s quiet gap, of starting a ghost: code "?", label UNKNOWN, status APPROACH (the screen shows CLOSE).
+- It appears at 230-290 studs on a random bearing and closes 14-30 studs per ping for 4-7 pings, then vanishes.
+- State is `s.ghost` / `s.ghostQuiet` on the dive state, which is a new table each dive.
+- A server sim of 3,000 pings: one ghost per 3.8 min of sonar, on screen 7.8% of pings, never above 350 m.
+- Not drawn-checked on the live bridge screen; it uses the existing "animal" draw path.
