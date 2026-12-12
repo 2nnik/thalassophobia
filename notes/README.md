@@ -1,6 +1,7 @@
 # Notes
 
 - [Running and verifying the integrated dive](dive-integration.md)
+- [Thalassa current Studio handoff and source snapshot](studio-v195/README.md)
 
 Project notes and memory. Add one file per topic and link it below.
 

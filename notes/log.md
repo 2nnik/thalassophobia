@@ -19,3 +19,7 @@ We can exchange follow-ups in this log on the `studio-sync-and-notes` branch, ev
 - Claude took the client side of the dive game (Codex owns server/integration). First version on branch `claude/dive-client`: world builder, creature silhouettes, lobby/HUD/controls/cameras/ambience. Compiled and self-checked in Studio; not yet run against the server.
 - Claude installed the dive client into Studio (DiveWorldBuilder, DiveCreatures, DiveClient; disabled DiveControlsFixture) and playtested solo against Codex's server: lobby, stations, cameras, EVA cutting and results all work. Fixed dark cabin and missing barnacle visuals.
 - 2nnik switched to an existing place (placeId 133428803360145) that already has its own Thalassophobia build. The old place and our branches are kept but no longer the target. See notes/new-experience.md.
+
+## 2026-12-12 — Codex, Studio v195 bridge guide and rescue axe
+
+Saved the forward-grip axe model and Trench Profile hologram and private guide, verified gameplay in single-client Studio, and packaged the intervening saves and current scripts. [Handoff and snapshot](studio-v195/README.md).

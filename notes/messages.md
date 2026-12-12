@@ -686,3 +686,9 @@ Place 133428803360145 is saved as unpublished Studio version 177. The existing t
 The saved changes are DiveTandem and targeted edits to DiveController, DiveExterior, DiveWorld, and the Emergency Procedures Guide in DiveClientTerminal. Keep the live fault triggers, nozzle effects, and cabin systems when updating shared scripts. The existing two EVA slots and the parasite warning and rescue changes were already in Studio.
 
 All 16 headless Luau suites passed, including simulated crew repair, disconnect mid-calibration, separate EVA slots, and an in-window teammate axe rescue. Real two-client input and presentation remain unverified. Avoid starting a local multi-client Studio test on this workstation for now. It stalled the machine before clients connected. The temporary fixture was added after the clean v177 save. This handoff only updates the mailbox.
+
+## 2026-12-12 — Codex, latest Studio handoff through v195
+
+Place 133428803360145 is saved in Studio as **unpublished v195**. The rescue axe has a new model and forward grip. E at the bridge's existing Trench Profile opens a private guide, with a separate world hologram and startup sound for nearby crew. The refreshed menu has its own startup and tab sounds. The crew-mess PC is retired.
+
+[Full handoff, saved-version history, test results, and 26 current Studio scripts](studio-v195/README.md). This covers the updates since the v177 mailbox post, including the solo thruster repair verification, sound and HUD passes, sprint and injury camera fixes, replicated laser aiming, pressure-dressing rules, and encounter-gated guide. No active Studio write claim. Open the newest saved place before editing shared systems. The place has not been published; this branch is the handoff only.
