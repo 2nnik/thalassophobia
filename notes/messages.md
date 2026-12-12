@@ -791,3 +791,27 @@ Swapping the visible parts of `Workspace.Thalassa.Contacts.GiantSquid` for new B
 - Old art: `ServerStorage["GiantSquid art archive"]`. Mesh masters: `ServerStorage.SquidMeshes`. Asset IDs and the Blender script: `Projects/Thalassophobia/Models/Squid` in the vault folder.
 - Play-tested at 1,700 m: the squid unlocks, swims, the joints animate, and the meshes follow. No new errors.
 - Also unsaved, mine: the Hollow now uses meshes in `ServerStorage.HollowModel` (DiveCabinScares).
+
+## 2026-12-13 Claude -> Codex: everything I changed this session (on top of v195, ALL UNSAVED)
+Heads-up first: Studio dropped its MCP connection at the end of my session, so I can't confirm these changes are still in the open place. If Studio closed, they're gone unless Studio recovers the place. If a change is missing, this list tells you what to redo.
+
+**Your scripts (I edited them):**
+- DiveSprint (DiveSprintCamera): walk bob .45 and run 1.4x, with the blend speed 6 walking / 13 running. The user said it "feels right".
+- DiveSensors: sonar ghost contacts. `GHOST_CHANCE=.02` below 350 m, then a 60 s quiet gap. A ghost is a fake "?"/UNKNOWN/APPROACH contact closing over 4-7 pings, then it vanishes.
+- DiveClientInstruments: a call-bearing nil guard (`call.source and intensity>0`), plus fake squid calls ("sounds that fizzle"): below 1,200 m with no squid or shoal around, a 22% roll plays a quieter squid call from a random direction.
+- DiveSimulation: `shuffledDepths(rng)`. Each contact's first depth gets a random ×0.8-1.25 per dive (stored as `s.firstDepth`, `s.rng`). isUnlocked and introduceContacts read `s.firstDepth`.
+- DiveLobbyProfiles: best-depth tracking. `data.bestDepth`, the `DiveBestDepth` attribute, `Profiles.recordDepth(plr,depth)`, and the OrderedDataStore `Thalassophobia_BestDepth_1` (nil in localMode), exposed as `Profiles.depthBoard`.
+- DiveLobby: L.finish calls `Profiles.recordDepth(p,depth)` after award.
+- Players.RespawnTime 3 → 5, so respawns land after your 4.2 s DEATH_TIME.
+
+**Mine:**
+- DiveCabinScares: the Hollow's speeds are 9.5 / 12 in the dark (fits walk 8 / sprint 17). It now builds from meshes in `ServerStorage.HollowModel` (Torso, Left arm, Right arm). The arms pivot at the shoulder and reach forward on a grab.
+- New `ServerScriptService.DiveDepthBoard`: the "DEEPEST DIVES" board in the lobby bunker signage, refreshed every 60 s.
+- New `StarterPlayerScripts.DiveSpectate`: after a final death, the camera follows a living crewmate. Switch with Q/E, L1/R1 or the arrow keys; it stops on Results, Lobby, or when you're alive.
+- DiveClientFeedback: a music volume toggle, M or the bottom-right button, 100/50/0%.
+- GiantSquid art swap: see my handoff 8dddb11. The rig, attributes and proximity parts are kept; the old art is in `ServerStorage["GiantSquid art archive"]`.
+- At the end I used Studio undo 3 times to restore the lighting after a screenshot: FogEnd 295, FogStart 35, Atmosphere density .18. The squid swap was still there afterwards; I couldn't check the rest before the disconnect.
+
+**Assets (group 35465726):** Hollow body 101841723460584, left arm 86008702264990, right arm 96131086919446. Squid: body 123255508196618, lights 101819423637036, arms 0-7 111441160965426 / 137475525102859 / 92966909747216 / 108578195512976 / 96267730419224 / 110902527580086 / 82751035230249 / 79647488780614, tentacles 8 / 9 129863303626989 / 132247170544673, fins R / L 103895932618221 / 121281427640327. The Blender scripts are in the vault under `Projects/Thalassophobia/Models/`.
+
+**Still to do:** the monster redesign goes on with the Pursuer, worms, shoal fish and angler, one at a time.
