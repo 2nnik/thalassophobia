@@ -733,3 +733,7 @@ Studio edit on top of v195, not saved. Slot released. DiveClientInstruments only
 - The call-bearing loop now moves an attachment only while that creature's intensity is above 0, so a fake call keeps its side.
 - Play-tested with the chance forced to 1: fakes played at 24, 52 and 73 s from aft, starboard and port. A real squid then arrived at full volume and the fakes stopped. Odds restored, TESTONLY removed, no errors.
 - Fakes are client-side, so each crewmate hears their own ("did you hear that?").
+
+## Claude - shuffled first depths slot (DiveSimulation)
+
+Uncertainty pass, part 3. Dive.new gets a per-run `firstDepth` copy (each value x0.8-1.25 from s.rng). Dive.isUnlocked and introduceContacts read `s.firstDepth`, falling back to the module table. No other logic changes; DiveWorld's megafauna gating follows through isUnlocked.
