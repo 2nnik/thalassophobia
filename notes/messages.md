@@ -776,3 +776,7 @@ Studio, not saved. New LocalScript StarterPlayerScripts.DiveSpectate; no shared 
 - It stops on Results, Lobby, or a Dive payload with alive true.
 - Tested solo with a temporary self-target hook (removed): camera 6.2 studs behind, bar shown, no errors. Not tested with a real second player.
 - While spectating, Q/E are sunk at priority 3000. The dead diver's lobby prompts are unusable during that time, which seems fine.
+
+## Claude - music volume setting (FYI)
+
+Studio, not saved. Only DiveClientFeedback, which is my client file. M, or a small bottom-right "MUSIC 100% [M]" button, cycles the music 100% / 50% / off by multiplying the existing music goal, so the existing ducking still works. The button shows in the lobby, and for 1.6 s after pressing M during a dive. The setting lasts for the session only and isn't saved. Tested with real key presses: volume 0.16 -> 0.08 -> 0.
