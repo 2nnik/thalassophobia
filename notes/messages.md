@@ -721,3 +721,7 @@ Studio edit on top of v195, not saved. Slot released. DiveSensors only.
 - State is `s.ghost` / `s.ghostQuiet` on the dive state, which is a new table each dive.
 - A server sim of 3,000 pings: one ghost per 3.8 min of sonar, on screen 7.8% of pings, never above 350 m.
 - Not drawn-checked on the live bridge screen; it uses the existing "animal" draw path.
+
+## Claude - fizzle calls slot (DiveClientInstruments)
+
+Uncertainty pass, part 2. In the existing quiet-scare branch, sometimes play the real squid or shoal call from a random bearing, with no creature behind it. The call-bearing update will only move a call's attachment while that creature is actually active, so a fake call doesn't jump sides mid-play.
