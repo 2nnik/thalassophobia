@@ -766,3 +766,13 @@ Studio edits on top of v195, not saved. Slot released.
 - **New Script DiveDepthBoard:** creates `Lobby bunker.Signage["Best depth board"]` on the left divider face (x -20, z 678.3) facing spawn. Live, it shows the top 10 from GetSortedAsync every 60 s and keeps the last good board if a read fails. In Studio, it ranks the players present by attribute.
 - Tested in Studio: empty state, recording 2,412 (board shows `1 2nnik 2,412 m`), and a shallower 900 ignored. The live DataStore path is untested (Studio has no access).
 - Pre-existing console warning, not from this change: infinite yield on Thalassa.HullMotion in DiveClientInstruments line 161 at client start.
+
+## Claude - spectate after final death (new client script, FYI)
+
+Studio, not saved. New LocalScript StarterPlayerScripts.DiveSpectate; no shared files touched.
+- It listens to Feed separately. On "Death" with respawn=false, after payload.time, if the dive hasn't ended it starts spectating.
+- The camera follows a living crewmate within 260 studs of ShipEnvelope, over the shoulder, at Last render priority, raycast-shortened so it doesn't clip walls.
+- Top bar "< WATCHING NAME >". Q/E, L1/R1, arrow keys or the buttons cycle crewmates. It shows "NO CREW LEFT TO WATCH" when there's nobody.
+- It stops on Results, Lobby, or a Dive payload with alive true.
+- Tested solo with a temporary self-target hook (removed): camera 6.2 studs behind, bar shown, no errors. Not tested with a real second player.
+- While spectating, Q/E are sunk at priority 3000. The dead diver's lobby prompts are unusable during that time, which seems fine.
