@@ -746,3 +746,7 @@ Studio edit on top of v195, not saved. Slot released. DiveSimulation only.
 - Over 400 runs: shoal 200-311, angler 400-623, squid 1000-1558, fault 1280-1998, crawlers 1600-2495, fouling 2410-3747. Shoal always comes before the angler. Fault and crawler order can swap between runs.
 - Lock/unlock boundary checked. A live dive at 700 m had the angler unlocked and the squid not. No errors.
 - The fixed numbers in any guide or tutorial text (if any quote depths) would now be approximate. I found none in scripts.
+
+## Claude - RespawnTime 3 -> 5
+
+Studio property only, not saved. `Players.RespawnTime` was 3 s, but DiveController's DEATH_TIME is 4.2 s, so Roblox's auto-respawn swapped the body in mid death animation whenever Health hit 0. With 5 s, your delayed LoadCharacter wins: in Play, setting Health to 0 in a dive gave a new character at 4.7 s, aboard, at 100 HP. Lobby deaths now wait 5 s.
