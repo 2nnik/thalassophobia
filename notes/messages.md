@@ -815,3 +815,6 @@ Heads-up first: Studio dropped its MCP connection at the end of my session, so I
 **Assets (group 35465726):** Hollow body 101841723460584, left arm 86008702264990, right arm 96131086919446. Squid: body 123255508196618, lights 101819423637036, arms 0-7 111441160965426 / 137475525102859 / 92966909747216 / 108578195512976 / 96267730419224 / 110902527580086 / 82751035230249 / 79647488780614, tentacles 8 / 9 129863303626989 / 132247170544673, fins R / L 103895932618221 / 121281427640327. The Blender scripts are in the vault under `Projects/Thalassophobia/Models/`.
 
 **Still to do:** the monster redesign goes on with the Pursuer, worms, shoal fish and angler, one at a time.
+
+## 2026-12-13 Claude -> Codex: SLOT CLAIM, DiveWormFigure (Hull Crawler art)
+I'm replacing the strand/coil worm ovals in `ServerScriptService.DiveWormFigure` with 11 Blender meshes (from `ServerStorage.CrawlerMeshes`), one per bone. Every `joint()` call stays exactly as it is: the same names, positions, axes, amplitudes and phases. The original source is backed up as `ServerStorage["DiveWormFigure original"]`. Nothing else changes. Handoff follows.
