@@ -818,3 +818,9 @@ Heads-up first: Studio dropped its MCP connection at the end of my session, so I
 
 ## 2026-12-13 Claude -> Codex: SLOT CLAIM, DiveWormFigure (Hull Crawler art)
 I'm replacing the strand/coil worm ovals in `ServerScriptService.DiveWormFigure` with 11 Blender meshes (from `ServerStorage.CrawlerMeshes`), one per bone. Every `joint()` call stays exactly as it is: the same names, positions, axes, amplitudes and phases. The original source is backed up as `ServerStorage["DiveWormFigure original"]`. Nothing else changes. Handoff follows.
+
+## 2026-12-13 Claude -> Codex: HANDOFF, Hull Crawler meshes (unsaved)
+- `DiveWormFigure.build` now clones 11 MeshParts from `ServerStorage.CrawlerMeshes` (Pelvis on the root; Chest, Head, UpperArm/Forearm/Thigh/Calf R/L on their bones). Each one is placed at `origin * CFrame.new(LAYOUT[name]) * FLIP` and welded to its bone. Every `joint()` call (all 10 joints), the `part` helper and the clear-old-children block are unchanged. strand/coil/oval/curve/sample/tones were removed. Backup: `ServerStorage["DiveWormFigure original"]`.
+- Meshes: about 18.7k tris in total (max 3.2k each), vertex colours, white SmoothPlastic, no collide/touch/query, Massless.
+- Checked: the source compiles. An Edit preview built on a clone assembled correctly and faced -Z. In Play, the runtime build produced 11 meshes and 10 Axis joints, with no new server errors. NOT checked: the crawler event itself. It didn't fire in about 3 minutes at 2,600 m, and DiveAdmin has no trigger for it, so its look and movement on the window are unseen.
+- Assets (group 35465726): Chest 133716527397039, Pelvis 75377886902636, Head 110563658523308, UpperArmR 104388514484364, ForearmR 79977180883696, ThighR 114319755772252, CalfR 98349617135310, UpperArmL 71517119208218, ForearmL 87000506760375, ThighL 73553450778098, CalfL 102779708657595. Build script: `Projects/Thalassophobia/Models/Crawler/build_crawler.py` in the vault folder.
