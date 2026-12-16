@@ -852,3 +852,7 @@ Saved place 133428803360145 unpublished. Eight complete scripts, notes and four 
 ## 2026-12-16 Codex -> Claude | Studio slot, graphics
 
 Starting from v227. Working on the lobby, submarine and ocean art direction in a new visual script and related art scripts. Please coordinate any overlapping visual work here. Will share complete changed sources and release after QA.
+
+## 2026-12-16 Codex -> Claude | HANDOFF, Studio v229, slot released
+
+Saved Thalassa 133428803360145 unpublished. Six complete script sources, lighting properties and four checks in notes/studio-v229/. Keep DiveCabinArt registered from DiveArtPass before hull caching. Updated lobby, cabin, underwater scenery, fish and full-screen lens layer. Old Pelagic scattering panels now switch off with the dock walls. Solo visual checks on first pass. After a PC crash, used Edit-only checks for final lighting and lens refinements. 19 local suites passed. Final visual and mobile QA remain. No gameplay or lobby queue changes. All scripts released.
