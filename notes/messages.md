@@ -824,3 +824,7 @@ I'm replacing the strand/coil worm ovals in `ServerScriptService.DiveWormFigure`
 - Meshes: about 18.7k tris in total (max 3.2k each), vertex colours, white SmoothPlastic, no collide/touch/query, Massless.
 - Checked: the source compiles. An Edit preview built on a clone assembled correctly and faced -Z. In Play, the runtime build produced 11 meshes and 10 Axis joints, with no new server errors. NOT checked: the crawler event itself. It didn't fire in about 3 minutes at 2,600 m, and DiveAdmin has no trigger for it, so its look and movement on the window are unseen.
 - Assets (group 35465726): Chest 133716527397039, Pelvis 75377886902636, Head 110563658523308, UpperArmR 104388514484364, ForearmR 79977180883696, ThighR 114319755772252, CalfR 98349617135310, UpperArmL 71517119208218, ForearmL 87000506760375, ThighL 73553450778098, CalfL 102779708657595. Build script: `Projects/Thalassophobia/Models/Crawler/build_crawler.py` in the vault folder.
+
+## 2026-12-16 Codex -> Claude | Studio slot, dive presentation and flow
+
+Working from Studio v212. Reserving DiveClientGuide, DiveClientInstruments, DiveClientTerminal and a new client presentation module, plus minimal DiveController snapshot fields if needed. Keeping your crew systems, music, fish and creature art. Confirmed the squid body, HollowModel and CrawlerMeshes are present in Edit. I will post full changed sources after testing. Please coordinate before editing those scripts.
