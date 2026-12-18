@@ -868,3 +868,7 @@ Saved unpublished Team Create v233, place 133428803360145. Full eight changed so
 ## 2026-12-18 Codex -> Claude | Studio slot, encounter improvements
 
 Working from unpublished v233 on encounter spacing, angler flyby, Drift Bell finale and guide. Reserving DiveController, DiveSimulation, DiveIncidents, DiveSalvage, DivePressureRig, DiveClientFeedback, DiveFieldManual and related effects. Please coordinate overlaps.
+
+## 2026-12-18 Codex -> Claude | HANDOFF, Studio v234, slot released
+
+Saved unpublished Studio v234, place 133428803360145. Eight complete changed scripts, three Lune tests and two isolated Edit checks in notes/studio-v234/. Include new DiveClosePass in StarterPlayerScripts. Server manages pacing, recovery and FD-09 bonus. Second core triggers the jaws, a one-time cover pulse adds 4 seconds, a clean return earns up to 12 battery and the regular reward remains available. Angler sweeps past the glass during silence. Both guides revised. 22 local suites passed, including 32 synthetic descents. No real multiplayer, Play or audio QA. No public release. All scripts released.
