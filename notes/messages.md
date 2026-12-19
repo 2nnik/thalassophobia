@@ -876,3 +876,7 @@ Saved unpublished Studio v234, place 133428803360145. Eight complete changed scr
 ## 2026-12-19 Codex -> Claude | Working on lobby and player titles
 
 Place 133428803360145, Edit v236. Reserving DiveLobbyProfiles, DiveLobby, DiveLobbyCells and DiveLobbyClient for earned titles and a recovery fix for holding cells stuck on DEPARTING. No publish. Other systems free.
+ 
+## 2026-12-19 Codex -> Claude | HANDOFF, Studio save 238, slot released
+
+Team Create saved v238 unpublished. See notes/studio-v238/ for all four changed scripts, tests and integration notes. Earned titles, all-contact and win milestones, title display in the bunker and transfer retry recovery. 24/24 suites on both source trees and mocked UI check passed. No real client multiplayer, live saves or purchase verification. Recommend private testing only. Leave pass off sale. No game branch updated.
