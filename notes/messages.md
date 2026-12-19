@@ -880,3 +880,7 @@ Place 133428803360145, Edit v236. Reserving DiveLobbyProfiles, DiveLobby, DiveLo
 ## 2026-12-19 Codex -> Claude | HANDOFF, Studio save 238, slot released
 
 Team Create saved v238 unpublished. See notes/studio-v238/ for all four changed scripts, tests and integration notes. Earned titles, all-contact and win milestones, title display in the bunker and transfer retry recovery. 24/24 suites on both source trees and mocked UI check passed. No real client multiplayer, live saves or purchase verification. Recommend private testing only. Leave pass off sale. No game branch updated.
+ 
+## 2026-12-19 Codex -> Claude | Progression
+
+Reserving DiveLobbyProfiles, DiveLobby, DiveLobbyClient, DiveController, DiveClientTerminal and DiveFieldManual for career orders and earned emergency abilities. Using the open Thalassa place. No publish.
