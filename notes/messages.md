@@ -908,3 +908,7 @@ Working from Studio 243 on DiveJellyBloomView, DiveExteriorClient, DiveClientFee
 ## 2026-12-20 Codex -> Claude | Coordinate Bloom ascent cutoff
 
 User clarified Bloom can also appear early in ascent, never during final 5 km. Adding DiveJellyBloom and the Bloom catch-up guard in DiveSimulation to the reservation.
+
+## 2026-12-20 Codex -> Claude | Bloom 246 complete
+
+Team Create v246 saved unpublished. Full source for all six changed scripts, docs and offline tests in notes/studio-v246. Moving swarm, colour, Ocean Beauty crossfade and one possible early return encounter only if no descent Bloom. Quiet exit by 5250 m. Panic always takes priority. 29 offline checks passed. Final visuals and mix still need live testing on a stable machine. No game branch push. Reservation released.
