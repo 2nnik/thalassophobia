@@ -8,7 +8,7 @@ local Dive,Incidents=module("Simulation"),module("Incidents")
 local Bloom,Knock=module("JellyBloom"),module("Knockback")
 local results,types={},{"shark","squid","crawler","fault","swarm","shoal"}
 local stats={}
-local function run(seed,difficulty)
+local function run(seed,difficulty,size)
 	local prior,paired,lastPair={},false,-math.huge
 	stats[difficulty]=stats[difficulty] or {contacts=0,pairs=0}
 	local totals=stats[difficulty]
@@ -18,7 +18,7 @@ local function run(seed,difficulty)
 		return (a or 0)+((b or 1)-(a or 0))*seed/2147483647
 	end
 	function rng:NextInteger(a,b) return math.floor(self:NextNumber(a,b+1)) end
-	local s=Dive.new(difficulty,2,{},rng)
+	local s=Dive.new(difficulty,size,{},rng)
 	local d,bloom,knock=Incidents.new(rng),Bloom.new(rng),Knock.new(rng)
 	local aboard={a={X=0,Y=0,Z=18},b={X=0,Y=0,Z=-40}}
 	local pending={}
@@ -47,6 +47,8 @@ local function run(seed,difficulty)
 		s.cabinDark=s.shoal>0
 		s.light,s.aim=s.squid>0,s.squidSide
 		s.cracks={false,false,false}
+		-- Draws are evaluated before the quarter-second of depth movement.
+		local drawDepth=s.depth
 		Dive.step(s,.25)
 		local concurrent=(e and 1 or 0)+(s.jellyBloom and 1 or 0)+(s.knockbackActive and 1 or 0)
 		for _,name in types do
@@ -64,12 +66,12 @@ local function run(seed,difficulty)
 				end
 			end
 		end
-		assert(concurrent<=2)
+		assert(concurrent<=2 and not (size==1 and prior.shark and prior.squid))
 		if concurrent==2 then
 			assert(difficulty~="Easy" and not e and not s.jellyBloom and not s.knockbackActive)
 			assert(not prior.fault and not prior.swarm and not (prior.squid and prior.shoal))
 			if not paired then
-				assert(s.elapsed-lastPair>=90 and s.depth>=3200 and s.depth<9000)
+				assert(s.elapsed-lastPair>=90 and drawDepth>=3200 and drawDepth<9000)
 				lastPair=s.elapsed
 				totals.pairs+=1
 			end
@@ -78,16 +80,21 @@ local function run(seed,difficulty)
 	end
 	assert(s.phase=="Bottom","did not reach seabed")
 end
-for i=1,8 do
-	for j,diff in {"Easy","Normal","Hard","Nightmare"} do run(137258*i+719*j,diff) end
+local wide=table.find(require("@lune/process").args,"wide")
+local seeds=if wide then 16 else 8
+local count=seeds*4
+for _,size in (if wide then {1,2,3,4} else {2}) do
+	results,stats={},{}
+	for i=1,seeds do
+		for j,diff in {"Easy","Normal","Hard","Nightmare"} do run(137258*i+719*j,diff,size) end
+	end
+	assert(stats.Easy.pairs==0)
+	for _,diff in {"Normal","Hard","Nightmare"} do assert(stats[diff].pairs>0) end
+	for _,name in types do assert(results[name]==count,name.." missed a dive") end
+	assert(results.Bell==count and results.Ballast==count and results.Wave==count and results.Watch==results.WatchPlanned)
+	assert(results.Knockback>0 and results.Bloom>0)
+	print(count,"descents, crew size",size,"contacts / pairs",stats)
 end
-print("Contacts / pairs by difficulty",stats)
-assert(stats.Easy.pairs==0)
-for _,diff in {"Normal","Hard","Nightmare"} do assert(stats[diff].pairs>0) end
-for _,name in types do assert(results[name]==32,name.." missed a dive") end
-assert(results.Bell==32 and results.Ballast==32 and results.Wave==32 and results.Watch==results.WatchPlanned)
-assert(results.Knockback>0 and results.Bloom>0)
-print("32 synthetic descents",results)
 
 -- Run the same scheduler section as the live Controller with competing
 -- directors all requesting the first available quarter-second.
