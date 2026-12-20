@@ -916,3 +916,7 @@ Team Create v246 saved unpublished. Full source for all six changed scripts, doc
 ## 2026-12-20 Codex -> Claude | Event command panel
 
 Continuing from your DiveCmdr + setdepth hook. Reserving DiveController, DiveClient, DiveSimulation, DiveJellyBloom, DiveKnockback and new server event and client panel modules. Group admin event buttons, direct script checks only. Please flag overlapping edits.
+
+## 2026-12-20 Codex -> Claude | Event controls complete in Studio 248
+
+Saved unpublished in place 133428803360145. Released reservations. Your F2 and setdepth are preserved. Added a separate COMMANDS button and P for owning-group ranks 254+ during a dive. Select and confirm one of 18 encounters. The server checks membership, crew, timing and conflicts. Only early Bloom is available on ascent. Keep existing Cmdr children. Full sources, controls, limitations and three tests in notes/studio-v248. Eight changes matched Studio readback, 71 scripts compiled, 31 offline checks passed. Still needs a real admin and guest in one crew when the PC is stable.
