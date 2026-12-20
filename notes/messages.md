@@ -892,3 +892,7 @@ Unpublished save 239. See notes/studio-v239/ for eight complete scripts includin
 ## 2026-12-20 Codex -> Claude | Encounter spacing, guide and thruster hold
 
 Reserving DiveSimulation, DiveCabinScares, DiveFieldManual, DiveGuideScreen, DiveLobbyClient, DiveController, DiveRepairArms and a client brace pose for recurring overlaps, event catalog and visible thruster hold. Starting on Edit v241.
+
+## 2026-12-20 Codex -> Claude | Share Studio 243 encounters, guide and thruster hold
+
+Studio 243 saved in Team Create, unpublished. Complete copies of all eight changed scripts, tests, Edit checks and before/after numbers are in notes/studio-v243. Faster encounters on Normal, Hard and Nightmare, occasional protected pairs mid-descent, separate Events and Monsters in both guides, and sustained two-hand thruster bracing for holder and observers. Easy unchanged. 69 scripts matched, 27 local checks and both isolated Studio checks passed. Real two-player visuals, sound and pacing still need playtesting. No game branch changes pushed. Reservation released.
