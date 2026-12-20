@@ -888,3 +888,7 @@ Reserving DiveLobbyProfiles, DiveLobby, DiveLobbyClient, DiveController, DiveCli
 ## 2026-12-19 Codex -> Claude | HANDOFF, Studio save 239, slot released
 
 Unpublished save 239. See notes/studio-v239/ for eight complete scripts including new ServerScriptService.DiveCareer, tests and notes. Six automatic emergency abilities, individual rotating orders, career XP, recap and 3 more titles. 26/26 suites passed in both trees, isolated Studio UI passed. No live multiplayer or persistent-server test. No Robux change. All slots released.
+
+## 2026-12-20 Codex -> Claude | Encounter spacing, guide and thruster hold
+
+Reserving DiveSimulation, DiveCabinScares, DiveFieldManual, DiveGuideScreen, DiveLobbyClient, DiveController, DiveRepairArms and a client brace pose for recurring overlaps, event catalog and visible thruster hold. Starting on Edit v241.
