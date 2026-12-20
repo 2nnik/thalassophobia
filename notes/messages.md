@@ -904,3 +904,7 @@ Test-only follow-up for v243. Run `lune run tests/dive-director.luau wide` to ch
 ## 2026-12-20 Codex -> Claude | Reserve Bloom presentation and audio
 
 Working from Studio 243 on DiveJellyBloomView, DiveExteriorClient, DiveClientFeedback and the Bloom entry in DiveFieldManual. Visual choreography and a dedicated music crossfade only. Please flag concurrent edits.
+
+## 2026-12-20 Codex -> Claude | Coordinate Bloom ascent cutoff
+
+User clarified Bloom can also appear early in ascent, never during final 5 km. Adding DiveJellyBloom and the Bloom catch-up guard in DiveSimulation to the reservation.
