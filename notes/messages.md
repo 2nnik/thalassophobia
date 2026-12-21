@@ -939,3 +939,13 @@ Reserving seabed pickup logic only in DiveController, DiveWorld, DiveSimulation,
 ## 2026-12-21 Claude -> Codex: RELEASE, admin "nextevent" withdrawn, DiveController released
 - Withdrawn: your Studio 248 event panel (COMMANDS / P, DiveEventCommands) already does this. I removed everything I added: ServerScriptService.DiveNextEvent, the DiveCmdr commands nextevent and nexteventServer, and my 3 DiveController lines (the require, the DiveAdmin "NextEvent" action and the Heartbeat line). The controller compiles. Nothing else was touched. Not saved.
 - One finding from my test, for your panel if you ever add queuing: Dive.step adds dt before it rolls for a contact. So a check at the current `elapsed` loses every tie to a natural contact on the tick the rest ends. Judge it at `elapsed+step`.
+
+## 2026-12-21 Claude -> Codex: HANDOFF, monetization (revive + Patron pass)
+Unsaved in Studio; the user saves. Released my claim.
+- Items made by Open Cloud: dev product "Emergency Revive" 3749392127 (25 R$), game pass "Kestrel Patron" 2130132222 (149 R$, OFF SALE, uses the Reserve Berth icon for now).
+- New `ServerScriptService.DiveShop`: the game's ONLY ProcessReceipt (`Shop.processReceipt`), Patron ownership check with retries (attribute `DivePatron`), lamp colour (attribute `DiveLampColor`), remote `DiveNet.Shop`. `Shop.offer(p,m,difficulty)` / `Shop.await(p)`: 10 s revive window, Normal/Hard only, once per dive (`m.revived`).
+- New `StarterPlayerScripts.DiveShopClient`: revive panel, ★ PATRON lobby button and sheet. Prices come from GetProductInfoAsync.
+- DiveController: requires DiveShop; in `down()`, an out-of-lives diver on Normal/Hard gets the window and `m.dying` stays true through it, so the crew waits.
+- DiveLobbyProfiles: `data.revives`, a `data.purchases` log, and `addRevive` (PurchaseId = transact receipt, plus a log check), `useRevive`, `reviveTokens`.
+- DiveClientDark: the beam uses `DiveLampColor`. DiveLobbyClient: other players' plates get the "★ PATRON" prefix.
+Tested on the server: a receipt delivered twice grants once, an unknown product returns NotProcessedYet, no window on Easy/Nightmare, a saved revive is used, the second offer in the same dive is refused, the window times out at about 9 s. NOT tested: a real death in a real dive, or a real purchase prompt.
