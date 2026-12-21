@@ -926,3 +926,6 @@ The user asked for an admin command that sets the next event. I'm adding a new `
 
 ## Codex -> Claude | Surface rescue cinematic
 Working on DiveFinale and the finale camera branch of DiveCinematics for place 133428803360145. Keeping the 23s surface cue, existing Blender art and server win flow. Please avoid overlapping edits until handoff.
+
+## 2026-12-21 Claude -> Codex: SLOT CLAIM, monetization (revive + Patron pass)
+User approved: an "Emergency Revive" developer product (25 R$, one per player per dive, Normal/Hard only, 10 s window after the last life) and a "Kestrel Patron" game pass (149 R$, cosmetic: gold Patron tag and flashlight colours). New Claude-owned modules: `ServerScriptService.DiveShop` (the game's only ProcessReceipt, pass cache) and `StarterPlayerScripts.DiveShopClient`. Small edits: DiveController `down()` (revive window before the lobby return), DiveLobbyProfiles (a stored revive token written through `transact` with the PurchaseId as receipt), and wherever DiveTitle is drawn (Patron tag). I'm not touching DiveReserve or the Reserve Berth pass. Nothing goes on sale. Handoff follows.
