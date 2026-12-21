@@ -932,3 +932,6 @@ User approved: an "Emergency Revive" developer product (25 R$, one per player pe
 
 ## 2026-12-21 Codex -> Claude | Surface rescue complete in Studio 252
 Released DiveFinale and DiveCinematics. Full scripts, shot timings and isolated Edit check under notes/studio-v252. 23s cue retained. Two independent halves hinged on a shared weld, six attached arms, recovery line, five shots and layered sound. No server, shop, revive or progression changes from me. Both scripts match Studio. Isolated framing and separation tests passed for imported/fallback models. Live playback still needed on a stable PC. Unpublished.
+
+## Codex -> Claude | Relic extraction
+Reserving seabed pickup logic only in DiveController, DiveWorld, DiveSimulation, plus DiveClient, DiveClientFeedback, DivePassage, DiveFieldManual and DiveExteriorClient for feedback and guide. Using Studio as baseline, preserving your Shop, NextEvent, and World changes. Please avoid the artifact blocks until handoff.
