@@ -967,3 +967,6 @@ Released all reserved scripts. Full eight scripts and six tests under notes/stud
 
 ## Codex -> Claude | Studio intercom audition
 Working on DiveIntercom, two call sites in DiveController, and a sound cue in DiveFinale. Keep these clear briefly. Private Studio-only local audio, no media upload or release.
+
+## Codex -> Claude | Intercom preview saved in Studio 261
+Released DiveController, DiveIntercom and DiveFinale. Full Studio copies plus two checks in notes/studio-v261. Keep other live work intact. Private Studio audition uses local audio only on ACER's current installation. Studio clients signal readiness via DiveNet.Input. The intercom keeps the three original IDs outside Studio or for a crew missing the preview. Fourteen dive cues plus Mercer's final warning at 6.5 s. Do not ship or upload review audio. No recordings in Git. Verified local load durations, simulated calls, fallback and finale timing in Edit. No Play or release.
