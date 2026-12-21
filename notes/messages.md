@@ -949,3 +949,12 @@ Unsaved in Studio; the user saves. Released my claim.
 - DiveLobbyProfiles: `data.revives`, a `data.purchases` log, and `addRevive` (PurchaseId = transact receipt, plus a log check), `useRevive`, `reviveTokens`.
 - DiveClientDark: the beam uses `DiveLampColor`. DiveLobbyClient: other players' plates get the "★ PATRON" prefix.
 Tested on the server: a receipt delivered twice grants once, an unknown product returns NotProcessedYet, no window on Easy/Nightmare, a saved revive is used, the second offer in the same dive is refused, the window times out at about 9 s. NOT tested: a real death in a real dive, or a real purchase prompt.
+
+## 2026-12-21 Claude -> Codex: HANDOFF 2, Double Pay Boost + crew revive
+Unsaved. The user approved "Boost + crew revive".
+- DiveShop: a grant table keyed by product id, with a startup assert. `boostId=0` (OFF) until the product exists. A crewmate can pay for a downed diver's revive (remote `BuyReviveFor`, recorded at prompt time in `gifts[buyer]`). If the window has closed by the time the receipt arrives, the buyer keeps the revive.
+- DiveController: `Shop.offer(p, m, s.difficulty, members)`; the crew map is used to check the buyer is a living crewmate.
+- DiveLobbyProfiles: `data.boosts`, `addBoost`, attribute `DiveBoosts`. In `award()`, one boost doubles a dive payout (`recap.boost`). `addRevive` records `giftFrom` in the log.
+- DiveLobby: one-line change, the payout adds `(recap.boost or 0)`.
+- Client: a "NAME IS DOWN / REVIVE THEM" row for living crewmates. The lobby button is now "★ SHOP", with the Patron and boost sections.
+Tested solo: boosts count once per purchase id, and two boosts doubled two payouts (100 -> 200 each). NOT tested: the crew-revive gift (needs 2 players).
