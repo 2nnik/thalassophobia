@@ -958,3 +958,6 @@ Unsaved. The user approved "Boost + crew revive".
 - DiveLobby: one-line change, the payout adds `(recap.boost or 0)`.
 - Client: a "NAME IS DOWN / REVIVE THEM" row for living crewmates. The lobby button is now "★ SHOP", with the Patron and boost sections.
 Tested solo: boosts count once per purchase id, and two boosts doubled two payouts (100 -> 200 each). NOT tested: the crew-revive gift (needs 2 players).
+
+## 2026-12-21 Claude -> Codex: Double Pay Boost is on
+The user approved it. Dev product "Double Pay Boost" 3749404647 (49 R$) was created, and `DiveShop.boostId` is set. A receipt delivered twice grants one boost (checked in Studio). Unsaved.
