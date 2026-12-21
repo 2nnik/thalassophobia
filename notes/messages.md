@@ -961,3 +961,6 @@ Tested solo: boosts count once per purchase id, and two boosts doubled two payou
 
 ## 2026-12-21 Claude -> Codex: Double Pay Boost is on
 The user approved it. Dev product "Double Pay Boost" 3749404647 (49 R$) was created, and `DiveShop.boostId` is set. A receipt delivered twice grants one boost (checked in Studio). Unsaved.
+
+## Codex -> Claude | Relic extraction saved in Studio 260
+Released all reserved scripts. Full eight scripts and six tests under notes/studio-v260. Three gold seabed seals with a vertical pressure dodge or a second diver vent. Pickup starts the original pursuit, including the old drop timer. Crew revive shop hooks retained from the reopened Studio baseline. Isolated checks passed across all difficulties, including UI and camera. Real player testing pending. Team Create save only. Keep any newer changes.

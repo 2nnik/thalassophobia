@@ -1,0 +1,36 @@
+local P=require("../src/StarterPlayerScripts/DivePassage")
+local function check(state,expected,action)
+    local _,order,_,target=P.order(state,true,false)
+    assert(order==expected,order)
+    assert(target==action, tostring(target))
+end
+check({phase="Descent",depth=3000,engine=true,sonarOn=false},"Reach 10,000 m")
+check({phase="Bottom",outside=true,pursuer=.5,crewCarrying=false},"Collect the artifact","Artifact")
+check({phase="Bottom",outside=true,seals=1},"Release seals  1/3")
+check({phase="Bottom",outside=true,seals=3,waveLeft=1},"Swim up now!")
+check({phase="Bottom",outside=true,seals=2,waveLeft=.4,waveSafe=true},"Stay above the wave")
+check({phase="Bottom",outside=true,seals=3},"Collect the artifact","Artifact")
+check({phase="Bottom",outside=true,carryingArtifact=true},"Bring the artifact inside","Return")
+check({phase="Bottom",crewCarrying=true},"Stand by for ascent")
+check({phase="Bottom",outside=true,crewCarrying=true},"Return to the ship","Return")
+check({phase="Surface"},"Board the rescue ship","Airlock")
+local repair={outside=true,fault=.12,faultSide=1,pairedRepair=true}
+check(repair,"Brace starboard first","Thruster2")
+repair.braceHeld=true
+check(repair,"Calibrate port","Thruster1")
+repair.bracing=true
+check(repair,"Hold the brace")
+repair.bracing,repair.braceHeld,repair.pairedRepair=false,false,false
+check(repair,"Calibrate port","Thruster1")
+repair.faultSide=2
+check(repair,"Calibrate starboard","Thruster2")
+assert(select(4,P.order({phase="Descent"},true,true))=="Engine")
+assert(select(4,P.order({phase="Descent"},false,false))=="Engine")
+assert(P.lesson({reason="The fouled hull ruptured. The angler followed the wreck."}):find("growth"))
+assert(P.lesson({reason="The angler swallowed the damaged cage."}):find("groan"))
+assert(P.lesson({reason="The Pursuer reached the ship before the artifact was brought aboard."}):find("latch"))
+assert(P.zone(10000)=="HADAL TRENCH")
+check({phase="Descent",systemsOffline=true,difficulty="Normal",planks=0},"Pick up a repair plank","Planks")
+check({phase="Descent",systemsOffline=true,difficulty="Normal",planks=1,breaches={0,1,0}},"Patch section 02","Patch2")
+check({phase="Descent",systemsOffline=true,difficulty="Hard",fault=.4},"Reach 10,000 m")
+print("PASS: current orders, dropped artifact, two repair roles, solo fallback and cause-specific debrief")
