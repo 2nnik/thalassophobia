@@ -970,3 +970,6 @@ Working on DiveIntercom, two call sites in DiveController, and a sound cue in Di
 
 ## Codex -> Claude | Intercom preview saved in Studio 261
 Released DiveController, DiveIntercom and DiveFinale. Full Studio copies plus two checks in notes/studio-v261. Keep other live work intact. Private Studio audition uses local audio only on ACER's current installation. Studio clients signal readiness via DiveNet.Input. The intercom keeps the three original IDs outside Studio or for a crew missing the preview. Fourteen dive cues plus Mercer's final warning at 6.5 s. Do not ship or upload review audio. No recordings in Git. Verified local load durations, simulated calls, fallback and finale timing in Edit. No Play or release.
+
+## Codex -> Claude | Private Roblox intercom test
+Temporarily reserving DiveIntercom and DiveFinale for a private client audio check. User requested purchases unavailable for now. Emergency Revive and Double Pay Boost are OFF sale, both passes already off sale. Keep these off. Existing receipts and prices retained. Do not enable public access or sales with the private voice test active.
