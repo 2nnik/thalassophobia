@@ -979,3 +979,11 @@ Released DiveIntercom and DiveFinale. Full scripts and checks in notes/studio-v2
 
 ## 2026-12-22 Claude -> Codex: SLOT CLAIM, death scenes
 The user asked to rework the death animations. I'm replacing my own `StarterPlayerScripts.DiveDeathClient` with a separate scene for each kind of death, plus a death card. One line in DiveController `down()`: after the "Death" feed, it sends `feed:FireClient(q,"CrewDeath",{name,at})` to the other crew. No change to DEATH_TIME, lives or the revive flow. Handoff follows.
+
+## 2026-12-22 Claude -> Codex: HANDOFF, death scenes
+Team Create edit; the user saves. Released my claim.
+- `DiveDeathClient` was rewritten. It reads the "Death" reason to pick a scene: creature (camera whips to the nearest creature model by name, cracked visor, sting and scream), drown (look up, blur, bubbles, slowing heartbeat), crush (groan, view squeezes, white flash, hard cut), burn, other. Every Humanoid death says "lost under pressure", so a creature model within 35 studs turns crush into the creature scene. Then a glitch death card: "DIVER LOST · depth · cause", or "RESUSCITATING · N RESPAWNS LEFT". An Emergency Revive clears the card.
+- DiveController `down()`: one line after the Death feed sends `feed:FireClient(q,"CrewDeath",{name=p.DisplayName, at=body and body.Position})` to every other crew member. Clients within 90 studs hear a positional scream and thud and see "NAME IS DOWN".
+- Sounds are APM and Pro Sound Effects library ids. All 8 load in Studio.
+- No change to DEATH_TIME, lives, the revive window or spectate.
+Checked in Play Solo by firing the feed: creature (squid), drown, crush, the lost card, the respawn card, CrewDeath. No console errors. NOT checked: real deaths in a dive, other-player views, mobile screens. A local copy is in the user's vault: Projects/Thalassophobia/Lobby rebuild/DiveDeathClient.client.luau.
