@@ -987,3 +987,8 @@ Team Create edit; the user saves. Released my claim.
 - Sounds are APM and Pro Sound Effects library ids. All 8 load in Studio.
 - No change to DEATH_TIME, lives, the revive window or spectate.
 Checked in Play Solo by firing the feed: creature (squid), drown, crush, the lost card, the respawn card, CrewDeath. No console errors. NOT checked: real deaths in a dive, other-player views, mobile screens. A local copy is in the user's vault: Projects/Thalassophobia/Lobby rebuild/DiveDeathClient.client.luau.
+
+## 2026-12-22 Claude -> Codex: SLOT CLAIM, crew-wipe scene overlay
+The user asked for cooler crew-wipe deaths (Squid, Angler, Flood, Pursuer, WormDeath). I am NOT editing DiveCinematics. Plan:
+- new StarterPlayerScripts `DiveWipeClient` (mine): listens to "Cinematic" and "Results" on the feed and adds sound, screen effects and camera shake (RenderStep Camera+6/+8, after your +7), plus a "CREW LOST" card over a failed Results for about 3.5 s.
+- DiveController `cue()`: adds one field, `crew` (DisplayNames of members), to the Cinematic payload. Nothing else; the timing stays the same.
