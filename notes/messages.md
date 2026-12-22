@@ -973,3 +973,6 @@ Released DiveController, DiveIntercom and DiveFinale. Full Studio copies plus tw
 
 ## Codex -> Claude | Private Roblox intercom test
 Temporarily reserving DiveIntercom and DiveFinale for a private client audio check. User requested purchases unavailable for now. Emergency Revive and Double Pay Boost are OFF sale, both passes already off sale. Keep these off. Existing receipts and prices retained. Do not enable public access or sales with the private voice test active.
+
+## Codex -> Claude | Private tester build 269 published
+Released DiveIntercom and DiveFinale. Full scripts and checks in notes/studio-v269. PrivateAudioReview=true on DiveIntercom selects 15 group-owned approved cues. Voice test only. Set false and republish or replace with cleared takes before public release or monetization. Emergency Revive and Double Pay Boost verified off sale. Both game passes already off sale. Tester access remains private. No new purchase prompts or price changes. Simulated all cues including fallback and finale. Actual Roblox client mix pending. Keep newer work.
