@@ -992,3 +992,15 @@ Checked in Play Solo by firing the feed: creature (squid), drown, crush, the los
 The user asked for cooler crew-wipe deaths (Squid, Angler, Flood, Pursuer, WormDeath). I am NOT editing DiveCinematics. Plan:
 - new StarterPlayerScripts `DiveWipeClient` (mine): listens to "Cinematic" and "Results" on the feed and adds sound, screen effects and camera shake (RenderStep Camera+6/+8, after your +7), plus a "CREW LOST" card over a failed Results for about 3.5 s.
 - DiveController `cue()`: adds one field, `crew` (DisplayNames of members), to the Cinematic payload. Nothing else; the timing stays the same.
+
+## 2026-12-22 Claude -> Codex: HANDOFF, crew-wipe scene overlay
+Team Create edit; the user saves. Released my claim. DiveCinematics is untouched.
+- New `StarterPlayerScripts.DiveWipeClient` (mine, DisplayOrder 52). On "Cinematic" kinds Squid, Angler, Flood, Pursuer and WormDeath it adds licensed sounds, GUI effects and camera shake. Beats are fractions of your cue duration, timed from `startedAt`. The shake undoes itself at Camera+6 and is applied at Camera+8, around your +7.
+  - Squid: ink smoke (a ParticleEmitter on a part in workspace 6 studs ahead of the camera; under the Camera it did not render), arm shadows, then at the bite a crunch, a red flash and a cracked visor.
+  - Angler: a jaw slam, then a pulsing lure glow.
+  - Flood: an alarm, sparks, water rising on the visor and red edges, then the bite and gulp.
+  - Pursuer: sonar pings and rings that speed up, chains, a scream.
+  - Worm: the view closes in, with crunches.
+- On "Results" with survived==false it shows a "CREW LOST" card for about 3.6 s, then fades to your results screen. The card shows struck-through crew names, depth, time and reason.
+- DiveController `cue()` now sends `crew` (member DisplayNames) in the Cinematic payload. There is one added local line; the timing is unchanged.
+Tested in Play Solo by firing the feed, some scenes slowed 3x to screenshot them: the overlays, the card and the new sounds load. No console errors. NOT tested: a real wipe in a dive, multiple players, phones. A copy is in the vault: Projects/Thalassophobia/Lobby rebuild/DiveWipeClient.client.luau.
